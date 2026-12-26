@@ -16,14 +16,14 @@ notes:[
 ['<title>', ['Name on the browser tab', 'ব্রাউজার ট্যাবের নাম']],
 ['<h1> … <h6>', ['Headings, large to small', 'হেডিং, বড় থেকে ছোট']],
 ['<p>', ['Paragraph', 'প্যারাগ্রাফ']],
-['<br> <hr>', ['New line; horizontal line', 'নতুন লাইন; আনুভূমিক রেখা']],
+['<br>', ['New line', 'নতুন লাইন']],
 ['<b> <i> <u> <s>', ['Bold, italic, underline, strike', 'বোল্ড, ইটালিক, আন্ডারলাইন, কাটা লেখা']],
 ['<sub> <sup>', ['Below the line; above the line', 'লাইনের নিচে; লাইনের উপরে']],
 ['<font>', ['color, face, size (1 to 7)', 'color, face, size (১ থেকে ৭)']],
-['align bgcolor', ['Position; background colour', 'অবস্থান; পটভূমির রং']],
+['align', ['left, center or right', 'left, center বা right']],
 ['<ol> <ul> <li>', ['Numbered list, bullets, item', 'নম্বর তালিকা, বুলেট, আইটেম']],
 ['type start', ['List marker; first number', 'তালিকার চিহ্ন; শুরুর সংখ্যা']],
-['<a>', ['Link: href, target', 'লিংক: href, target']],
+['<a>', ['Link: href', 'লিংক: href']],
 ['<img>', ['Image: src, alt, width, height', 'ছবি: src, alt, width, height']],
 ['<table>', ['Table: border', 'টেবিল: border']],
 ['<tr> <th> <td>', ['Row, heading cell, data cell', 'সারি, হেডিং সেল, ডেটা সেল']],
@@ -46,7 +46,7 @@ q:[
 {id:'ext', t:'mcq', q:['Which extension does an HTML file use?', 'HTML ফাইলের এক্সটেনশন কোনটি?'], o:['.html', '.http', '.doc', '.web'], e:['Both .html and .htm work.', '.html ও .htm দুটিই চলে।']},
 {id:'close', t:'fill', q:['Close the tag.', 'ট্যাগটি বন্ধ করো।'], c:'<b>Bangladesh<___>', a:['/b'], e:['Same name, with a slash in front.', 'একই নাম, আগে একটি স্ল্যাশ।']},
 {id:'attr', t:'mcq', c:'<font color="red">Rose</font>', q:['Which part is the attribute?', 'কোন অংশটি অ্যাট্রিবিউট?'], o:['color', 'font', 'Rose', '</font>'], e:['font is the tag, color is the attribute and red is its value.', 'font হলো ট্যাগ, color অ্যাট্রিবিউট এবং red তার মান।']},
-{id:'empty', t:'mcq', q:['Which one is an empty tag?', 'কোনটি এম্পটি ট্যাগ?'], o:['<br>', '<p>', '<b>', '<title>'], e:['br, hr and img have no closing tag.', 'br, hr ও img-এর শেষ ট্যাগ নেই।']}
+{id:'empty', t:'mcq', q:['Which one is an empty tag?', 'কোনটি এম্পটি ট্যাগ?'], o:['<br>', '<p>', '<b>', '<title>'], e:['br and img have no closing tag.', 'br ও img-এর শেষ ট্যাগ নেই।']}
 ]},
 
 {id:'page', place:['Airport', 'এয়ারপোর্ট'], name:['Basic page structure', 'পেজের মূল কাঠামো'],
@@ -106,22 +106,22 @@ q:[
 {id:'price', t:'write', q:['Show the old price 500 cut out, then the new price 400 in bold.', 'পুরোনো দাম 500 কাটা দেখাও, তারপর নতুন দাম 400 বোল্ড করো।'], g:'<s>500</s> <b>400</b>', s:'', e:['Close s before you open b.', 'b খোলার আগে s বন্ধ করো।']}
 ]},
 
-{id:'br', place:['Banani', 'বনানী'], name:['Line breaks and lines', 'লাইন ব্রেক ও আনুভূমিক রেখা'],
-tags:['<br>', '<hr>', '<p></p>'],
+{id:'br', place:['Banani', 'বনানী'], name:['Line breaks', 'লাইন ব্রেক'],
+tags:['<br>', '<p></p>', '<b></b>'],
 teach:[
-{h:['br and hr', 'br ও hr'], p:['<br> moves the next words to a new line without extra space. <hr> draws a line across the page. Both are empty tags, so they have no closing tag.', '<br> পরের লেখাকে বাড়তি ফাঁকা ছাড়াই নতুন লাইনে নেয়। <hr> পেজ জুড়ে একটি আনুভূমিক রেখা আঁকে। দুটিই এম্পটি ট্যাগ, তাই শেষ ট্যাগ নেই।'], syn:'text<br>text\n<hr>', eg:'House 12<br>Road 5<br>Dhanmondi\n<hr>\nPhone: 555-0123'}
+{h:['The br tag', 'br ট্যাগ'], p:['<br> moves the next words to a new line without extra space. It is an empty tag, so it has no closing tag. Two <br> together leave one empty line.', '<br> পরের লেখাকে বাড়তি ফাঁকা ছাড়াই নতুন লাইনে নেয়। এটি এম্পটি ট্যাগ, তাই শেষ ট্যাগ নেই। পরপর দুটি <br> দিলে মাঝে একটি ফাঁকা লাইন থাকে।'], syn:'text<br>text', eg:'House 12<br>Road 5<br>Dhanmondi<br><br>\nPhone: 555-0123'}
 ],
 wrong:[
 ['Dhaka</br>Sylhet', 'Dhaka<br>Sylhet', ['br has no closing tag. Write <br>.', 'br-এর শেষ ট্যাগ নেই। <br> লেখো।']],
-['<hr>Title</hr>', 'Title\n<hr>', ['hr does not wrap text. It is a line by itself.', 'hr লেখাকে ঘিরে রাখে না। এটি নিজেই একটি রেখা।']]
+['<br>Dhaka<br>\nfor a paragraph', '<p>Dhaka</p>', ['br only breaks a line. For a paragraph use p.', 'br শুধু লাইন ভাঙে। প্যারাগ্রাফের জন্য p ব্যবহার করো।']]
 ],
 q:[
 {id:'br', t:'fill', q:['Put the two words on separate lines.', 'শব্দ দুটি আলাদা লাইনে দেখাও।'], c:'Dhaka<___>Chattogram', a:['br'], e:['br is an empty tag, so it has no closing tag.', 'br একটি এম্পটি ট্যাগ, তাই এর শেষ ট্যাগ নেই।']},
-{id:'which', t:'mcq', q:['Which tag draws a horizontal line?', 'কোন ট্যাগ আনুভূমিক রেখা আঁকে?'], o:['<hr>', '<br>', '<line>', '<u>'], e:['hr stands for horizontal rule.', 'hr মানে horizontal rule।']},
+{id:'out', t:'mcq', c:'Tea<br>Milk Sugar', q:['How many lines does this show?', 'এতে কয়টি লাইন দেখাবে?'], o:['2', '1', '3', '4'], e:['There is one br, so the text breaks once.', 'একটি br আছে, তাই লেখা একবার ভাঙে।']},
 {id:'two-p', t:'write', q:['Write two paragraphs. The first is Bangla. The second has Physics and Chemistry on separate lines.', 'দুটি প্যারাগ্রাফ লেখো। প্রথমটি Bangla। দ্বিতীয়টিতে Physics ও Chemistry আলাদা লাইনে।'], g:'<p>Bangla</p>\n<p>Physics<br>Chemistry</p>', s:'', e:['br goes inside the second paragraph.', 'br বসে দ্বিতীয় প্যারাগ্রাফের ভেতরে।']},
-{id:'address', t:'write', q:['Write Mitu, then Class 11 on the next line, then a horizontal line.', 'Mitu লেখো, পরের লাইনে Class 11, তারপর একটি আনুভূমিক রেখা।'], g:'Mitu<br>Class 11\n<hr>', s:'Mitu Class 11', e:['br goes between the two lines and hr at the end.', 'দুই লাইনের মাঝে br, শেষে hr।']},
-{id:'bug', t:'bug', q:['One line has a mistake.', 'একটি লাইনে ভুল আছে।'], l:['<p>Morning class<br>8 am</p>', '<hr>Break</hr>', '<p>Evening class<br>4 pm</p>'], a:1, f:'<hr>Break', e:['hr has no closing tag.', 'hr-এর শেষ ট্যাগ নেই।']},
-{id:'h2hr', t:'write', q:['Write an h2 heading My school, a horizontal line, then a paragraph I study here.', 'h2 হেডিং My school, তারপর আনুভূমিক রেখা, তারপর প্যারাগ্রাফ I study here লেখো।'], g:'<h2>My school</h2>\n<hr>\n<p>I study here</p>', s:'', e:['Tags one after another show from top to bottom.', 'ট্যাগ পরপর লিখলে উপর থেকে নিচে দেখায়।']}
+{id:'three', t:'write', q:['Write Mitu, Class 11 and Science on three lines, using br.', 'br ব্যবহার করে Mitu, Class 11 ও Science তিন লাইনে লেখো।'], g:'Mitu<br>Class 11<br>Science', s:'Mitu Class 11 Science', e:['Three lines need two br tags.', 'তিন লাইনের জন্য দুটি br লাগে।']},
+{id:'bug2', t:'bug', q:['One line has a mistake.', 'একটি লাইনে ভুল আছে।'], l:['<p>Morning class<br>8 am</p>', '<p>Break</br>10 am</p>', '<p>Evening class<br>4 pm</p>'], a:1, f:'<p>Break<br>10 am</p>', e:['br is written <br>, never </br>.', 'br লেখা হয় <br>, কখনো </br> নয়।']},
+{id:'h2br', t:'write', q:['Write an h2 heading My school, then a paragraph with I study here and Class 11 on separate lines.', 'h2 হেডিং My school, তারপর একটি প্যারাগ্রাফে I study here ও Class 11 আলাদা লাইনে লেখো।'], g:'<h2>My school</h2>\n<p>I study here<br>Class 11</p>', s:'', e:['br goes inside the paragraph.', 'br বসে প্যারাগ্রাফের ভেতরে।']}
 ]},
 
 {id:'style', place:['Gulshan', 'গুলশান'], name:['Subscript and superscript', 'সাবস্ক্রিপ্ট ও সুপারস্ক্রিপ্ট'],
@@ -143,10 +143,10 @@ q:[
 ]},
 
 {id:'font', place:['Mohakhali', 'মহাখালী'], name:['Font and text attributes', 'ফন্ট ও টেক্সট অ্যাট্রিবিউট'],
-tags:['<font color="" size=""></font>', '<p align="center"></p>', '<body bgcolor=""></body>'],
+tags:['<font color="" size=""></font>', '<p align="center"></p>'],
 teach:[
 {h:['The font tag', 'font ট্যাগ'], p:['<font> changes how text looks. color sets the colour, face sets the font, and size goes from 1 (smallest) to 7 (largest). The HSC book uses this tag. Modern websites use CSS for the same job.', '<font> লেখার চেহারা বদলায়। color রং দেয়, face ফন্ট ঠিক করে, আর size ১ (সবচেয়ে ছোট) থেকে ৭ (সবচেয়ে বড়)। HSC বইয়ে এই ট্যাগ আছে। আধুনিক ওয়েবসাইটে এ কাজ CSS করে।'], syn:'<font color="red" size="5" face="Arial">...</font>', eg:'<font color="red" size="6">Big red</font><br>\n<font color="green" face="Courier New">Green</font>'},
-{h:['Alignment and background', 'অ্যালাইনমেন্ট ও পটভূমি'], p:['align on a heading or paragraph moves the text: left, center or right. bgcolor on <body> or a table cell sets the background colour.', 'হেডিং বা প্যারাগ্রাফে align লেখার অবস্থান ঠিক করে: left, center বা right। <body> বা টেবিলের সেলে bgcolor পটভূমির রং দেয়।'], syn:'<p align="center">...</p>\n<body bgcolor="yellow">', eg:'<body bgcolor="lightyellow">\n<h2 align="center">Notice</h2>\n<p align="right">Principal</p>\n</body>'}
+{h:['Alignment', 'অ্যালাইনমেন্ট'], p:['align on a heading or paragraph moves the text: left, center or right. Without align the text stays on the left.', 'হেডিং বা প্যারাগ্রাফে align লেখার অবস্থান ঠিক করে: left, center বা right। align না দিলে লেখা বাম পাশে থাকে।'], syn:'<p align="center">...</p>', eg:'<h2 align="center">Notice</h2>\n<p align="right">Principal</p>'}
 ],
 wrong:[
 ['<font colour="red">', '<font color="red">', ['HTML uses the American spelling color.', 'HTML-এ বানান color, colour নয়।']],
@@ -156,7 +156,7 @@ q:[
 {id:'color-face', t:'fill', q:['Show the text in red Arial.', 'লেখাটি লাল রঙে Arial ফন্টে দেখাও।'], c:'<font ___="red" ___="Arial">Bangladesh</font>', a:['color', 'face'], e:['Attributes go inside the opening tag as name="value".', 'অ্যাট্রিবিউট শুরুর ট্যাগে name="value" আকারে বসে।']},
 {id:'size', t:'mcq', q:['What is the largest value for size in the font tag?', 'font ট্যাগে size-এর সবচেয়ে বড় মান কত?'], o:['7', '6', '10', '100'], e:['size runs from 1 to 7. Normal text is 3.', 'size ১ থেকে ৭ পর্যন্ত। সাধারণ লেখা ৩।']},
 {id:'red5', t:'write', q:['Write Welcome in red with size 5.', 'Welcome লেখাটি লাল রঙে ও size 5-এ লেখো।'], g:'<font color="red" size="5">Welcome</font>', s:'Welcome', e:['The order of the attributes does not matter.', 'অ্যাট্রিবিউটের ক্রম আগে-পরে হলে সমস্যা নেই।']},
-{id:'bg', t:'fill', q:['Give the page a yellow background.', 'পেজের পটভূমি হলুদ করো।'], c:'<body ___="yellow">', a:['bgcolor'], e:['bgcolor means background colour.', 'bgcolor মানে background color।']},
+{id:'align', t:'fill', q:['Put the heading in the centre.', 'হেডিংটি মাঝখানে আনো।'], c:'<h1 ___="___">Result</h1>', a:['align', 'center'], e:['The spelling is center.', 'বানান center।']},
 {id:'bug', t:'bug', q:['The text is not blue. Which line is wrong?', 'লেখাটি নীল হচ্ছে না। কোন লাইনটি ভুল?'], l:['<h2 align="center">Sky</h2>', '<font face="blue">The sky is blue</font>', '<p align="right">Rafi</p>'], a:1, f:'<font color="blue">The sky is blue</font>', e:['face is for a font name. color sets the colour.', 'face ফন্টের নামের জন্য। রং দেয় color।']},
 {id:'center', t:'write', q:['Write an h2 heading Sports Day in the centre, then a paragraph Come early on the right.', 'মাঝখানে h2 হেডিং Sports Day, তারপর ডান পাশে প্যারাগ্রাফ Come early লেখো।'], g:'<h2 align="center">Sports Day</h2>\n<p align="right">Come early</p>', s:'', e:['align goes in the opening tag.', 'align শুরুর ট্যাগে বসে।']}
 ]},
@@ -198,10 +198,10 @@ q:[
 ]},
 
 {id:'link', place:['Dhanmondi', 'ধানমন্ডি'], name:['Hyperlinks', 'হাইপারলিংক'],
-tags:['<a href=""></a>', ' target="_blank"', 'http://'],
+tags:['<a href=""></a>', 'http://', '<p></p>'],
 teach:[
-{h:['Linking pages', 'পেজে পেজে লিংক'], p:['<a> turns text into a link. href holds the address. For a page in the same folder, the file name is enough. target="_blank" opens the link in a new tab.', '<a> লেখাকে লিংক বানায়। href-এ থাকে গন্তব্যের ঠিকানা। একই ফোল্ডারের পেজ হলে শুধু ফাইলের নামই যথেষ্ট। target="_blank" দিলে নতুন ট্যাবে খোলে।'], syn:'<a href="address" target="_blank">text</a>', eg:'<a href="result.html">Result</a><br>\n<a href="http://www.example.com" target="_blank">Visit</a>'},
-{h:['Email and same-page links', 'ইমেইল ও একই পেজের লিংক'], p:['mailto: before an email address opens the email app. # with an id jumps to that place on the same page.', 'ইমেইল ঠিকানার আগে mailto: দিলে ইমেইল অ্যাপ খোলে। # ও id দিলে একই পেজের ওই জায়গায় যায়।'], syn:'<a href="mailto:me@example.com">\n<a href="#part2">', eg:'<a href="mailto:me@example.com">Email me</a><br>\n<a href="#end">Go to the end</a>\n<p id="end">The end</p>'}
+{h:['Linking pages', 'পেজে পেজে লিংক'], p:['<a> turns text into a link. href holds the address. For a page in the same folder, the file name is enough. For another website, write the full address with http:// or https://.', '<a> লেখাকে লিংক বানায়। href-এ থাকে গন্তব্যের ঠিকানা। একই ফোল্ডারের পেজ হলে শুধু ফাইলের নামই যথেষ্ট। অন্য ওয়েবসাইট হলে http:// বা https:// সহ পুরো ঠিকানা লেখো।'], syn:'<a href="address">text</a>', eg:'<a href="result.html">Result</a><br>\n<a href="http://www.example.com">Visit</a>'},
+{h:['Links inside the same page', 'একই পেজের ভেতরের লিংক'], p:['Give a place on the page a name with id. Then link to it with # and that name.', 'পেজের কোনো জায়গায় id দিয়ে নাম দাও। তারপর # ও সেই নাম দিয়ে লিংক করো।'], syn:'<a href="#end">...</a>\n<p id="end">...</p>', eg:'<a href="#end">Go to the end</a>\n<p>Some text</p>\n<p id="end">The end</p>'}
 ],
 wrong:[
 ['<a src="index.html">Home</a>', '<a href="index.html">Home</a>', ['Links use href. Images use src.', 'লিংকে href, ছবিতে src।']],
@@ -211,9 +211,9 @@ q:[
 {id:'href', t:'fill', q:['Complete the link.', 'লিংকটি সম্পূর্ণ করো।'], c:'<a ___="http://www.example.com">Visit<___>', a:['href', '/a'], e:['href holds the address. The link text goes between the tags.', 'href-এ ঠিকানা থাকে। লিংকের লেখা বসে দুই ট্যাগের মাঝে।']},
 {id:'result', t:'order', q:['Link the word Result to result.html.', 'Result শব্দটিকে result.html-এর সাথে লিংক করো।'], b:['<a href="result.html">', 'Result', '</a>'], x:['<a src="result.html">', '<link>'], e:['A page in the same folder needs only its file name.', 'একই ফোল্ডারের পেজের জন্য শুধু ফাইলের নাম দিলেই হয়।']},
 {id:'home', t:'write', q:['Link the text Home to index.html.', 'Home লেখাটিকে index.html-এর সাথে লিংক করো।'], g:'<a href="index.html">Home</a>', s:'Home', e:['a, href, address, text, closing a.', 'a, href, ঠিকানা, লেখা, তারপর a বন্ধ।']},
-{id:'mail', t:'mcq', q:['Which link opens the email app?', 'কোন লিংকে ইমেইল অ্যাপ খোলে?'], o:['<a href="mailto:me@example.com">', '<a href="me@example.com">', '<mail to="me@example.com">', '<a mail="me@example.com">'], e:['mailto: tells the browser this is an email address.', 'mailto: ব্রাউজারকে জানায় এটি ইমেইল ঠিকানা।']},
+{id:'correct', t:'mcq', q:['Which link is written correctly?', 'কোন লিংকটি সঠিকভাবে লেখা?'], o:['<a href="notice.html">Notice</a>', '<a>notice.html</a>', '<a src="notice.html">Notice</a>', '<link="notice.html">Notice</link>'], e:['The address goes in href and the text between the tags.', 'ঠিকানা থাকে href-এ, লেখা থাকে দুই ট্যাগের মাঝে।']},
 {id:'hash', t:'bug', q:['The link should jump down the same page. Which line is wrong?', 'লিংকটি একই পেজের নিচে যাওয়ার কথা। কোন লাইনটি ভুল?'], l:['<a href="table">Go to tables</a>', '<p>Some text</p>', '<h2 id="table">Tables</h2>'], a:0, f:'<a href="#table">Go to tables</a>', e:['A jump inside the page needs #.', 'একই পেজের ভেতরে যেতে # লাগে।']},
-{id:'blank', t:'write', q:['Link Our College to http://www.example.edu.bd and open it in a new tab.', 'Our College লেখাটিকে http://www.example.edu.bd-এর সাথে লিংক করো, যেন নতুন ট্যাবে খোলে।'], g:'<a href="http://www.example.edu.bd" target="_blank">Our College</a>', s:'<a >Our College</a>', e:['Two attributes are separated by a space.', 'দুটি অ্যাট্রিবিউটের মাঝে ফাঁকা জায়গা থাকে।']}
+{id:'college', t:'write', q:['Write a paragraph Visit our college where only the words our college link to http://www.example.edu.bd.', 'Visit our college প্যারাগ্রাফটি লেখো, যেখানে শুধু our college অংশটি http://www.example.edu.bd-এ লিংক করা।'], g:'<p>Visit <a href="http://www.example.edu.bd">our college</a></p>', s:'<p>Visit our college</p>', e:['Wrap only the words that should be the link.', 'যে শব্দগুলো লিংক হবে, শুধু সেগুলো ঘিরে দাও।']}
 ]},
 
 {id:'img', place:['Shahbagh', 'শাহবাগ'], name:['Images', 'ছবি'],
@@ -336,7 +336,7 @@ q:[
 {id:'order', t:'order', q:['Put the page in order. The heading comes before the paragraph.', 'পেজটি সাজাও। হেডিং প্যারাগ্রাফের আগে থাকবে।'], b:['<html>', '<head><title>Club</title></head>', '<body>', '<h1>ICT Club</h1>', '<p>Join us</p>', '</body>', '</html>'], e:['head, then body, both inside html.', 'আগে head, পরে body, দুটিই html-এর ভেতরে।']},
 {id:'club', t:'write', q:['Write a full page. Tab: Club. Page: h1 heading ICT Club, then a paragraph Join us today with today in bold.', 'সম্পূর্ণ পেজ লেখো। ট্যাবে Club। পেজে h1 হেডিং ICT Club, তারপর প্যারাগ্রাফ Join us today, যেখানে today বোল্ড।'], g:'<html>\n<head>\n<title>Club</title>\n</head>\n<body>\n<h1>ICT Club</h1>\n<p>Join us <b>today</b></p>\n</body>\n</html>', s:'<html>\n\n</html>', e:['The b tag stays inside the paragraph.', 'b ট্যাগটি প্যারাগ্রাফের ভেতরে থাকে।']},
 {id:'admission', t:'write', q:['Write a full page. Tab: Admission. Page: a paragraph Notice, then a numbered list with Form and Photo.', 'সম্পূর্ণ পেজ লেখো। ট্যাবে Admission। পেজে প্যারাগ্রাফ Notice, তারপর নম্বর তালিকায় Form ও Photo।'], g:'<html>\n<head>\n<title>Admission</title>\n</head>\n<body>\n<p>Notice</p>\n<ol>\n<li>Form</li>\n<li>Photo</li>\n</ol>\n</body>\n</html>', s:'', e:['Skeleton first, then the content inside body.', 'আগে কাঠামো, তারপর body-এর ভেতরে কনটেন্ট।']},
-{id:'river', t:'write', q:['Write a full page. Tab: Rivers. Page: h2 heading Padma, the picture river.jpg (160 wide, 90 high), a horizontal line, then the text Home linked to index.html.', 'সম্পূর্ণ পেজ লেখো। ট্যাবে Rivers। পেজে h2 হেডিং Padma, river.jpg ছবি (প্রস্থ 160, উচ্চতা 90), আনুভূমিক রেখা, তারপর index.html-এ লিংক করা Home।'], g:'<html>\n<head>\n<title>Rivers</title>\n</head>\n<body>\n<h2>Padma</h2>\n<img src="river.jpg" width="160" height="90">\n<hr>\n<a href="index.html">Home</a>\n</body>\n</html>', s:'', e:['Four parts, one after another inside the body.', 'body-এর ভেতরে পরপর চারটি অংশ।']},
+{id:'river', t:'write', q:['Write a full page. Tab: Rivers. Page: h2 heading Padma, the picture river.jpg (160 wide, 90 high), a line break, then the text Home linked to index.html.', 'সম্পূর্ণ পেজ লেখো। ট্যাবে Rivers। পেজে h2 হেডিং Padma, river.jpg ছবি (প্রস্থ 160, উচ্চতা 90), একটি br, তারপর index.html-এ লিংক করা Home।'], g:'<html>\n<head>\n<title>Rivers</title>\n</head>\n<body>\n<h2>Padma</h2>\n<img src="river.jpg" width="160" height="90"><br>\n<a href="index.html">Home</a>\n</body>\n</html>', s:'', e:['Four parts, one after another inside the body.', 'body-এর ভেতরে পরপর চারটি অংশ।']},
 {id:'result', t:'write', q:['Write a full page. Tab: Result. Page: h1 heading Result in the centre, then a table with border 1: headings Name and GPA, one row Mitu and 5.00.', 'সম্পূর্ণ পেজ লেখো। ট্যাবে Result। পেজে মাঝখানে h1 হেডিং Result, তারপর border 1-এর টেবিল: হেডিং Name ও GPA, এক সারিতে Mitu ও 5.00।'], g:'<html>\n<head>\n<title>Result</title>\n</head>\n<body>\n<h1 align="center">Result</h1>\n<table border="1">\n<tr><th>Name</th><th>GPA</th></tr>\n<tr><td>Mitu</td><td>5.00</td></tr>\n</table>\n</body>\n</html>', s:'', e:['align goes in the h1 tag.', 'align বসে h1 ট্যাগে।']}
 ]},
 
@@ -353,7 +353,7 @@ q:[
 {id:'result', t:'write', q:['Write this table with border 1. The top row is th, the rest td.', 'border 1 দিয়ে টেবিলটি লেখো। উপরের সারিতে th, বাকিগুলো td।'], g:'<table border="1">\n<tr><th colspan="2">Result</th></tr>\n<tr><td>Physics</td><td>A+</td></tr>\n<tr><td>ICT</td><td>A</td></tr>\n</table>', s:'', e:['Two columns, so Result needs a span of 2.', 'দুটি কলাম, তাই Result-এর span ২।']},
 {id:'link-img', t:'write', q:['Write a table with border 1 and two td cells. The first links ICT to ict.html. The second shows river.jpg, 80 wide and 45 high.', 'border 1 ও দুটি td দিয়ে টেবিল লেখো। প্রথমটিতে ICT, ict.html-এ লিংক করা। দ্বিতীয়টিতে river.jpg, প্রস্থ ৮০ ও উচ্চতা ৪৫।'], g:'<table border="1">\n<tr>\n<td><a href="ict.html">ICT</a></td>\n<td><img src="river.jpg" width="80" height="45"></td>\n</tr>\n</table>', s:'', e:['Links, images and lists can all go inside a cell.', 'সেলের ভেতরে লিংক, ছবি, তালিকা সবই বসানো যায়।']},
 {id:'list-cell', t:'write', q:['Write this with border 1 and td cells. The second cell holds a bulleted list.', 'border 1 ও td দিয়ে লেখো। দ্বিতীয় সেলে বুলেট তালিকা আছে।'], g:'<table border="1">\n<tr>\n<td>Subjects</td>\n<td>\n<ul>\n<li>Bangla</li>\n<li>ICT</li>\n</ul>\n</td>\n</tr>\n</table>', s:'', e:['The whole ul sits between td and its closing tag.', 'পুরো ul বসে td-এর শুরু ও শেষ ট্যাগের মাঝে।']},
-{id:'pic-link', t:'write', q:['The picture river.jpg (80 wide, 45 high) links to http://www.example.com and opens in a new tab. Below it, the formula H₂O in a paragraph.', 'river.jpg ছবিটি (প্রস্থ 80, উচ্চতা 45) http://www.example.com-এ লিংক করা, নতুন ট্যাবে খোলে। নিচে একটি প্যারাগ্রাফে H₂O।'], g:'<a href="http://www.example.com" target="_blank"><img src="river.jpg" width="80" height="45"></a>\n<p>H<sub>2</sub>O</p>', s:'', e:['The img goes where the link text would be.', 'লিংকের লেখার জায়গায় img বসে।']},
+{id:'pic-link', t:'write', q:['The picture river.jpg (80 wide, 45 high) links to http://www.example.com. Below it, the formula H₂O in a paragraph.', 'river.jpg ছবিটি (প্রস্থ 80, উচ্চতা 45) http://www.example.com-এ লিংক করা। নিচে একটি প্যারাগ্রাফে H₂O।'], g:'<a href="http://www.example.com"><img src="river.jpg" width="80" height="45"></a>\n<p>H<sub>2</sub>O</p>', s:'', e:['The img goes where the link text would be.', 'লিংকের লেখার জায়গায় img বসে।']},
 {id:'final', t:'write', q:['Write this table with border 1. The top row is th, the rest td. The last cell has a numbered list.', 'border 1 দিয়ে টেবিলটি লেখো। উপরের সারি th, বাকিগুলো td। শেষ সেলে নম্বর তালিকা আছে।'], g:'<table border="1">\n<tr><th>Group</th><th colspan="2">Subjects</th></tr>\n<tr><td rowspan="2">Science</td><td>Physics</td><td>Math</td></tr>\n<tr>\n<td colspan="2">\n<ol>\n<li>Biology</li>\n<li>ICT</li>\n</ol>\n</td>\n</tr>\n</table>', s:'', e:['If you can write this one, you are ready for the board.', 'এটি লিখতে পারলে তুমি বোর্ডের জন্য প্রস্তুত।']}
 ]}
 ]});

@@ -3,7 +3,7 @@
 A bilingual (English and বাংলা) ICT learning game for HSC students in Bangladesh.
 
 - **HTML Rickshaw**: 18 chapters, 106 questions
-- **C Programming Adventure**: 9 levels, 98 questions, from zero up to the `for`, `while` and `do-while` loops
+- **C Programming Adventure**: 9 levels, 102 questions, from zero up to the `for`, `while` and `do-while` loops, with a focus on the sum of a series
 
 Developer: Abrar Hisham
 

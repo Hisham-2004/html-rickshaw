@@ -475,9 +475,9 @@ function compile(src, R) {
   }
   function print(s, line) {
     R.out += s;
-    if (R.out.length > R.maxOut) { R.out = R.out.slice(0, R.maxOut); throw err(line, 'Too much output. Is this an infinite loop?', 'অনেক বেশি আউটপুট। এটি কি ইনফিনিট লুপ?', 'limit'); }
+    if (R.out.length > R.maxOut) { R.out = R.out.slice(0, R.maxOut); throw err(line, 'Too much output. Check when your loop should stop.', 'অনেক বেশি আউটপুট। লুপটি কখন থামবে দেখো।', 'limit'); }
   }
-  function tick(line) { if (++R.steps > R.maxSteps) throw err(line, 'The program did not stop, so it was ended. This looks like an infinite loop.', 'প্রোগ্রাম থামছিল না, তাই বন্ধ করা হয়েছে। এটি সম্ভবত ইনফিনিট লুপ।', 'limit'); }
+  function tick(line) { if (++R.steps > R.maxSteps) throw err(line, 'The program did not stop, so it was ended. Check the loop condition and the change.', 'প্রোগ্রাম থামছিল না, তাই বন্ধ করা হয়েছে। লুপের শর্ত ও পরিবর্তন দেখো।', 'limit'); }
   function mark(line) { /* remembers a step for the step-by-step view */
     if (!R.trace) return null;
     const vs = visible().filter(v => v.name);

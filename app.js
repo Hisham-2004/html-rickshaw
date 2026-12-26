@@ -19,7 +19,7 @@ prev:['Previous','আগেরটি'], next:['Next','পরেরটি'], prac
 yours:['Your output','তোমার আউটপুট'], goal:['Expected output','যেমন হওয়ার কথা'], code:['Your code','তোমার কোড'], input:['Input','ইনপুট'], inputHelp:['What the user types. scanf() reads it from here.','ব্যবহারকারী যা লিখবে। scanf() এখান থেকে পড়ে।'],
 run:['Run','চালাও'], step:['Step','ধাপে চালাও'], reset:['Reset code','কোড রিসেট'], check:['Check','যাচাই করো'], hint:['Hint','সংকেত'], show:['Show solution','সমাধান দেখাও'], clear:['Clear','মুছে ফেলো'],
 running:['Running…','চলছে…'], nooutput:['No output','কোনো আউটপুট নেই'], line:['Line','লাইন'], warn:['Note','খেয়াল করো'], console:['Output','আউটপুট'], engine:['Runs in this browser','এই ব্রাউজারেই চলে'],
-slow:['The program took too long, so it was stopped. Look for an infinite loop.','প্রোগ্রামটি অনেক সময় নিচ্ছিল, তাই থামানো হয়েছে। ইনফিনিট লুপ আছে কি না দেখো।'], noworker:['This browser could not start the C runner. Open the game in an updated Chrome, Edge, Firefox or Safari.','এই ব্রাউজারে C রানার চালু করা যায়নি। আপডেট করা Chrome, Edge, Firefox বা Safari-তে খোলো।'],
+slow:['The program took too long, so it was stopped. Check the loop condition and the change.','প্রোগ্রামটি অনেক সময় নিচ্ছিল, তাই থামানো হয়েছে। লুপের শর্ত ও পরিবর্তন দেখো।'], noworker:['This browser could not start the C runner. Open the game in an updated Chrome, Edge, Firefox or Safari.','এই ব্রাউজারে C রানার চালু করা যায়নি। আপডেট করা Chrome, Edge, Firefox বা Safari-তে খোলো।'],
 stepOf:['Step','ধাপ'], stepEnd:['The program has ended.','প্রোগ্রাম শেষ হয়েছে।'], stepLine:['About to run line','এবার চলবে লাইন'], condT:['The condition is true.','শর্তটি সত্য।'], condF:['The condition is false.','শর্তটি মিথ্যা।'], sofar:['Output so far','এ পর্যন্ত আউটপুট'], empty:['empty','ফাঁকা'], stepCut:['Only the first 400 steps are shown.','শুধু প্রথম ৪০০ ধাপ দেখানো হচ্ছে।'],
 aboutC:['About the C runner','C রানার সম্পর্কে'], aboutCt:['Your code really runs, in a small C interpreter made for this game and kept apart from the page. It covers everything in these lessons. It is not a full compiler such as GCC: arrays, pointers, strings and files are not included.','তোমার কোড সত্যিই চলে, এই গেমের জন্য তৈরি একটি ছোট C ইন্টারপ্রেটারে, পেজ থেকে আলাদা জায়গায়। এই পাঠগুলোর সবকিছু এতে আছে। এটি GCC-এর মতো পূর্ণ কম্পাইলার নয়: অ্যারে, পয়েন্টার, স্ট্রিং ও ফাইল এতে নেই।'],
 mcq:['Pick one','সঠিকটি বেছে নাও'], predict:['Predict the output','আউটপুট অনুমান করো'], order:['Arrange the code','কোড সাজাও'], fill:['Fill the blanks','শূন্যস্থান পূরণ করো'], bug:['Tap the line with the mistake','ভুল লাইনটিতে চাপ দাও'], write:['Write the code','কোড লেখো'], complete:['Complete the code','কোড সম্পূর্ণ করো'], debug:['Fix the program','প্রোগ্রাম ঠিক করো'], logic:['Logic challenge','লজিক চ্যালেঞ্জ'],
@@ -210,7 +210,7 @@ function snippet(t, s) {
   if (at < 0) at = /^<[^>]+><\//.test(s) && !/""/.test(s) ? s.indexOf('</') : /""/.test(s) ? s.indexOf('""') + 1 : s.length; else s = s.replace('|', '');
   const p = t.selectionStart; insert(t, s); t.setSelectionRange(p + at, p + at);
 }
-const BASIC = {html:['<','>','/','"','='], c:['{','}','(',')',';','"',"'",'&','%','\\n']};
+const BASIC = {html:['<','>','/','"','='], c:['{','}','(',')',';','"',"'",'&','%']};
 function keyLabel(k) {
   if (k === '||') return k; const s = k.replace('|', '');
   if (!k.includes('\n')) return s.trim();

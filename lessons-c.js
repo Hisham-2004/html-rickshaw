@@ -1,6 +1,6 @@
 /* C Programming Adventure: all 9 levels, from zero up to the for, while and do-while loops. Edit lessons and questions here; the game logic is in app.js.
    Every text is ['English', 'বাংলা'].
-   P`...` puts the lines you write inside a normal main() program, so \n in printf stays as you type it.
+   P`...` puts the lines you write inside a normal main() program, so the code stays exactly as you type it.
    Level: id, place, name, keys (editor buttons), teach (lessons), wrong ([bad, good, why]), q (questions).
    Never change an id after students have started: saved progress uses it.
    Question types (t):
@@ -16,9 +16,10 @@ const wrap = (s, inc) => (inc || '#include <stdio.h>') + '\n\nint main() {\n' + 
 const P = s => wrap(s.raw[0]);
 const EMPTY = '#include <stdio.h>\n\nint main() {\n    \n    return 0;\n}';
 const useFor = [/\bfor\b/, ['Use a for loop here.', 'এখানে for লুপ ব্যবহার করো।']];
-const useWhile = [/\bwhile\b/, ['Use a while loop here.', 'এখানে while লুপ ব্যবহার করো।']];
+const useWhile = [/^(?![\s\S]*\bdo\b)[\s\S]*\bwhile\b/, ['Use a while loop here.', 'এখানে while লুপ ব্যবহার করো।']];
 const useDo = [/\bdo\b/, ['Use a do-while loop here.', 'এখানে do-while লুপ ব্যবহার করো।']];
 const useIf = [/\bif\b/, ['Use an if statement here.', 'এখানে if ব্যবহার করো।']];
+const useLoop = [/\b(for|while)\b/, ['Use a loop here.', 'এখানে লুপ ব্যবহার করো।']];
 const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const useScanf = [/\bscanf\b/, ['Read the value with scanf().', 'scanf() দিয়ে মান ইনপুট নাও।']];
 
@@ -32,14 +33,13 @@ notes:[
 ['%f', ['Decimal number (float)', 'দশমিক সংখ্যা (float)']],
 ['%lf', ['Decimal number (double) in scanf()', 'scanf()-এ দশমিক সংখ্যা (double)']],
 ['%c', ['One character (char)', 'একটি ক্যারেক্টার (char)']],
-['%.2f', ['Two digits after the point', 'দশমিকের পরে দুই ঘর']],
-['\\n  \\t', ['New line; tab space', 'নতুন লাইন; ট্যাব ফাঁকা']],
 ['+ - * / %', ['Arithmetic; % is the remainder', 'গাণিতিক; % হলো ভাগশেষ']],
 ['== != < > <= >=', ['Comparison', 'তুলনা']],
 ['&& || !', ['and, or, not', 'এবং, অথবা, না']],
 ['if (…) { } else { }', ['Choose one path', 'একটি পথ বেছে নেয়']],
 ['for (i = 1; i <= 5; i++)', ['Start; condition; change', 'শুরু; শর্ত; পরিবর্তন']],
 ['while (…) { }', ['Repeat while true', 'সত্য থাকা পর্যন্ত চলে']],
+['sum = 0;  sum += i;', ['Add up a series in a loop', 'লুপে ধারার যোগফল']],
 ['do { } while (…);', ['Runs once, then checks', 'একবার চলে, তারপর শর্ত দেখে']]
 ],
 chapters:[
@@ -77,51 +77,41 @@ q:[
 
 /* ------------------------------------------------------------------ 2 */
 {id:'printf', place:['Printf Street', 'প্রিন্টএফ স্ট্রিট'], name:['Output with printf()', 'printf() দিয়ে আউটপুট'],
-keys:['printf("|");', '\\n', '\\t', '%d', '%.2f', '%c'],
+keys:['printf("|");', 'return 0;', 'int main() {\n    |\n    return 0;\n}'],
 teach:[
-{h:['Printing text', 'লেখা প্রিন্ট করা'], p:['printf() shows output on the screen. Whatever you write between the double quotes appears as it is. The next printf() continues on the same line.', 'printf() স্ক্রিনে আউটপুট দেখায়। ডাবল কোটের ভেতরে যা লেখো, তাই দেখা যায়। পরের printf() একই লাইনে চলতে থাকে।'], syn:'printf("text");', eg:P`printf("Dhaka");
-printf("Sylhet");`},
-{h:['Newline \\n', 'নতুন লাইন \\n'], p:['\\n moves to a new line. It is an escape sequence: a backslash and a letter that together mean one special character. You can put \\n anywhere inside the quotes.', '\\n নতুন লাইনে নেয়। এটি একটি এস্কেপ সিকোয়েন্স: ব্যাকস্ল্যাশ ও একটি অক্ষর মিলে একটি বিশেষ ক্যারেক্টার। কোটের ভেতরে যেকোনো জায়গায় \\n বসানো যায়।'], syn:'printf("line 1\\nline 2\\n");', eg:P`printf("Dhaka\n");
-printf("Sylhet\nKhulna\n");`},
-{h:['Tab \\t and other escapes', 'ট্যাব \\t ও অন্যান্য'], p:['\\t jumps to the next tab stop, which helps to line things up. Use \\" to print a double quote and \\\\ to print a backslash.', '\\t পরের ট্যাব ঘরে নিয়ে যায়, এতে লেখা সারিবদ্ধ করা সহজ হয়। ডাবল কোট প্রিন্ট করতে \\" আর ব্যাকস্ল্যাশ প্রিন্ট করতে \\\\ লেখো।'], syn:'\\t   \\"   \\\\', eg:P`printf("Name\tRoll\n");
-printf("Rafi\t12\n");
-printf("He said \"Hi\"\n");`},
-{h:['Printing numbers', 'সংখ্যা প্রিন্ট করা'], p:['To print a number, put a format specifier inside the quotes and the number after a comma. %d is for whole numbers and %f is for decimals. %.2f shows two digits after the point. printf() can also print the result of a calculation.', 'সংখ্যা প্রিন্ট করতে কোটের ভেতরে ফরম্যাট স্পেসিফায়ার আর কমার পরে সংখ্যাটি দাও। পূর্ণসংখ্যার জন্য %d, দশমিকের জন্য %f। %.2f দশমিকের পরে দুই ঘর দেখায়। printf() হিসাবের ফলও প্রিন্ট করতে পারে।'], syn:'printf("%d", 25);\nprintf("%.2f", 3.5);', eg:P`printf("%d\n", 25);
-printf("%d\n", 10 + 5);
-printf("%f\n", 3.5);
-printf("%.2f\n", 3.5);`},
-{h:['Text and numbers together', 'লেখা ও সংখ্যা একসাথে'], p:['Each % specifier takes one value, in order from left to right. The number of specifiers and values must match. To print a % sign itself, write %%.', 'প্রতিটি % স্পেসিফায়ার বাম থেকে ডানে ক্রমানুসারে একটি করে মান নেয়। স্পেসিফায়ার ও মানের সংখ্যা সমান হতে হবে। % চিহ্ন নিজেই প্রিন্ট করতে %% লেখো।'], syn:'printf("%d + %d = %d", 2, 3, 2 + 3);', eg:P`printf("%d + %d = %d\n", 2, 3, 2 + 3);
-printf("Marks: %d%%\n", 85);`}
+{h:['Printing text', 'লেখা প্রিন্ট করা'], p:['printf() shows output on the screen. Whatever you write between the double quotes appears exactly as it is.', 'printf() স্ক্রিনে আউটপুট দেখায়। ডাবল কোটের ভেতরে যা লেখো, হুবহু তাই দেখা যায়।'], syn:'printf("text");', eg:P`printf("Welcome to Dhaka");`},
+{h:['Several printf() lines', 'একাধিক printf()'], p:['The lines run from top to bottom. The next printf() continues right after the last one, on the same line. If you want a space between them, write the space inside the quotes.', 'লাইনগুলো উপর থেকে নিচে চলে। পরের printf() আগেরটির ঠিক পরে, একই লাইনে শুরু হয়। মাঝে ফাঁকা চাইলে কোটের ভেতরেই ফাঁকা রাখো।'], syn:'printf("Dhaka ");\nprintf("Sylhet");', eg:P`printf("Dhaka");
+printf("Sylhet ");
+printf("Khulna");`},
+{h:['Numbers inside quotes are text', 'কোটের ভেতরের সংখ্যাও লেখা'], p:['C does not calculate anything inside quotes. printf("5 + 3"); prints 5 + 3, not 8. In the next level you will learn to print the value of a number.', 'কোটের ভেতরে C কোনো হিসাব করে না। printf("5 + 3"); লিখলে 5 + 3-ই প্রিন্ট হয়, 8 নয়। সংখ্যার মান প্রিন্ট করা পরের লেভেলে শিখবে।'], syn:'printf("5 + 3");   prints 5 + 3', eg:P`printf("5 + 3");
+printf(" is a sum");`}
 ],
 wrong:[
 ['printf(Hello);', 'printf("Hello");', ['Text must be in double quotes.', 'লেখা ডাবল কোটের ভেতরে থাকতে হবে।']],
-['printf("Hi"/n);', 'printf("Hi\\n");', ['It is a backslash, and it goes inside the quotes.', 'এটি ব্যাকস্ল্যাশ, আর বসে কোটের ভেতরে।']],
-['printf("%d", 2.5);', 'printf("%f", 2.5);', ['%d is for whole numbers. Decimals need %f.', '%d পূর্ণসংখ্যার জন্য। দশমিকে %f লাগে।']]
+["printf('Hello');", 'printf("Hello");', ['Text needs double quotes, not single quotes.', 'লেখায় সিঙ্গেল নয়, ডাবল কোট লাগে।']],
+['print("Hello");', 'printf("Hello");', ['The name is printf, with an f.', 'নামটি printf, শেষে f আছে।']]
 ],
 q:[
 {id:'same', t:'predict', q:['What does this program print?', 'প্রোগ্রামটি কী প্রিন্ট করবে?'], c:P`printf("Tea");
-printf("Milk");`, o:['TeaMilk', 'Tea\nMilk', 'Tea Milk', 'Tea, Milk'], e:['printf() does not go to a new line by itself.', 'printf() নিজে থেকে নতুন লাইনে যায় না।']},
-{id:'nl', t:'fill', q:['Move Milk to a new line.', 'Milk লেখাটি নতুন লাইনে নাও।'], c:'printf("Tea___Milk");', a:['\\n'], e:['\\n is the newline.', '\\n হলো নতুন লাইন।']},
-{id:'nlpred', t:'predict', q:['What does this program print?', 'প্রোগ্রামটি কী প্রিন্ট করবে?'], c:P`printf("A\nB");
-printf("C\n");`, o:['A\nBC', 'A\nB\nC', 'ABC', 'A B C'], e:['There is no \\n between B and C, so they stay together.', 'B ও C-এর মাঝে \\n নেই, তাই পাশাপাশি থাকে।']},
-{id:'tab', t:'mcq', q:['Which escape sequence gives a tab space?', 'কোন এস্কেপ সিকোয়েন্স ট্যাবের ফাঁকা দেয়?'], o:['\\t', '\\n', '\\s', '/t'], e:['t is for tab.', 't মানে tab।']},
-{id:'spec', t:'fill', q:['Print the whole number 50.', 'পূর্ণসংখ্যা 50 প্রিন্ট করো।'], c:'printf("___", 50);', a:[['%d', '%i']], e:['%d is the specifier for int.', 'int-এর স্পেসিফায়ার %d।']},
-{id:'sum', t:'predict', q:['What does this program print?', 'প্রোগ্রামটি কী প্রিন্ট করবে?'], c:P`printf("5 + 3 = %d", 5 + 3);`, o:['5 + 3 = 8', '8 = 8', '5 + 3 = 5 + 3', '5 + 3 = %d'], e:['Text in quotes stays as it is. %d is replaced by 8.', 'কোটের লেখা যেমন আছে তেমনই থাকে। %d-এর জায়গায় 8 বসে।']},
-{id:'quote', t:'bug', q:['One line has a mistake.', 'একটি লাইনে ভুল আছে।'], l:['#include <stdio.h>', 'int main() {', '    printf("Good morning\\n");', '    printf("Good night\\n);', '    return 0;', '}'], a:3, f:'    printf("Good night\\n");', e:['The closing double quote is missing.', 'শেষের ডাবল কোটটি নেই।']},
-{id:'dec', t:'predict', q:['What does this program print?', 'প্রোগ্রামটি কী প্রিন্ট করবে?'], c:P`printf("%.1f", 2.75 + 1);`, o:['3.8', '3.75', '3.750000', '4'], e:['3.75 rounded to one digit is 3.8.', '3.75-কে এক ঘরে রাউন্ড করলে 3.8।']},
-{id:'order', t:'order', q:['Print Name, then Rafi on the next line.', 'Name, পরের লাইনে Rafi প্রিন্ট করো।'], b:['#include <stdio.h>', 'int main() {', '    printf("Name\\n");', '    printf("Rafi\\n");', '    return 0;', '}'], e:['Instructions run from top to bottom.', 'নির্দেশ উপর থেকে নিচে চলে।']},
-{id:'fix', t:'code', kind:'debug', q:['Fix the program so that it prints 3.50', 'প্রোগ্রামটি ঠিক করো, যেন 3.50 প্রিন্ট হয়।'], s:P`printf("%d", 3.5);`, g:P`printf("%.2f", 3.5);`, tests:[['', '3.50']], h:['Decimals need f, and two digits after the point need .2 before it.', 'দশমিকে f লাগে, আর দুই ঘরের জন্য তার আগে .2 লাগে।'], e:['%.2f prints a decimal number with two digits.', '%.2f দশমিক সংখ্যা দুই ঘরে দেখায়।']},
-{id:'three', t:'code', kind:'write', q:['Print Dhaka, Khulna and Sylhet on three separate lines.', 'Dhaka, Khulna ও Sylhet তিনটি আলাদা লাইনে প্রিন্ট করো।'], s:EMPTY, g:P`printf("Dhaka\n");
-printf("Khulna\n");
-printf("Sylhet\n");`, tests:[['', 'Dhaka\nKhulna\nSylhet']], lines:1, h:['End each name with \\n.', 'প্রতিটি নামের শেষে \\n দাও।'], e:['One printf() with two \\n also works.', 'দুটি \\n দিয়ে একটি printf()-এও হয়।']},
-{id:'mul', t:'code', kind:'write', q:['Print the result of 12 multiplied by 15, using %d. The output must be exactly: Answer = 180', '%d ব্যবহার করে 12 ও 15-এর গুণফল প্রিন্ট করো। আউটপুট হবে ঠিক এমন: Answer = 180'], s:EMPTY, g:P`printf("Answer = %d", 12 * 15);`, tests:[['', 'Answer = 180']], need:[[/%[di]/, ['Use %d and let C do the multiplication.', '%d ব্যবহার করো, গুণটা C-কে করতে দাও।']]], h:['Write 12 * 15 after the comma.', 'কমার পরে 12 * 15 লেখো।'], e:['C works out 12 * 15 first, then prints it in place of %d.', 'C আগে 12 * 15 হিসাব করে, তারপর %d-এর জায়গায় বসায়।']}
+printf("Milk");`, o:['TeaMilk', 'Tea Milk', 'Tea, Milk', 'MilkTea'], e:['There is no space inside the quotes, so the words join.', 'কোটের ভেতরে ফাঁকা নেই, তাই শব্দ দুটি জোড়া লাগে।']},
+{id:'name', t:'fill', q:['Print Good morning.', 'Good morning প্রিন্ট করো।'], c:'___("Good morning")___', a:['printf', ';'], e:['printf, brackets, quotes, semicolon.', 'printf, বন্ধনী, কোট, সেমিকোলন।']},
+{id:'space', t:'mcq', q:['Which line prints Dhaka with a space after it?', 'কোন লাইনটি Dhaka-এর পরে একটি ফাঁকাসহ প্রিন্ট করে?'], o:['printf("Dhaka ");', 'printf ("Dhaka");', 'printf("Dhaka") ;', 'printf( "Dhaka" );'], e:['Only a space inside the quotes is printed.', 'শুধু কোটের ভেতরের ফাঁকাই প্রিন্ট হয়।']},
+{id:'textnum', t:'predict', q:['What does this program print?', 'প্রোগ্রামটি কী প্রিন্ট করবে?'], c:P`printf("10 + 20");`, o:['10 + 20', '30', '1020', '10 20'], e:['Everything in quotes is text, so nothing is added.', 'কোটের ভেতরের সব লেখা, তাই যোগ হয় না।']},
+{id:'quote', t:'bug', q:['One line has a mistake.', 'একটি লাইনে ভুল আছে।'], l:['#include <stdio.h>', 'int main() {', '    printf("Good morning ");', '    printf("Good night);', '    return 0;', '}'], a:3, f:'    printf("Good night");', e:['The closing double quote is missing.', 'শেষের ডাবল কোটটি নেই।']},
+{id:'order2', t:'order', q:['Arrange the program so that it prints: Name: Rafi', 'প্রোগ্রামটি সাজাও, যেন প্রিন্ট হয়: Name: Rafi'], b:['#include <stdio.h>', 'int main() {', '    printf("Name: ");', '    printf("Rafi");', '    return 0;', '}'], e:['Instructions run from top to bottom.', 'নির্দেশ উপর থেকে নিচে চলে।']},
+{id:'fix2', t:'code', kind:'debug', q:['Fix the program so that it prints Hello Dhaka', 'প্রোগ্রামটি ঠিক করো, যেন Hello Dhaka প্রিন্ট হয়।'], s:P`printf("Hello ")
+printf(Dhaka);`, g:P`printf("Hello ");
+printf("Dhaka");`, tests:[['', 'Hello Dhaka']], h:['One line needs a semicolon. The other needs quotes.', 'এক লাইনে সেমিকোলন নেই, অন্যটিতে কোট নেই।'], e:['Text needs quotes, and every statement needs a semicolon.', 'লেখায় কোট লাগে, আর প্রতিটি স্টেটমেন্টে সেমিকোলন।']},
+{id:'love', t:'code', kind:'write', q:['Print exactly: I love Bangladesh', 'হুবহু প্রিন্ট করো: I love Bangladesh'], s:EMPTY, g:P`printf("I love Bangladesh");`, tests:[['', 'I love Bangladesh']], h:['One printf() line is enough.', 'একটি printf() লাইনই যথেষ্ট।'], e:['Spaces inside the quotes are printed too.', 'কোটের ভেতরের ফাঁকাও প্রিন্ট হয়।']},
+{id:'two', t:'code', kind:'write', q:['Use two printf() lines to print: Dhaka is the capital', 'দুটি printf() লাইন দিয়ে প্রিন্ট করো: Dhaka is the capital'], s:EMPTY, g:P`printf("Dhaka is ");
+printf("the capital");`, tests:[['', 'Dhaka is the capital']], need:[[/printf[\s\S]*printf/, ['Use two printf() lines.', 'দুটি printf() লাইন ব্যবহার করো।']]], h:['Keep a space at the end of the first text.', 'প্রথম লেখার শেষে একটি ফাঁকা রাখো।'], e:['The second printf() carries on from the first.', 'দ্বিতীয় printf() প্রথমটির পর থেকেই চলে।']}
 ]},
 
 /* ------------------------------------------------------------------ 3 */
 {id:'scanf', place:['Scanf Station', 'স্ক্যানএফ স্টেশন'], name:['Input with scanf()', 'scanf() দিয়ে ইনপুট'],
 keys:['scanf("%d", &|);', 'scanf("%f", &|);', 'scanf(" %c", &|);', 'printf("|");', 'int |;', 'float |;', '&'],
 teach:[
-{h:['A box for the input', 'ইনপুট রাখার বাক্স'], p:['Before a program can read a number, it needs a place to keep it. int a; makes a box named a that can hold a whole number. This box is called a variable. The next level explains variables fully.', 'প্রোগ্রাম কোনো সংখ্যা পড়ার আগে সেটি রাখার জায়গা চাই। int a; লিখলে a নামে একটি বাক্স তৈরি হয়, যাতে একটি পূর্ণসংখ্যা থাকে। এই বাক্সকে ভেরিয়েবল বলে। পরের লেভেলে ভেরিয়েবল বিস্তারিত আছে।'], syn:'int a;', eg:P`int a;
+{h:['A box for a number', 'সংখ্যা রাখার বাক্স'], p:['A program needs a place to keep a number. int a; makes a box named a that can hold a whole number. This box is called a variable. To show its value, put %d inside the quotes and the name after a comma. The value of a takes the place of %d.', 'সংখ্যা রাখার জন্য প্রোগ্রামের একটি জায়গা চাই। int a; লিখলে a নামে একটি বাক্স তৈরি হয়, যাতে একটি পূর্ণসংখ্যা থাকে। এই বাক্সকে ভেরিয়েবল বলে। মান দেখাতে কোটের ভেতরে %d আর কমার পরে নামটি লেখো। %d-এর জায়গায় a-এর মান বসে।'], syn:'int a;\nprintf("%d", a);', eg:P`int a;
 a = 7;
 printf("a = %d", a);`},
 {h:['Reading a whole number', 'পূর্ণসংখ্যা ইনপুট'], p:['scanf() waits for the user to type something and stores it in a variable. Here the input box below the code works as the keyboard. Change the number there and run again.', 'scanf() ব্যবহারকারীর লেখার জন্য অপেক্ষা করে এবং তা ভেরিয়েবলে রাখে। এখানে কোডের নিচের ইনপুট বক্সটি কিবোর্ডের কাজ করে। সেখানে সংখ্যা বদলে আবার চালাও।'], syn:'scanf("%d", &a);', eg:P`int age;
@@ -134,7 +124,7 @@ printf("%d", a);`, in:'25'},
 char group;
 scanf("%f", &gpa);
 scanf(" %c", &group);
-printf("GPA %.2f, group %c", gpa, group);`, in:'4.83\nS'},
+printf("GPA %f, group %c", gpa, group);`, in:'4.5 S'},
 {h:['Format specifiers', 'ফরম্যাট স্পেসিফায়ার'], p:['The specifier must match the type of the variable: %d for int, %f for float, %c for char, %lf for double. One scanf() can read two values. Type them with a space or Enter between them.', 'স্পেসিফায়ার ভেরিয়েবলের টাইপের সাথে মিলতে হবে: int-এ %d, float-এ %f, char-এ %c, double-এ %lf। একটি scanf() দুটি মানও পড়তে পারে। মাঝে স্পেস বা Enter দিয়ে লেখো।'], syn:'scanf("%d %d", &a, &b);', eg:P`int a, b;
 scanf("%d %d", &a, &b);
 printf("Sum = %d", a + b);`, in:'12 30'}
@@ -161,11 +151,11 @@ printf("%d", n * 2);`, g:P`int n;
 scanf("%d", &n);
 
 printf("%d", n * 2);`, tests:[['5', '10'], ['21', '42'], ['-3', '-6']], need:[useScanf], h:['Use scanf() with %d and &n.', 'scanf()-এ %d ও &n ব্যবহার করো।'], e:['scanf() fills n, then printf() uses it.', 'scanf() n-এ মান রাখে, তারপর printf() ব্যবহার করে।']},
-{id:'debug', t:'code', kind:'debug', q:['Fix the program. It should read a decimal number and print it with one digit after the point.', 'প্রোগ্রামটি ঠিক করো। এটি একটি দশমিক সংখ্যা পড়ে দশমিকের পরে এক ঘরে প্রিন্ট করবে।'], s:P`float t;
+{id:'debug', t:'code', kind:'debug', q:['Fix the program. It should read a decimal number and print it.', 'প্রোগ্রামটি ঠিক করো। এটি একটি দশমিক সংখ্যা পড়ে সেটি প্রিন্ট করবে।'], s:P`float t;
 scanf("%d", t);
-printf("%.1f", t);`, g:P`float t;
+printf("%f", t);`, g:P`float t;
 scanf("%f", &t);
-printf("%.1f", t);`, tests:[['36.5', '36.5'], ['98.44', '98.4']], h:['The scanf() line has two mistakes: the specifier and a missing sign.', 'scanf() লাইনে দুটি ভুল: স্পেসিফায়ার আর একটি বাদ পড়া চিহ্ন।'], e:['float needs %f, and scanf() needs &.', 'float-এ %f লাগে, আর scanf()-এ & লাগে।']},
+printf("%f", t);`, tests:[['36.5', '36.500000'], ['98.25', '98.250000']], h:['The scanf() line has two mistakes: the specifier and a missing sign.', 'scanf() লাইনে দুটি ভুল: স্পেসিফায়ার আর একটি বাদ পড়া চিহ্ন।'], e:['float needs %f, and scanf() needs &. %f shows six digits after the point.', 'float-এ %f লাগে, আর scanf()-এ & লাগে। %f দশমিকের পরে ছয় ঘর দেখায়।']},
 {id:'echo', t:'code', kind:'write', q:['Read one character and print it twice, side by side. For input A print AA.', 'একটি ক্যারেক্টার পড়ে পাশাপাশি দুবার প্রিন্ট করো। ইনপুট A হলে প্রিন্ট হবে AA।'], s:EMPTY, g:P`char c;
 scanf(" %c", &c);
 printf("%c%c", c, c);`, tests:[['A', 'AA'], ['z', 'zz'], ['7', '77']], need:[useScanf], h:['Declare char c; then read it with %c and print it with "%c%c".', 'char c; লেখো, %c দিয়ে পড়ো, তারপর "%c%c" দিয়ে প্রিন্ট করো।'], e:['Two %c need two values, so c is written twice.', 'দুটি %c-এর জন্য দুটি মান লাগে, তাই c দুবার লেখা।']},
@@ -179,9 +169,9 @@ printf("%d", a + b);`, tests:[['5 3', '8'], ['100 250', '350'], ['-4 4', '0']], 
 keys:['int | = 0;', 'float |;', 'double |;', 'char | = \'A\';', 'const ', 'printf("|");', 'scanf("%d", &|);'],
 teach:[
 {h:['What is a variable?', 'ভেরিয়েবল কী?'], p:['A variable is a named box in the computer\'s memory. It has a type, a name and a value. The value can change while the program runs. Giving a new value removes the old one.', 'ভেরিয়েবল হলো কম্পিউটারের মেমোরিতে নাম দেওয়া একটি বাক্স। এর একটি টাইপ, একটি নাম ও একটি মান থাকে। প্রোগ্রাম চলার সময় মান বদলাতে পারে। নতুন মান দিলে পুরোনোটি মুছে যায়।'], syn:'type name = value;', eg:P`int marks = 70;
-printf("%d\n", marks);
+printf("%d ", marks);
 marks = 85;
-printf("%d\n", marks);`},
+printf("%d ", marks);`},
 {h:['Declaration and initialization', 'ডিক্লেয়ারেশন ও ইনিশিয়ালাইজেশন'], p:['Declaration makes the box: int a;. Initialization puts in the first value: int a = 5;. A variable with no value holds garbage, so always give it a value before you use it. In C, = means "store the right side in the left side".', 'ডিক্লেয়ারেশন বাক্সটি তৈরি করে: int a;। ইনিশিয়ালাইজেশন প্রথম মানটি রাখে: int a = 5;। মান না দিলে ভেরিয়েবলে এলোমেলো (গার্বেজ) মান থাকে, তাই ব্যবহারের আগে মান দাও। C-তে = মানে "ডান পাশের মান বাম পাশে রাখো"।'], syn:'int a;        declaration\nint b = 5;    declaration + initialization\nint x, y, z;  three at once', eg:P`int a;
 int b = 5;
 a = 10;
@@ -191,13 +181,13 @@ int roll2 = 14;
 printf("%d %d", total_marks, roll2);`},
 {h:['int and float', 'int ও float'], p:['int keeps whole numbers and takes 4 bytes on modern compilers. float keeps decimal numbers, also in 4 bytes, and is accurate to about 6 digits. If you store 5.9 in an int, only 5 stays.', 'int পূর্ণসংখ্যা রাখে, আধুনিক কম্পাইলারে ৪ বাইট জায়গা নেয়। float দশমিক সংখ্যা রাখে, এটিও ৪ বাইট, প্রায় ৬ ঘর পর্যন্ত সঠিক। int-এ 5.9 রাখলে শুধু 5 থাকে।'], syn:'int age = 17;\nfloat gpa = 4.75;', eg:P`int a = 5.9;
 float b = 5.9;
-printf("%d\n", a);
-printf("%f\n", b);`},
+printf("%d ", a);
+printf("%f ", b);`},
 {h:['char and double', 'char ও double'], p:['char keeps one character in single quotes and takes 1 byte. Inside, it is a number: the ASCII code. \'A\' is 65. double keeps decimal numbers in 8 bytes with about 15 digits, so it is more accurate than float.', 'char সিঙ্গেল কোটে একটি ক্যারেক্টার রাখে, ১ বাইট নেয়। ভেতরে এটি আসলে একটি সংখ্যা: ASCII কোড। \'A\' হলো 65। double দশমিক সংখ্যা ৮ বাইটে প্রায় ১৫ ঘর পর্যন্ত রাখে, তাই float-এর চেয়ে বেশি সঠিক।'], syn:'char grade = \'A\';\ndouble pi = 3.14159265;', eg:P`char grade = 'A';
 double pi = 3.14159265;
-printf("%c %d\n", grade, grade);
-printf("%.8f\n", pi);`},
-{h:['Constants', 'ধ্রুবক'], p:['A constant is a value that never changes. Write const before the type, or use #define at the top. If you try to change it later, the compiler gives an error.', 'ধ্রুবক হলো যে মান কখনো বদলায় না। টাইপের আগে const লেখো, অথবা উপরে #define ব্যবহার করো। পরে বদলাতে গেলে কম্পাইলার এরর দেয়।'], syn:'const float PI = 3.1416;\n#define MAX 100', eg:'#include <stdio.h>\n#define MAX 100\n\nint main() {\n    const float PI = 3.1416;\n    printf("%.4f %d", PI, MAX);\n    return 0;\n}'}
+printf("%c %d ", grade, grade);
+printf("%f", pi);`},
+{h:['Constants', 'ধ্রুবক'], p:['A constant is a value that never changes. Write const before the type, or use #define at the top. If you try to change it later, the compiler gives an error.', 'ধ্রুবক হলো যে মান কখনো বদলায় না। টাইপের আগে const লেখো, অথবা উপরে #define ব্যবহার করো। পরে বদলাতে গেলে কম্পাইলার এরর দেয়।'], syn:'const float PI = 3.1416;\n#define MAX 100', eg:'#include <stdio.h>\n#define MAX 100\n\nint main() {\n    const float PI = 3.1416;\n    printf("%f %d", PI, MAX);\n    return 0;\n}'}
 ],
 wrong:[
 ['int 2nd = 5;', 'int second = 5;', ['A name cannot start with a digit.', 'নাম সংখ্যা দিয়ে শুরু হতে পারে না।']],
@@ -228,9 +218,9 @@ a = b;
 b = t;
 
 printf("%d %d", a, b);`, tests:[['', '9 4']], need:[[/\bt\s*=/, ['Store one value in t first.', 'আগে একটি মান t-তে রাখো।']]], h:['Save a in t. Then copy b into a. Then copy t into b.', 'a-এর মান t-তে রাখো। তারপর b-এর মান a-তে, শেষে t-এর মান b-তে।'], e:['Without t, the first value would be lost.', 't না থাকলে প্রথম মানটি হারিয়ে যেত।']},
-{id:'area', t:'code', kind:'write', q:['Read the length and width of a rectangle (decimal numbers) and print its area with two digits after the point.', 'একটি আয়তক্ষেত্রের দৈর্ঘ্য ও প্রস্থ (দশমিক সংখ্যা) পড়ে ক্ষেত্রফল দশমিকের পরে দুই ঘরে প্রিন্ট করো।'], s:EMPTY, g:P`float l, w;
+{id:'area', t:'code', kind:'write', q:['Read the length and width of a rectangle (decimal numbers) and print its area.', 'একটি আয়তক্ষেত্রের দৈর্ঘ্য ও প্রস্থ (দশমিক সংখ্যা) পড়ে ক্ষেত্রফল প্রিন্ট করো।'], s:EMPTY, g:P`float l, w;
 scanf("%f %f", &l, &w);
-printf("%.2f", l * w);`, tests:[['4 5', '20.00'], ['2.5 3', '7.50'], ['1.5 1.5', '2.25']], need:[useScanf], h:['Use float for both, %f to read, and %.2f to print.', 'দুটিই float, পড়তে %f, প্রিন্টে %.2f।'], e:['Area is length times width.', 'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।']}
+printf("%f", l * w);`, tests:[['4 5', '20.000000'], ['2.5 3', '7.500000'], ['1.5 1.5', '2.250000']], need:[useScanf], h:['Use float for both, and %f to read and to print.', 'দুটিই float, পড়তে ও প্রিন্টে %f।'], e:['Area is length times width.', 'ক্ষেত্রফল = দৈর্ঘ্য × প্রস্থ।']}
 ]},
 
 /* ------------------------------------------------------------------ 5 */
@@ -238,34 +228,34 @@ printf("%.2f", l * w);`, tests:[['4 5', '20.00'], ['2.5 3', '7.50'], ['1.5 1.5',
 keys:['int |;', 'scanf("%d", &|);', 'printf("%d", |);', '%', '==', '&&', '||', '+='],
 teach:[
 {h:['Arithmetic operators', 'গাণিতিক অপারেটর'], p:['+ adds, - subtracts, * multiplies and / divides. In C you must write *, so 2 * a and never 2a.', '+ যোগ, - বিয়োগ, * গুণ, / ভাগ করে। C-তে গুণের জন্য * লিখতেই হবে, তাই 2 * a, কখনো 2a নয়।'], syn:'a + b   a - b   a * b   a / b', eg:P`int a = 20, b = 6;
-printf("%d\n", a + b);
-printf("%d\n", a - b);
-printf("%d\n", a * b);`},
+printf("%d ", a + b);
+printf("%d ", a - b);
+printf("%d ", a * b);`},
 {h:['Dividing whole numbers', 'পূর্ণসংখ্যার ভাগ'], p:['When both sides are int, the answer is an int and the decimal part is lost: 7 / 2 is 3. If one side is a decimal, the answer is a decimal: 7 / 2.0 is 3.5. You can also write (float)a / b.', 'দুই পাশেই int থাকলে ফলও int হয়, দশমিক অংশ হারিয়ে যায়: 7 / 2 হলো 3। এক পাশ দশমিক হলে ফলও দশমিক: 7 / 2.0 হলো 3.5। (float)a / b-ও লেখা যায়।'], syn:'7 / 2      gives 3\n7 / 2.0    gives 3.5', eg:P`int a = 7, b = 2;
-printf("%d\n", a / b);
-printf("%f\n", a / 2.0);
-printf("%f\n", (float)a / b);`},
-{h:['The remainder operator %', 'ভাগশেষ অপারেটর %'], p:['% gives what is left after dividing. 17 % 5 is 2. It works only with whole numbers. If n % 2 is 0, then n is even. n % 10 gives the last digit.', '% ভাগ করার পর যা বাকি থাকে তা দেয়। 17 % 5 হলো 2। এটি শুধু পূর্ণসংখ্যায় চলে। n % 2 যদি 0 হয়, n জোড়। n % 10 শেষ অঙ্কটি দেয়।'], syn:'a % b', eg:P`printf("%d\n", 17 % 5);
-printf("%d\n", 10 % 2);
-printf("%d\n", 1234 % 10);`},
+printf("%d ", a / b);
+printf("%f ", a / 2.0);
+printf("%f ", (float)a / b);`},
+{h:['The remainder operator %', 'ভাগশেষ অপারেটর %'], p:['% gives what is left after dividing. 17 % 5 is 2. It works only with whole numbers. If n % 2 is 0, then n is even. n % 10 gives the last digit.', '% ভাগ করার পর যা বাকি থাকে তা দেয়। 17 % 5 হলো 2। এটি শুধু পূর্ণসংখ্যায় চলে। n % 2 যদি 0 হয়, n জোড়। n % 10 শেষ অঙ্কটি দেয়।'], syn:'a % b', eg:P`printf("%d ", 17 % 5);
+printf("%d ", 10 % 2);
+printf("%d ", 1234 % 10);`},
 {h:['Relational operators', 'রিলেশনাল অপারেটর'], p:['These compare two values. The answer is 1 for true and 0 for false. Remember that == compares, while a single = stores a value.', 'এগুলো দুটি মান তুলনা করে। সত্য হলে ফল 1, মিথ্যা হলে 0। মনে রাখো, == তুলনা করে, আর একটি = মান রাখে।'], syn:'==  equal        !=  not equal\n<   less         >   greater\n<=  less or equal   >=  greater or equal', eg:P`int a = 5, b = 8;
-printf("%d\n", a < b);
-printf("%d\n", a == b);
-printf("%d\n", a != b);`},
+printf("%d ", a < b);
+printf("%d ", a == b);
+printf("%d ", a != b);`},
 {h:['Logical operators', 'লজিক্যাল অপারেটর'], p:['&& (and) is true only when both sides are true. || (or) is true when at least one side is true. ! (not) turns true into false and false into true.', '&& (এবং) সত্য হয় যখন দুই পাশই সত্য। || (অথবা) সত্য হয় যখন অন্তত এক পাশ সত্য। ! (না) সত্যকে মিথ্যা, মিথ্যাকে সত্য করে।'], syn:'a && b    a || b    !a', eg:P`int age = 16;
-printf("%d\n", age > 10 && age < 20);
-printf("%d\n", age < 10 || age > 60);
-printf("%d\n", !(age > 10));`},
+printf("%d ", age > 10 && age < 20);
+printf("%d ", age < 10 || age > 60);
+printf("%d ", !(age > 10));`},
 {h:['Assignment operators', 'অ্যাসাইনমেন্ট অপারেটর'], p:['a += 5 is a short way to write a = a + 5. The same works with -=, *=, /= and %=. a++ adds 1 to a, and a-- takes 1 away.', 'a += 5 হলো a = a + 5-এর সংক্ষিপ্ত রূপ। -=, *=, /=, %= একইভাবে কাজ করে। a++ মানে a-তে 1 যোগ, a-- মানে 1 বিয়োগ।'], syn:'a += 5;   a -= 2;   a *= 3;   a++;   a--;', eg:P`int a = 10;
 a += 5;
-printf("%d\n", a);
+printf("%d ", a);
 a *= 2;
-printf("%d\n", a);
+printf("%d ", a);
 a--;
-printf("%d\n", a);`},
-{h:['Which operator goes first?', 'কোন অপারেটর আগে?'], p:['*, / and % are done before + and -. Then come comparisons, then &&, then ||. The = is done last. Operators of the same level go from left to right. Use brackets ( ) when you are unsure.', '+ ও --এর আগে *, / ও % হয়। তারপর তুলনা, তারপর &&, তারপর ||। সবশেষে =। একই স্তরের হলে বাম থেকে ডানে চলে। সন্দেহ হলে বন্ধনী ( ) দাও।'], syn:'( )   then  * / %   then  + -   then  < > ==   then  &&  ||', eg:P`printf("%d\n", 2 + 3 * 4);
-printf("%d\n", (2 + 3) * 4);
-printf("%d\n", 20 / 5 * 2);`}
+printf("%d ", a);`},
+{h:['Which operator goes first?', 'কোন অপারেটর আগে?'], p:['*, / and % are done before + and -. Then come comparisons, then &&, then ||. The = is done last. Operators of the same level go from left to right. Use brackets ( ) when you are unsure.', '+ ও --এর আগে *, / ও % হয়। তারপর তুলনা, তারপর &&, তারপর ||। সবশেষে =। একই স্তরের হলে বাম থেকে ডানে চলে। সন্দেহ হলে বন্ধনী ( ) দাও।'], syn:'( )   then  * / %   then  + -   then  < > ==   then  &&  ||', eg:P`printf("%d ", 2 + 3 * 4);
+printf("%d ", (2 + 3) * 4);
+printf("%d ", 20 / 5 * 2);`}
 ],
 wrong:[
 ['avg = a + b / 2;', 'avg = (a + b) / 2;', ['Division happens first, so the sum needs brackets.', 'ভাগ আগে হয়, তাই যোগফলে বন্ধনী লাগে।']],
@@ -290,14 +280,14 @@ printf("%d", a);`, o:['20', '17', '21', '18'], e:['6, then 7, then 21, then 20.'
 {id:'last', t:'code', kind:'logic', q:['Read a whole number and print its last digit. For 457 print 7.', 'একটি পূর্ণসংখ্যা পড়ে তার শেষ অঙ্ক প্রিন্ট করো। 457 হলে প্রিন্ট হবে 7।'], s:EMPTY, g:P`int n;
 scanf("%d", &n);
 printf("%d", n % 10);`, tests:[['457', '7'], ['90', '0'], ['3', '3']], need:[useScanf], h:['Divide by 10 and look at the remainder.', '10 দিয়ে ভাগ করে ভাগশেষ দেখো।'], e:['n % 10 is always the last digit of a positive number.', 'ধনাত্মক সংখ্যার শেষ অঙ্ক সবসময় n % 10।']},
-{id:'fix', t:'code', kind:'debug', q:['It should print the average as 7.50. Fix it.', 'গড় 7.50 প্রিন্ট হওয়ার কথা। ঠিক করো।'], s:P`int a = 7, b = 8;
+{id:'fix', t:'code', kind:'debug', q:['It should print the average as 7.500000, but it prints 7.000000. Fix it.', 'গড় 7.500000 প্রিন্ট হওয়ার কথা, কিন্তু 7.000000 আসে। ঠিক করো।'], s:P`int a = 7, b = 8;
 float avg = (a + b) / 2;
-printf("%.2f", avg);`, g:P`int a = 7, b = 8;
+printf("%f", avg);`, g:P`int a = 7, b = 8;
 float avg = (a + b) / 2.0;
-printf("%.2f", avg);`, tests:[['', '7.50']], h:['15 / 2 is a division of two whole numbers. Make one of them a decimal.', '15 / 2 দুটি পূর্ণসংখ্যার ভাগ। একটিকে দশমিক বানাও।'], e:['Dividing by 2.0 keeps the decimal part.', '2.0 দিয়ে ভাগ করলে দশমিক অংশ থাকে।']},
-{id:'temp', t:'code', kind:'logic', q:['Read a temperature in Celsius and print it in Fahrenheit with one digit after the point. F = C × 9 / 5 + 32', 'সেলসিয়াসে তাপমাত্রা পড়ে ফারেনহাইটে দশমিকের পরে এক ঘরে প্রিন্ট করো। F = C × 9 / 5 + 32'], s:EMPTY, g:P`float c;
+printf("%f", avg);`, tests:[['', '7.500000']], h:['15 / 2 is a division of two whole numbers. Make one of them a decimal.', '15 / 2 দুটি পূর্ণসংখ্যার ভাগ। একটিকে দশমিক বানাও।'], e:['Dividing by 2.0 keeps the decimal part.', '2.0 দিয়ে ভাগ করলে দশমিক অংশ থাকে।']},
+{id:'temp', t:'code', kind:'logic', q:['Read a temperature in Celsius and print it in Fahrenheit. F = C × 9 / 5 + 32', 'সেলসিয়াসে তাপমাত্রা পড়ে ফারেনহাইটে প্রিন্ট করো। F = C × 9 / 5 + 32'], s:EMPTY, g:P`float c;
 scanf("%f", &c);
-printf("%.1f", c * 9 / 5 + 32);`, tests:[['37', '98.6'], ['0', '32.0'], ['100', '212.0'], ['-40', '-40.0']], need:[useScanf], h:['Read c as a float. Write c * 9 / 5 + 32, so that c makes the whole calculation decimal.', 'c-কে float হিসেবে পড়ো। c * 9 / 5 + 32 লেখো, তাহলে পুরো হিসাব দশমিকে হবে।'], e:['If you write 9 / 5 first, it becomes 1 and the answer is wrong.', 'আগে 9 / 5 লিখলে তা 1 হয়ে যায়, উত্তর ভুল আসে।']}
+printf("%f", c * 9 / 5 + 32);`, tests:[['35', '95.000000'], ['0', '32.000000'], ['100', '212.000000'], ['-40', '-40.000000']], need:[useScanf], h:['Read c as a float. Write c * 9 / 5 + 32, so that c makes the whole calculation decimal.', 'c-কে float হিসেবে পড়ো। c * 9 / 5 + 32 লেখো, তাহলে পুরো হিসাব দশমিকে হবে।'], e:['If you write 9 / 5 first, it becomes 1 and the answer is wrong.', 'আগে 9 / 5 লিখলে তা 1 হয়ে যায়, উত্তর ভুল আসে।']}
 ]},
 
 /* ------------------------------------------------------------------ 6 */
@@ -307,7 +297,7 @@ teach:[
 {h:['The if statement', 'if স্টেটমেন্ট'], p:['if lets a program decide. When the condition in ( ) is true, the code in { } runs. When it is false, that code is skipped. There is no semicolon after the condition.', 'if দিয়ে প্রোগ্রাম সিদ্ধান্ত নেয়। ( )-এর শর্ত সত্য হলে { }-এর কোড চলে। মিথ্যা হলে ওই কোড বাদ যায়। শর্তের পরে সেমিকোলন বসে না।'], syn:'if (condition) {\n    ...\n}', eg:P`int marks;
 scanf("%d", &marks);
 if (marks >= 80) {
-    printf("A+\n");
+    printf("A+ ");
 }
 printf("Done");`, in:'85'},
 {h:['if and else', 'if ও else'], p:['else gives the other path. Exactly one of the two blocks runs. This program finds whether a number is even or odd.', 'else অন্য পথটি দেয়। দুটি ব্লকের ঠিক একটি চলে। এই প্রোগ্রামটি বলে সংখ্যাটি জোড় (Even) না বিজোড় (Odd)।'], syn:'if (condition) {\n    ...\n} else {\n    ...\n}', eg:P`int n;
@@ -446,7 +436,7 @@ if (m >= 80) {
 
 /* ------------------------------------------------------------------ 7 */
 {id:'for', place:['Loop Kingdom', 'লুপ কিংডম'], name:['The for loop', 'for লুপ'],
-keys:['for (i = 1; i <= |; i++) {\n    \n}', 'int i;', 'printf("%d ", i);', 'scanf("%d", &|);', 'i++', 'i--', 'i += 2', 'sum += i;'],
+keys:['for (i = 1; i <= |; i++) {\n    \n}', 'int i, n, sum = 0;', 'scanf("%d", &|);', 'sum = sum + i;', 'printf("%d", sum);', 'i++', 'i = i + 2'],
 teach:[
 {h:['Why do we need loops?', 'লুপ কেন লাগে?'], p:['To print 1 to 5 you could write five printf() lines. To print 1 to 1000 you would need a thousand. A loop repeats the same lines for you. C has three loops: for, while and do-while.', '1 থেকে 5 প্রিন্ট করতে পাঁচটি printf() লেখা যায়। কিন্তু 1 থেকে 1000-এর জন্য লাগবে এক হাজারটি। লুপ একই লাইন বারবার চালিয়ে দেয়। C-তে লুপ তিনটি: for, while ও do-while।'], syn:'', eg:P`int i;
 for (i = 1; i <= 5; i++) {
@@ -454,27 +444,37 @@ for (i = 1; i <= 5; i++) {
 }`},
 {h:['The three parts of for', 'for-এর তিনটি অংশ'], p:['Initialization runs once at the start. The condition is checked before every round. The change, such as i++, happens after every round. When the condition becomes false, the loop ends. Press Step to watch it.', 'শুরুতে একবার চলে ইনিশিয়ালাইজেশন। প্রতিবার ঘোরার আগে শর্ত দেখা হয়। প্রতিবার ঘোরার পরে পরিবর্তন হয়, যেমন i++। শর্ত মিথ্যা হলে লুপ শেষ। ধাপে ধাপে দেখতে "ধাপে চালাও" চাপো।'], syn:'for (initialization; condition; change) {\n    ...\n}', eg:P`int i;
 for (i = 1; i <= 3; i++) {
-    printf("Round %d\n", i);
+    printf("%d ", i);
 }
-printf("After the loop i = %d", i);`},
-{h:['Counting up and down', 'সামনে ও পেছনে গোনা'], p:['i++ adds 1 (increment) and i-- takes 1 away (decrement). i += 2 jumps by 2. To count down, start from the big number and use >= in the condition.', 'i++ এক বাড়ায় (ইনক্রিমেন্ট), i-- এক কমায় (ডিক্রিমেন্ট)। i += 2 দুই করে বাড়ায়। উল্টো গুনতে বড় সংখ্যা থেকে শুরু করো এবং শর্তে >= দাও।'], syn:'for (i = 10; i >= 1; i--)\nfor (i = 2; i <= 10; i += 2)', eg:P`int i;
+printf("Now i = %d", i);`},
+{h:['Counting up and down', 'সামনে ও পেছনে গোনা'], p:['i++ adds 1 and i-- takes 1 away. i = i + 2 (or i += 2) jumps by 2. To count down, start from the big number and use >= in the condition. Change the for line below to i = 2; i <= 10; i = i + 2 and run it.', 'i++ এক বাড়ায়, i-- এক কমায়। i = i + 2 (বা i += 2) দুই করে বাড়ায়। উল্টো গুনতে বড় সংখ্যা থেকে শুরু করো এবং শর্তে >= দাও। নিচের for লাইনটি বদলে i = 2; i <= 10; i = i + 2 লিখে চালিয়ে দেখো।'], syn:'for (i = 10; i >= 1; i--)\nfor (i = 2; i <= 10; i = i + 2)', eg:P`int i;
 for (i = 5; i >= 1; i--) {
     printf("%d ", i);
-}
-printf("\n");
-for (i = 2; i <= 10; i += 2) {
-    printf("%d ", i);
 }`},
-{h:['Adding in a loop', 'লুপে যোগ করা'], p:['To add many numbers, start with sum = 0 and add one number in each round. Press Step to follow how sum grows.', 'অনেক সংখ্যা যোগ করতে sum = 0 দিয়ে শুরু করো, প্রতিবার একটি করে যোগ করো। "ধাপে চালাও" চেপে দেখো sum কীভাবে বাড়ে।'], syn:'sum = 0;\nfor (...) {\n    sum += i;\n}', eg:P`int i, sum = 0;
-for (i = 1; i <= 4; i++) {
-    sum += i;
+{h:['Sum of a series: 1 + 2 + 3 + ... + N', 'ধারার যোগফল: 1 + 2 + 3 + ... + N'], p:['This is the most common loop question in HSC. Keep a box named sum and start it at 0. In each round add the next term: sum = sum + i. When the loop ends, sum holds the answer, so print it after the loop. Press Step and watch sum grow.', 'HSC-তে লুপের সবচেয়ে বেশি আসা প্রশ্ন এটি। sum নামে একটি বাক্স রাখো, শুরুতে মান 0। প্রতিবার পরের পদটি যোগ করো: sum = sum + i। লুপ শেষ হলে sum-এ উত্তর থাকে, তাই লুপের পরে প্রিন্ট করো। "ধাপে চালাও" চেপে দেখো sum কীভাবে বাড়ে।'], syn:'sum = 0;\nfor (i = 1; i <= n; i++) {\n    sum = sum + i;\n}', eg:P`int i, n, sum = 0;
+scanf("%d", &n);
+for (i = 1; i <= n; i++) {
+    sum = sum + i;
 }
-printf("Sum = %d", sum);`}
+printf("Sum = %d", sum);`, in:'5'},
+{h:['Other series: change the start and the step', 'অন্য ধারা: শুরু ও ধাপ বদলাও'], p:['Ask two questions about the series. What is the first term? How much does it grow each time? 1 + 3 + 5 + ... starts at 1 and grows by 2. 2 + 4 + 6 + ... starts at 2 and grows by 2. 5 + 10 + 15 + ... starts at 5 and grows by 5. The rest of the program stays the same.', 'ধারা দেখে দুটি প্রশ্ন করো। প্রথম পদ কত? প্রতিবার কত বাড়ে? 1 + 3 + 5 + ... শুরু 1, বাড়ে 2 করে। 2 + 4 + 6 + ... শুরু 2, বাড়ে 2 করে। 5 + 10 + 15 + ... শুরু 5, বাড়ে 5 করে। প্রোগ্রামের বাকি অংশ একই থাকে।'], syn:'1+3+5+...+n    for (i = 1; i <= n; i = i + 2)\n2+4+6+...+n    for (i = 2; i <= n; i = i + 2)\n5+10+15+...+n  for (i = 5; i <= n; i = i + 5)', eg:P`int i, n, sum = 0;
+scanf("%d", &n);
+for (i = 1; i <= n; i = i + 2) {
+    sum = sum + i;
+}
+printf("Sum = %d", sum);`, in:'9'},
+{h:['Series of squares', 'বর্গের ধারা'], p:['In 1² + 2² + 3² + ... + N² the counter still goes 1, 2, 3. Only the term changes: add i * i in place of i. C has no ² sign, so write i * i.', '1² + 2² + 3² + ... + N² ধারায় i আগের মতোই 1, 2, 3 হয়। শুধু পদটি বদলায়: i-এর বদলে i * i যোগ করো। C-তে ² চিহ্ন নেই, তাই i * i লিখতে হয়।'], syn:'sum = sum + i * i;', eg:P`int i, n, sum = 0;
+scanf("%d", &n);
+for (i = 1; i <= n; i++) {
+    sum = sum + i * i;
+}
+printf("Sum = %d", sum);`, in:'3'}
 ],
 wrong:[
 ['for (i = 1, i <= 5, i++)', 'for (i = 1; i <= 5; i++)', ['Semicolons separate the three parts.', 'তিনটি অংশ সেমিকোলন দিয়ে আলাদা হয়।']],
 ['for (i = 1; i <= 5; i++);', 'for (i = 1; i <= 5; i++)', ['The last ; gives the loop an empty body.', 'শেষের ; লুপের ভেতর ফাঁকা করে দেয়।']],
-['int i, sum;\nfor (...) sum += i;', 'int i, sum = 0;\nfor (...) sum += i;', ['sum must start from 0, or it holds garbage.', 'sum শুরুতে 0 হতে হবে, না হলে এতে গার্বেজ থাকে।']]
+['int i, sum;\nfor (...) sum = sum + i;', 'int i, sum = 0;\nfor (...) sum = sum + i;', ['sum must start from 0, or it holds garbage.', 'sum শুরুতে 0 হতে হবে, না হলে এতে গার্বেজ থাকে।']],
+['sum = i;', 'sum = sum + i;', ['sum = i forgets the old total.', 'sum = i লিখলে আগের যোগফল হারিয়ে যায়।']]
 ],
 q:[
 {id:'parts', t:'mcq', c:'for (i = 1; i <= 5; i++)', q:['Which part is the condition?', 'কোন অংশটি শর্ত?'], o:['i <= 5', 'i = 1', 'i++', 'for'], e:['i = 1 is the start and i++ is the change.', 'i = 1 হলো শুরু, i++ হলো পরিবর্তন।']},
@@ -482,13 +482,6 @@ q:[
 for (i = 1; i < 5; i++) {
     printf("%d ", i);
 }`, o:['1 2 3 4', '1 2 3 4 5', '0 1 2 3 4', '5'], e:['i < 5 stops before 5.', 'i < 5 হওয়ায় 5-এর আগেই থামে।']},
-{id:'fill', t:'fill', q:['Print 1 to 10.', '1 থেকে 10 প্রিন্ট করো।'], c:'for (i = ___; i <= ___; i___) {\n    printf("%d ", i);\n}', a:['1', '10', ['++', '+=1', '+= 1']], e:['Start at 1, go while i is 10 or less, add 1 each time.', 'শুরু 1, i যতক্ষণ 10 বা কম, প্রতিবার 1 বাড়ে।']},
-{id:'trace', t:'predict', q:['Trace the loop. What is printed?', 'লুপটি ধাপে ধাপে মেলাও। কী প্রিন্ট হবে?'], c:P`int i, s = 0;
-for (i = 1; i <= 3; i++) {
-    s = s + i * 2;
-}
-printf("%d", s);`, o:['12', '6', '14', '8'], e:['s becomes 2, then 6, then 12.', 's হয় 2, তারপর 6, তারপর 12।']},
-{id:'bug', t:'bug', q:['One line has a mistake.', 'একটি লাইনে ভুল আছে।'], l:['int i;', 'for (i = 1, i <= 5, i++) {', '    printf("%d ", i);', '}'], a:1, f:'for (i = 1; i <= 5; i++) {', e:['The three parts need semicolons between them.', 'তিনটি অংশের মাঝে সেমিকোলন লাগে।']},
 {id:'ten', t:'code', kind:'write', q:['Print the numbers 1 to 10 with a for loop, with a space between them.', 'for লুপ দিয়ে 1 থেকে 10 প্রিন্ট করো, মাঝে ফাঁকা রেখে।'], s:EMPTY, g:P`int i;
 for (i = 1; i <= 10; i++) {
     printf("%d ", i);
@@ -497,7 +490,7 @@ for (i = 1; i <= 10; i++) {
 for (i = 1; i <= 1; i++) {
     printf("%d ", i);
 }`, g:P`int i;
-for (i = 2; i <= 20; i += 2) {
+for (i = 2; i <= 20; i = i + 2) {
     printf("%d ", i);
 }`, tests:[['', '2 4 6 8 10 12 14 16 18 20']], need:[useFor], h:['Start at 2 and add 2 each time.', '2 থেকে শুরু করে প্রতিবার 2 বাড়াও।'], e:['You can also go one by one and check i % 2 == 0.', 'এক এক করে গিয়ে i % 2 == 0 দেখেও করা যায়।']},
 {id:'odds', t:'code', kind:'debug', q:['It should print the odd numbers 1 3 5 7 9, but something is wrong. Fix it.', 'বিজোড় সংখ্যা 1 3 5 7 9 প্রিন্ট হওয়ার কথা, কিন্তু ভুল আছে। ঠিক করো।'], s:P`int i;
@@ -511,54 +504,76 @@ for (i = 1; i <= 10; i++) {
         printf("%d ", i);
     }
 }`, tests:[['', '1 3 5 7 9']], need:[useFor], h:['There is an extra ; and the condition picks the wrong kind of number.', 'একটি বাড়তি ; আছে, আর শর্তটি ভুল ধরনের সংখ্যা বেছে নিচ্ছে।'], e:['The ; gave the loop an empty body, and odd numbers leave remainder 1.', '; লুপের ভেতর ফাঁকা করে দিয়েছিল, আর বিজোড় সংখ্যার ভাগশেষ 1।']},
-{id:'sumn', t:'code', kind:'logic', q:['Read N and print the sum 1 + 2 + ... + N, using a for loop.', 'N পড়ে for লুপ দিয়ে 1 + 2 + ... + N-এর যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int n, i, sum = 0;
+{id:'trace', t:'predict', q:['Trace the loop. What is printed?', 'লুপটি ধাপে ধাপে মেলাও। কী প্রিন্ট হবে?'], c:P`int i, sum = 0;
+for (i = 1; i <= 4; i++) {
+    sum = sum + i;
+}
+printf("%d", sum);`, o:['10', '4', '6', '1234'], e:['sum becomes 1, 3, 6, then 10.', 'sum হয় 1, 3, 6, তারপর 10।']},
+{id:'series', t:'mcq', q:['Which for line fits the series 1 + 4 + 7 + 10 + ... + n?', '1 + 4 + 7 + 10 + ... + n ধারার জন্য কোন for লাইনটি সঠিক?'], o:['for (i = 1; i <= n; i = i + 3)', 'for (i = 1; i <= n; i = i + 4)', 'for (i = 3; i <= n; i = i + 1)', 'for (i = 4; i <= n; i = i + 3)'], e:['The first term is 1 and each term is 3 more.', 'প্রথম পদ 1, আর প্রতিটি পদ 3 করে বেশি।']},
+{id:'fillsum', t:'fill', q:['Find the sum 1 + 2 + 3 + ... + 100.', '1 + 2 + 3 + ... + 100-এর যোগফল বের করো।'], c:'int i, sum = ___;\nfor (i = 1; i <= ___; i++) {\n    sum = ___ + i;\n}\nprintf("%d", sum);', a:['0', '100', 'sum'], e:['Start at 0, go up to 100, and add to the old sum.', '0 থেকে শুরু, 100 পর্যন্ত, আর আগের sum-এর সাথে যোগ।']},
+{id:'orders', t:'order', q:['Arrange the lines to find 1 + 2 + ... + 10 and print it once.', '1 + 2 + ... + 10-এর যোগফল বের করে একবার প্রিন্ট করতে লাইনগুলো সাজাও।'], b:['int i, sum = 0;', 'for (i = 1; i <= 10; i++) {', '    sum = sum + i;', '}', 'printf("%d", sum);'], e:['printf() comes after the loop, so it runs once.', 'printf() লুপের পরে, তাই একবারই চলে।']},
+{id:'sumn', t:'code', kind:'logic', q:['Read N and print the sum 1 + 2 + 3 + ... + N.', 'N পড়ে 1 + 2 + 3 + ... + N ধারার যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int n, i, sum = 0;
 scanf("%d", &n);
 for (i = 1; i <= n; i++) {
-    sum += i;
+    sum = sum + i;
 }
-printf("%d", sum);`, tests:[['5', '15'], ['10', '55'], ['100', '5050'], ['1', '1']], need:[useScanf, useFor], h:['Set sum = 0 before the loop, and print after the loop ends.', 'লুপের আগে sum = 0 দাও, লুপ শেষ হলে প্রিন্ট করো।'], e:['sum collects one number in each round.', 'প্রতিবার sum-এ একটি করে সংখ্যা জমা হয়।']},
-{id:'table', t:'code', kind:'logic', q:['Read n and print its multiplication table from 1 to 10, one per line, like 5 x 1 = 5', 'n পড়ে 1 থেকে 10 পর্যন্ত তার নামতা প্রিন্ট করো, প্রতি লাইনে একটি, যেমন 5 x 1 = 5'], s:EMPTY, g:P`int n, i;
+printf("%d", sum);`, tests:[['5', '15'], ['10', '55'], ['100', '5050'], ['1', '1']], need:[useScanf, useFor], h:['Set sum = 0 before the loop, and print after the loop ends.', 'লুপের আগে sum = 0 দাও, লুপ শেষ হলে প্রিন্ট করো।'], e:['sum collects one term in each round.', 'প্রতিবার sum-এ একটি করে পদ জমা হয়।']},
+{id:'sumeven', t:'code', kind:'logic', q:['Read N and print the sum 2 + 4 + 6 + ... + N.', 'N পড়ে 2 + 4 + 6 + ... + N ধারার যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int n, i, sum = 0;
+scanf("%d", &n);
+for (i = 2; i <= n; i = i + 2) {
+    sum = sum + i;
+}
+printf("%d", sum);`, tests:[['10', '30'], ['2', '2'], ['100', '2550'], ['6', '12']], need:[useScanf, useFor], h:['The first term is 2 and it grows by 2.', 'প্রথম পদ 2, বাড়ে 2 করে।'], e:['Only the start and the step changed.', 'শুধু শুরু আর ধাপ বদলেছে।']},
+{id:'sumsq', t:'code', kind:'logic', q:['Read N and print the sum 1² + 2² + 3² + ... + N².', 'N পড়ে 1² + 2² + 3² + ... + N² ধারার যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int n, i, sum = 0;
+scanf("%d", &n);
+for (i = 1; i <= n; i++) {
+    sum = sum + i * i;
+}
+printf("%d", sum);`, tests:[['3', '14'], ['5', '55'], ['10', '385'], ['1', '1']], need:[useScanf, useFor], h:['The counter goes 1, 2, 3. Add i * i in each round.', 'i হয় 1, 2, 3। প্রতিবার i * i যোগ করো।'], e:['1 + 4 + 9 = 14 when N is 3.', 'N যদি 3 হয়, 1 + 4 + 9 = 14।']},
+{id:'table1', t:'code', kind:'logic', q:['Read n and print its multiplication table from 1 to 10 on one line. For 5 print: 5 10 15 20 25 30 35 40 45 50', 'n পড়ে 1 থেকে 10 পর্যন্ত তার নামতার ফল এক লাইনে প্রিন্ট করো। 5 হলে: 5 10 15 20 25 30 35 40 45 50'], s:EMPTY, g:P`int n, i;
 scanf("%d", &n);
 for (i = 1; i <= 10; i++) {
-    printf("%d x %d = %d\n", n, i, n * i);
-}`, tests:[['5', TEN.map(i => `5 x ${i} = ${5 * i}`).join('\n')], ['12', TEN.map(i => `12 x ${i} = ${12 * i}`).join('\n')]], lines:1, need:[useScanf, useFor], h:['Three %d are needed: n, i and n * i. Use the small letter x.', 'তিনটি %d লাগবে: n, i ও n * i। ছোট হাতের x ব্যবহার করো।'], e:['One line inside the loop makes the whole table.', 'লুপের ভেতরের এক লাইনেই পুরো নামতা।']}
+    printf("%d ", n * i);
+}`, tests:[['5', TEN.map(i => 5 * i).join(' ')], ['12', TEN.map(i => 12 * i).join(' ')]], need:[useScanf, useFor], h:['Print n * i in each round, with a space after %d.', 'প্রতিবার n * i প্রিন্ট করো, %d-এর পরে একটি ফাঁকা দাও।'], e:['One line inside the loop makes the whole table.', 'লুপের ভেতরের এক লাইনেই পুরো নামতা।']}
 ]},
 
 /* ------------------------------------------------------------------ 8 */
 {id:'while', place:['While Waterway', 'হোয়াইল ওয়াটারওয়ে'], name:['The while loop', 'while লুপ'],
-keys:['while (|) {\n    \n}', 'int i = 1;', 'printf("%d ", i);', 'scanf("%d", &|);', 'i++;', 'i--;', 'n = n / 10;'],
+keys:['while (|) {\n    \n}', 'int i = 1, n, sum = 0;', 'scanf("%d", &|);', 'sum = sum + i;', 'i++;', 'i = i + 2;', 'printf("%d", sum);'],
 teach:[
 {h:['The while loop', 'while লুপ'], p:['while has only the condition in brackets. You write the start before the loop and the change inside it. The condition is checked first, so if it is false at the start, the block never runs.', 'while-এর বন্ধনীতে শুধু শর্ত থাকে। শুরুটা লিখতে হয় লুপের আগে, পরিবর্তন লুপের ভেতরে। শর্ত আগে দেখা হয়, তাই শুরুতেই মিথ্যা হলে ব্লকটি একবারও চলে না।'], syn:'initialization;\nwhile (condition) {\n    ...\n    change;\n}', eg:P`int i = 1;
 while (i <= 4) {
     printf("%d ", i);
     i++;
 }`},
-{h:['The same work with for and while', 'for ও while দিয়ে একই কাজ'], p:['Both loops need a start, a condition and a change. for keeps all three on one line. while spreads them out. Anything you can write with one, you can write with the other.', 'দুটি লুপেই শুরু, শর্ত ও পরিবর্তন লাগে। for তিনটিকে এক লাইনে রাখে, while আলাদা আলাদা জায়গায় রাখে। একটি দিয়ে যা লেখা যায়, অন্যটি দিয়েও তা লেখা যায়।'], syn:'for (i = 1; i <= 3; i++) { ... }\n\ni = 1;\nwhile (i <= 3) { ...  i++; }', eg:P`int i;
+{h:['From for to while', 'for থেকে while'], p:['Both loops need a start, a condition and a change. for keeps all three on one line. while spreads them out. Board questions often ask you to write the same program with another loop.', 'দুটি লুপেই শুরু, শর্ত ও পরিবর্তন লাগে। for তিনটিকে এক লাইনে রাখে, while আলাদা আলাদা জায়গায় রাখে। বোর্ডের প্রশ্নে প্রায়ই একই প্রোগ্রাম অন্য লুপ দিয়ে লিখতে বলা হয়।'], syn:'for (i = 1; i <= n; i++) { ... }\n\ni = 1;\nwhile (i <= n) { ...  i++; }', eg:P`int i;
 for (i = 1; i <= 3; i++) {
     printf("%d ", i);
 }
-printf("\n");
 i = 1;
 while (i <= 3) {
     printf("%d ", i);
     i++;
 }`},
-{h:['When you do not know how many rounds', 'কতবার ঘুরবে জানা না থাকলে'], p:['while is handy when the number of rounds is not known. Here n / 10 removes the last digit, so the loop runs once for each digit. Try another number and press Step.', 'কতবার ঘুরবে আগে জানা না থাকলে while সুবিধাজনক। এখানে n / 10 শেষ অঙ্কটি ফেলে দেয়, তাই প্রতিটি অঙ্কের জন্য লুপ একবার চলে। অন্য সংখ্যা দিয়ে "ধাপে চালাও" চাপো।'], syn:'while (n > 0) {\n    n = n / 10;\n}', eg:P`int n, count = 0;
+{h:['Sum of a series with while', 'while দিয়ে ধারার যোগফল'], p:['The idea is the same: sum starts at 0 and gets one term in each round. First add i to sum, then change i. Both lines stay inside { }. Press Step to follow i and sum.', 'নিয়ম একই: sum শুরু হয় 0 দিয়ে, প্রতিবার একটি পদ যোগ হয়। আগে sum-এ i যোগ করো, তারপর i বদলাও। দুটি লাইনই { }-এর ভেতরে থাকবে। "ধাপে চালাও" চেপে i ও sum দেখো।'], syn:'i = 1; sum = 0;\nwhile (i <= n) {\n    sum = sum + i;\n    i++;\n}', eg:P`int i = 1, n, sum = 0;
+scanf("%d", &n);
+while (i <= n) {
+    sum = sum + i;
+    i++;
+}
+printf("Sum = %d", sum);`, in:'5'},
+{h:['Sum of the digits of a number', 'সংখ্যার অঙ্কগুলোর যোগফল'], p:['n % 10 gives the last digit and n / 10 removes it. Repeat until n becomes 0. while suits this, because you do not know how many digits there are.', 'n % 10 শেষ অঙ্কটি দেয়, আর n / 10 সেটি ফেলে দেয়। n শূন্য না হওয়া পর্যন্ত চালাও। কয়টি অঙ্ক আছে আগে জানা নেই, তাই while মানানসই।'], syn:'while (n > 0) {\n    sum = sum + n % 10;\n    n = n / 10;\n}', eg:P`int n, sum = 0;
 scanf("%d", &n);
 while (n > 0) {
+    sum = sum + n % 10;
     n = n / 10;
-    count++;
 }
-printf("Digits: %d", count);`, in:'4075'},
-{h:['Infinite loops', 'ইনফিনিট লুপ'], p:['If the condition never becomes false, the loop never ends. This is an infinite loop. It usually happens when you forget the change. This one is broken on purpose: run it, then add i++; to fix it. The game stops it safely.', 'শর্ত কখনো মিথ্যা না হলে লুপ থামে না। একে ইনফিনিট লুপ বলে। সাধারণত পরিবর্তন লিখতে ভুলে গেলে এমন হয়। নিচেরটি ইচ্ছা করেই ভুল রাখা: চালিয়ে দেখো, তারপর i++; যোগ করে ঠিক করো। গেম এটি নিরাপদে থামিয়ে দেয়।'], syn:'while (1) { ... }   never ends', eg:P`int i = 1;
-while (i <= 5) {
-    printf("%d ", i);
-}`, stops:1}
+printf("Sum = %d", sum);`, in:'345'}
 ],
 wrong:[
-['while (i <= 5) {\n    printf("%d", i);\n}', 'while (i <= 5) {\n    printf("%d", i);\n    i++;\n}', ['Without i++ the loop never ends.', 'i++ না দিলে লুপ থামবে না।']],
-['while (i <= 5);', 'while (i <= 5)', ['No semicolon after while ( ). It would loop forever on nothing.', 'while ( )-এর পরে সেমিকোলন নয়। দিলে কিছু না করেই অনন্তকাল ঘুরবে।']],
-['int i;\nwhile (i <= 5)', 'int i = 1;\nwhile (i <= 5)', ['Give i a value before the loop.', 'লুপের আগে i-এর মান দাও।']]
+['while (i <= n)\n    sum = sum + i;\n    i++;', 'while (i <= n) {\n    sum = sum + i;\n    i++;\n}', ['Without { } only the first line belongs to the loop.', '{ } না দিলে শুধু প্রথম লাইনটি লুপের অংশ হয়।']],
+['int i;\nwhile (i <= 5)', 'int i = 1;\nwhile (i <= 5)', ['Give i a value before the loop.', 'লুপের আগে i-এর মান দাও।']],
+['i++;\nsum = sum + i;', 'sum = sum + i;\ni++;', ['If i changes first, the first term is missed.', 'আগে i বদলালে প্রথম পদটি বাদ পড়ে।']]
 ],
 q:[
 {id:'where', t:'mcq', q:['In a while loop, where do you normally write i++?', 'while লুপে i++ সাধারণত কোথায় লেখা হয়?'], o:[['Inside the loop body', 'লুপের ভেতরে'], ['Before the loop', 'লুপের আগে'], ['After the loop', 'লুপের পরে'], ['In the header file', 'হেডার ফাইলে']], e:['It has to happen in every round.', 'প্রতিবার ঘোরার সময় এটি হতে হবে।']},
@@ -574,33 +589,51 @@ while (i < 5) {
     i++;
 }
 printf("End");`, o:['End', '9 End', '5 End', '9'], e:['9 < 5 is false from the start, so the body never runs.', 'শুরুতেই 9 < 5 মিথ্যা, তাই ভেতরের অংশ একবারও চলে না।']},
-{id:'fill', t:'fill', q:['Print 10, 8, 6, 4, 2.', '10, 8, 6, 4, 2 প্রিন্ট করো।'], c:'int i = 10;\n___ (i ___ 2) {\n    printf("%d ", i);\n    i ___ 2;\n}', a:['while', '>=', '-='], e:['Go down by 2 as long as i is 2 or more.', 'i যতক্ষণ 2 বা বেশি, প্রতিবার 2 কমাও।']},
-{id:'inf', t:'bug', q:['This loop never ends. Which line is the cause?', 'লুপটি কখনো থামে না। কোন লাইনের জন্য?'], l:['int i = 1;', 'while (i <= 5) {', '    printf("%d ", i);', '    i--;', '}'], a:3, f:'    i++;', e:['i-- moves away from 5, so the condition stays true.', 'i-- দিলে i কমতে থাকে, তাই শর্ত সত্যই থাকে।']},
-{id:'fix', t:'code', kind:'debug', q:['It should print 1 2 3 4 5, but it never stops. Fix it.', '1 2 3 4 5 প্রিন্ট হওয়ার কথা, কিন্তু থামে না। ঠিক করো।'], s:P`int i = 1;
-while (i <= 5) {
-    printf("%d ", i);
-}`, g:P`int i = 1;
-while (i <= 5) {
-    printf("%d ", i);
-    i++;
-}`, tests:[['', '1 2 3 4 5']], need:[useWhile], h:['i never changes. Add one line inside the loop.', 'i-এর মান বদলাচ্ছে না। লুপের ভেতরে একটি লাইন যোগ করো।'], e:['Every while loop needs a change that makes the condition false in the end.', 'প্রতিটি while লুপে এমন পরিবর্তন লাগে, যাতে শর্ত শেষে মিথ্যা হয়।']},
+{id:'tracew', t:'predict', q:['Trace the loop. What is printed?', 'লুপটি ধাপে ধাপে মেলাও। কী প্রিন্ট হবে?'], c:P`int i = 1, sum = 0;
+while (i <= 7) {
+    sum = sum + i;
+    i = i + 2;
+}
+printf("%d", sum);`, o:['16', '28', '9', '7'], e:['1 + 3 + 5 + 7 = 16.', '1 + 3 + 5 + 7 = 16।']},
+{id:'fillw', t:'fill', q:['Find the sum 1 + 2 + 3 + ... + 50.', '1 + 2 + 3 + ... + 50-এর যোগফল বের করো।'], c:'int i = 1, sum = 0;\n___ (i <= 50) {\n    sum = sum + ___;\n    ___;\n}\nprintf("%d", sum);', a:['while', 'i', ['i++', '++i', 'i=i+1', 'i+=1']], e:['Condition, add the term, move to the next term.', 'শর্ত, পদ যোগ, তারপর পরের পদে যাওয়া।']},
+{id:'bugsum', t:'bug', q:['It should give 1 + 2 + ... + 10, but it gives 10. Which line is wrong?', '1 + 2 + ... + 10 আসার কথা, কিন্তু 10 আসছে। কোন লাইনটি ভুল?'], l:['int i = 1, sum = 0;', 'while (i <= 10) {', '    sum = i;', '    i++;', '}', 'printf("%d", sum);'], a:2, f:'    sum = sum + i;', e:['sum = i throws away the old total each time.', 'sum = i লিখলে প্রতিবার আগের যোগফল মুছে যায়।']},
 {id:'reverse', t:'code', kind:'write', q:['Read n and print the numbers from n down to 1 with a while loop.', 'n পড়ো এবং while লুপ দিয়ে n থেকে 1 পর্যন্ত উল্টো দিকে প্রিন্ট করো।'], s:EMPTY, g:P`int n;
 scanf("%d", &n);
 while (n >= 1) {
     printf("%d ", n);
     n--;
 }`, tests:[['5', '5 4 3 2 1'], ['3', '3 2 1'], ['1', '1']], need:[useScanf, useWhile], h:['Go on while n >= 1, and use n-- in each round.', 'n >= 1 থাকা পর্যন্ত চালাও, প্রতিবার n-- দাও।'], e:['n itself can be the counter.', 'n নিজেই কাউন্টার হিসেবে কাজ করতে পারে।']},
-{id:'sumw', t:'code', kind:'logic', q:['Read N and print the sum 1 + 2 + ... + N, this time with a while loop.', 'N পড়ে 1 + 2 + ... + N-এর যোগফল প্রিন্ট করো, এবার while লুপ দিয়ে।'], s:EMPTY, g:P`int n, i = 1, sum = 0;
+{id:'fixodd', t:'code', kind:'debug', q:['It should print the sum 1 + 3 + 5 + ... + n, but the answer is wrong. Fix it.', '1 + 3 + 5 + ... + n-এর যোগফল প্রিন্ট হওয়ার কথা, কিন্তু উত্তর ভুল আসে। ঠিক করো।'], s:P`int i = 1, n, sum = 0;
 scanf("%d", &n);
 while (i <= n) {
-    sum += i;
+    i = i + 2;
+    sum = sum + i;
+}
+printf("%d", sum);`, g:P`int i = 1, n, sum = 0;
+scanf("%d", &n);
+while (i <= n) {
+    sum = sum + i;
+    i = i + 2;
+}
+printf("%d", sum);`, tests:[['5', '9'], ['9', '25'], ['1', '1']], need:[useScanf, useWhile], h:['Look at the order of the two lines inside the loop.', 'লুপের ভেতরের দুই লাইনের ক্রম দেখো।'], e:['Add first, then change i. Otherwise the first term is missed.', 'আগে যোগ, পরে i বদল। না হলে প্রথম পদ বাদ পড়ে।']},
+{id:'sumw', t:'code', kind:'logic', q:['Read N and print the sum 1 + 2 + 3 + ... + N with a while loop.', 'while লুপ দিয়ে N পড়ে 1 + 2 + 3 + ... + N ধারার যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int n, i = 1, sum = 0;
+scanf("%d", &n);
+while (i <= n) {
+    sum = sum + i;
     i++;
 }
 printf("%d", sum);`, tests:[['5', '15'], ['10', '55'], ['50', '1275'], ['1', '1']], need:[useScanf, useWhile], h:['Start with i = 1 and sum = 0. Inside the loop, add i to sum and then do i++.', 'i = 1 ও sum = 0 দিয়ে শুরু। লুপের ভেতরে sum-এ i যোগ করো, তারপর i++।'], e:['Same idea as the for loop, with the parts in different places.', 'for লুপের মতোই, শুধু অংশগুলো আলাদা জায়গায়।']},
+{id:'sum5', t:'code', kind:'logic', q:['Read N and print the sum 5 + 10 + 15 + ... + N with a while loop.', 'while লুপ দিয়ে N পড়ে 5 + 10 + 15 + ... + N ধারার যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int n, i = 5, sum = 0;
+scanf("%d", &n);
+while (i <= n) {
+    sum = sum + i;
+    i = i + 5;
+}
+printf("%d", sum);`, tests:[['15', '30'], ['5', '5'], ['50', '275'], ['100', '1050']], need:[useScanf, useWhile], h:['The first term is 5 and it grows by 5.', 'প্রথম পদ 5, বাড়ে 5 করে।'], e:['Start and step come straight from the series.', 'শুরু ও ধাপ ধারা দেখেই পাওয়া যায়।']},
 {id:'digits', t:'code', kind:'logic', q:['Read a positive number and print the sum of its digits. For 123 print 6.', 'একটি ধনাত্মক সংখ্যা পড়ে তার অঙ্কগুলোর যোগফল প্রিন্ট করো। 123 হলে 6।'], s:EMPTY, g:P`int n, sum = 0;
 scanf("%d", &n);
 while (n > 0) {
-    sum += n % 10;
+    sum = sum + n % 10;
     n = n / 10;
 }
 printf("%d", sum);`, tests:[['123', '6'], ['7', '7'], ['4075', '16'], ['1000', '1']], need:[useScanf, useWhile], h:['n % 10 gives the last digit. n / 10 removes it.', 'n % 10 শেষ অঙ্ক দেয়। n / 10 সেটি ফেলে দেয়।'], e:['Take the last digit, add it, remove it, repeat.', 'শেষ অঙ্ক নাও, যোগ করো, ফেলে দাও, আবার করো।']}
@@ -608,7 +641,7 @@ printf("%d", sum);`, tests:[['123', '6'], ['7', '7'], ['4075', '16'], ['1000', '
 
 /* ------------------------------------------------------------------ 9 */
 {id:'dowhile', place:['Do-While Dock', 'ডু-হোয়াইল ডক'], name:['The do-while loop', 'do-while লুপ'],
-keys:['do {\n    |\n} while ();', 'while (|) {\n    \n}', 'for (i = 1; i <= |; i++) {\n    \n}', 'int i = 1;', 'printf("%d ", i);', 'scanf("%d", &|);', 'i++;'],
+keys:['do {\n    |\n} while ();', 'int i = 1, n, sum = 0;', 'scanf("%d", &|);', 'sum = sum + i;', 'i++;', 'i = i + 2;', 'printf("%d", sum);'],
 teach:[
 {h:['The do-while loop', 'do-while লুপ'], p:['do-while runs the block first and checks the condition after. If the condition is true, it goes round again. Remember the semicolon after while ( ).', 'do-while আগে ব্লক চালায়, পরে শর্ত দেখে। শর্ত সত্য হলে আবার ঘোরে। while ( )-এর পরে সেমিকোলন দিতে ভুলো না।'], syn:'initialization;\ndo {\n    ...\n    change;\n} while (condition);', eg:P`int i = 1;
 do {
@@ -617,24 +650,46 @@ do {
 } while (i <= 5);`},
 {h:['It always runs at least once', 'অন্তত একবার চলবেই'], p:['This is the big difference. When the condition is false from the start, while runs zero times but do-while runs once.', 'এটাই মূল পার্থক্য। শুরু থেকেই শর্ত মিথ্যা হলে while একবারও চলে না, কিন্তু do-while একবার চলে।'], syn:'while      check first, then run\ndo-while   run first, then check', eg:P`int i = 10;
 while (i <= 5) {
-    printf("while: %d\n", i);
+    printf("while ");
     i++;
 }
 do {
-    printf("do-while: %d\n", i);
+    printf("do-while ");
     i++;
 } while (i <= 5);`},
-{h:['Which loop should I use?', 'কোন লুপ কখন?'], p:['Use for when you know how many rounds you need. Use while when you do not know, and it might be zero. Use do-while when the work must happen at least once, such as asking the user for input. This program adds numbers until you type 0.', 'কতবার ঘুরবে জানা থাকলে for। জানা না থাকলে, এমনকি শূন্যবারও হতে পারে, এমন হলে while। কাজটি অন্তত একবার করতেই হলে do-while, যেমন ব্যবহারকারীর ইনপুট নেওয়া। এই প্রোগ্রামটি 0 না দেওয়া পর্যন্ত সংখ্যা যোগ করে।'], syn:'do {\n    scanf("%d", &n);\n} while (n != 0);', eg:P`int n, sum = 0;
+{h:['Sum of a series with do-while', 'do-while দিয়ে ধারার যোগফল'], p:['Only the place of the condition changes. sum still starts at 0, and the lines inside are the same as in the while loop.', 'শুধু শর্তের জায়গা বদলায়। sum আগের মতোই 0 দিয়ে শুরু, আর ভেতরের লাইনগুলো while লুপের মতোই।'], syn:'i = 1; sum = 0;\ndo {\n    sum = sum + i;\n    i++;\n} while (i <= n);', eg:P`int i = 1, n, sum = 0;
+scanf("%d", &n);
 do {
-    scanf("%d", &n);
-    sum += n;
-} while (n != 0);
-printf("Total = %d", sum);`, in:'10 20 5 0'}
+    sum = sum + i;
+    i++;
+} while (i <= n);
+printf("Sum = %d", sum);`, in:'5'},
+{h:['One series, three loops', 'এক ধারা, তিন লুপ'], p:['Here is 2 + 4 + 6 + 8 + 10 with all three loops. The answer is 30 each time. for is the neatest when you know the start and the end. Use do-while when the work must happen at least once.', 'এখানে 2 + 4 + 6 + 8 + 10 তিনটি লুপ দিয়েই করা হয়েছে। প্রতিবার উত্তর 30। শুরু ও শেষ জানা থাকলে for সবচেয়ে পরিষ্কার। কাজটি অন্তত একবার করতেই হলে do-while।'], syn:'for        start, condition, change on one line\nwhile      condition at the top\ndo-while   condition at the bottom', eg:P`int i, sum = 0;
+for (i = 2; i <= 10; i = i + 2) {
+    sum = sum + i;
+}
+printf("%d ", sum);
+
+i = 2;
+sum = 0;
+while (i <= 10) {
+    sum = sum + i;
+    i = i + 2;
+}
+printf("%d ", sum);
+
+i = 2;
+sum = 0;
+do {
+    sum = sum + i;
+    i = i + 2;
+} while (i <= 10);
+printf("%d", sum);`}
 ],
 wrong:[
 ['do {\n    ...\n} while (i <= 5)', 'do {\n    ...\n} while (i <= 5);', ['do-while ends with a semicolon.', 'do-while শেষ হয় সেমিকোলন দিয়ে।']],
 ['do (i <= 5) {\n    ...\n}', 'do {\n    ...\n} while (i <= 5);', ['The condition goes at the end, after while.', 'শর্ত বসে শেষে, while-এর পরে।']],
-['do {\n    printf("%d", i);\n} while (i <= 5);', 'do {\n    printf("%d", i);\n    i++;\n} while (i <= 5);', ['It still needs a change inside, or it never ends.', 'ভেতরে পরিবর্তন লাগবেই, না হলে থামবে না।']]
+['do {\n    int sum = 0;\n    sum = sum + i;\n    i++;\n} while (i <= n);', 'int sum = 0;\ndo {\n    sum = sum + i;\n    i++;\n} while (i <= n);', ['Set sum to 0 before the loop, or it starts over in each round.', 'লুপের আগে sum = 0 দাও, না হলে প্রতিবার আবার 0 থেকে শুরু হয়।']]
 ],
 q:[
 {id:'least', t:'mcq', q:['Which loop always runs its body at least once?', 'কোন লুপের ভেতরের অংশ অন্তত একবার চলবেই?'], o:['do-while', 'while', 'for', 'if'], e:['It checks the condition only after the first round.', 'এটি প্রথমবার চলার পরে শর্ত দেখে।']},
@@ -646,35 +701,50 @@ do {
 {id:'fill', t:'fill', q:['Complete the do-while loop.', 'do-while লুপটি সম্পূর্ণ করো।'], c:'int i = 1;\n___ {\n    printf("%d ", i);\n    i++;\n} ___ (i <= 5)___', a:['do', 'while', ';'], e:['do at the top, while and a semicolon at the bottom.', 'উপরে do, নিচে while ও সেমিকোলন।']},
 {id:'semi', t:'bug', q:['One line has a mistake.', 'একটি লাইনে ভুল আছে।'], l:['int i = 1;', 'do {', '    printf("%d ", i);', '    i++;', '} while (i <= 3)'], a:4, f:'} while (i <= 3);', e:['The semicolon after while ( ) is missing.', 'while ( )-এর পরে সেমিকোলন নেই।']},
 {id:'order', t:'order', q:['Print 3 2 1 with a do-while loop.', 'do-while লুপ দিয়ে 3 2 1 প্রিন্ট করো।'], b:['int i = 3;', 'do {', '    printf("%d ", i);', '    i--;', '} while (i >= 1);'], e:['Work first, change next, condition last.', 'আগে কাজ, তারপর পরিবর্তন, শেষে শর্ত।']},
+{id:'traced', t:'predict', q:['Trace the loop. What is printed?', 'লুপটি ধাপে ধাপে মেলাও। কী প্রিন্ট হবে?'], c:P`int i = 1, sum = 0;
+do {
+    sum = sum + i * i;
+    i++;
+} while (i <= 3);
+printf("%d", sum);`, o:['14', '6', '9', '30'], e:['1 + 4 + 9 = 14.', '1 + 4 + 9 = 14।']},
 {id:'which', t:'mcq', q:['You must print a line exactly 20 times. Which loop fits best?', 'একটি লাইন ঠিক 20 বার প্রিন্ট করতে হবে। কোন লুপ সবচেয়ে মানানসই?'], o:['for', 'while', 'do-while', 'if-else'], e:['The number of rounds is known, so for is the clearest.', 'কতবার ঘুরবে জানা, তাই for সবচেয়ে পরিষ্কার।']},
 {id:'five', t:'code', kind:'write', q:['Print the numbers 1 to 5 with a do-while loop, with a space between them.', 'do-while লুপ দিয়ে 1 থেকে 5 প্রিন্ট করো, মাঝে ফাঁকা রেখে।'], s:EMPTY, g:P`int i = 1;
 do {
     printf("%d ", i);
     i++;
 } while (i <= 5);`, tests:[['', '1 2 3 4 5']], need:[useDo], h:['Start with int i = 1; and end with } while (i <= 5);', 'int i = 1; দিয়ে শুরু, } while (i <= 5); দিয়ে শেষ করো।'], e:['Now you can write all three loops.', 'এখন তুমি তিনটি লুপই লিখতে পারো।']},
-{id:'convert', t:'code', kind:'complete', q:['This while loop prints 2 4 6 8 10. Change it into a do-while loop that prints the same.', 'এই while লুপ 2 4 6 8 10 প্রিন্ট করে। একে do-while লুপে বদলাও, আউটপুট একই থাকবে।'], s:P`int i = 2;
-while (i <= 10) {
-    printf("%d ", i);
-    i += 2;
-}`, g:P`int i = 2;
+{id:'convert2', t:'code', kind:'complete', q:['This while loop finds 1 + 2 + ... + n. Change it into a do-while loop that gives the same answer.', 'এই while লুপ 1 + 2 + ... + n বের করে। একে do-while লুপে বদলাও, উত্তর একই থাকবে।'], s:P`int i = 1, n, sum = 0;
+scanf("%d", &n);
+while (i <= n) {
+    sum = sum + i;
+    i++;
+}
+printf("%d", sum);`, g:P`int i = 1, n, sum = 0;
+scanf("%d", &n);
 do {
-    printf("%d ", i);
-    i += 2;
-} while (i <= 10);`, tests:[['', '2 4 6 8 10']], need:[useDo], h:['Write do where while was, and move while ( ) with its semicolon to the end.', 'while-এর জায়গায় do লেখো, আর while ( ) সেমিকোলনসহ শেষে নাও।'], e:['Only the place of the condition changes.', 'শুধু শর্তের জায়গা বদলায়।']},
-{id:'countz', t:'code', kind:'logic', q:['Read numbers with a do-while loop until 0 comes, then print how many numbers came before the 0.', 'do-while লুপ দিয়ে 0 আসা পর্যন্ত সংখ্যা পড়ো, তারপর 0-এর আগে কয়টি সংখ্যা এসেছে প্রিন্ট করো।'], s:EMPTY, g:P`int n, count = 0;
+    sum = sum + i;
+    i++;
+} while (i <= n);
+printf("%d", sum);`, tests:[['5', '15'], ['10', '55'], ['1', '1']], need:[useDo], h:['Write do where while was, and move while ( ) with its semicolon to the end.', 'while-এর জায়গায় do লেখো, আর while ( ) সেমিকোলনসহ শেষে নাও।'], e:['Only the place of the condition changes.', 'শুধু শর্তের জায়গা বদলায়।']},
+{id:'sumodd', t:'code', kind:'logic', q:['Read N and print the sum 1 + 3 + 5 + ... + N with a do-while loop.', 'do-while লুপ দিয়ে N পড়ে 1 + 3 + 5 + ... + N ধারার যোগফল প্রিন্ট করো।'], s:EMPTY, g:P`int i = 1, n, sum = 0;
+scanf("%d", &n);
 do {
-    scanf("%d", &n);
-    if (n != 0) {
-        count++;
-    }
-} while (n != 0);
-printf("%d", count);`, tests:[['4 8 2 0', '3'], ['0', '0'], ['9 9 9 9 9 0', '5']], need:[useScanf, useDo], h:['Read inside the do block. Count only when n is not 0.', 'do ব্লকের ভেতরে পড়ো। n শূন্য না হলে তবেই গোনো।'], e:['do-while fits because you must read at least one number.', 'অন্তত একটি সংখ্যা পড়তেই হয়, তাই do-while মানানসই।']},
-{id:'fact', t:'code', kind:'logic', q:['Final challenge. Read n (1 to 12) and print its factorial 1 × 2 × ... × n. Use any of the three loops.', 'শেষ চ্যালেঞ্জ। n (1 থেকে 12) পড়ে তার ফ্যাক্টোরিয়াল 1 × 2 × ... × n প্রিন্ট করো। তিনটি লুপের যেকোনোটি ব্যবহার করো।'], s:EMPTY, g:P`int n, i, f = 1;
+    sum = sum + i;
+    i = i + 2;
+} while (i <= n);
+printf("%d", sum);`, tests:[['5', '9'], ['9', '25'], ['99', '2500'], ['1', '1']], need:[useScanf, useDo], h:['Start at 1 and use i = i + 2.', '1 থেকে শুরু, আর i = i + 2 দাও।'], e:['The odd series starts at 1 and grows by 2.', 'বিজোড় ধারা 1 থেকে শুরু, 2 করে বাড়ে।']},
+{id:'fact', t:'code', kind:'logic', q:['Read n (1 to 12) and print its factorial 1 × 2 × 3 × ... × n. Use any of the three loops.', 'n (1 থেকে 12) পড়ে তার ফ্যাক্টোরিয়াল 1 × 2 × 3 × ... × n প্রিন্ট করো। তিনটি লুপের যেকোনোটি ব্যবহার করো।'], s:EMPTY, g:P`int n, i, f = 1;
 scanf("%d", &n);
 for (i = 1; i <= n; i++) {
-    f *= i;
+    f = f * i;
 }
-printf("%d", f);`, tests:[['5', '120'], ['1', '1'], ['3', '6'], ['12', '479001600']], need:[useScanf, [/\b(for|while)\b/, ['Use a loop here.', 'এখানে লুপ ব্যবহার করো।']]], h:['Start with f = 1, not 0, and multiply by i in each round.', 'f = 1 দিয়ে শুরু করো, 0 নয়, আর প্রতিবার i দিয়ে গুণ করো।'], e:['You have finished the C Programming Adventure up to loops.', 'লুপ পর্যন্ত C প্রোগ্রামিং অ্যাডভেঞ্চার তুমি শেষ করলে।']}
+printf("%d", f);`, tests:[['5', '120'], ['1', '1'], ['3', '6'], ['12', '479001600']], need:[useScanf, useLoop], h:['Start with f = 1, not 0, and multiply by i in each round.', 'f = 1 দিয়ে শুরু করো, 0 নয়, আর প্রতিবার i দিয়ে গুণ করো।'], e:['For a product, start from 1. For a sum, start from 0.', 'গুণফলে শুরু 1 দিয়ে, যোগফলে 0 দিয়ে।']},
+{id:'between', t:'code', kind:'logic', q:['Final challenge. Read two numbers a and b (a is smaller) and print the sum of all whole numbers from a to b. For 3 6 print 18. Use any loop.', 'শেষ চ্যালেঞ্জ। দুটি সংখ্যা a ও b পড়ো (a ছোট) এবং a থেকে b পর্যন্ত সব পূর্ণসংখ্যার যোগফল প্রিন্ট করো। 3 6 হলে 18। যেকোনো লুপ ব্যবহার করো।'], s:EMPTY, g:P`int a, b, i, sum = 0;
+scanf("%d %d", &a, &b);
+for (i = a; i <= b; i++) {
+    sum = sum + i;
+}
+printf("%d", sum);`, tests:[['3 6', '18'], ['1 10', '55'], ['20 22', '63'], ['5 100', '5040']], need:[useScanf, useLoop], h:['Start the loop at a and stop at b.', 'লুপ শুরু হবে a থেকে, শেষ হবে b-তে।'], e:['You have finished the C Programming Adventure. Series are easy for you now.', 'C প্রোগ্রামিং অ্যাডভেঞ্চার তুমি শেষ করলে। ধারার যোগফল এখন তোমার কাছে সহজ।']}
 ]}
 ]});
 }
