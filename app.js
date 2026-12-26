@@ -8,19 +8,19 @@ const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* ================= words on the screen ================= */
 const U = {
 sndOn:['Turn sound on','শব্দ চালু করো'], sndOff:['Turn sound off','শব্দ বন্ধ করো'],
-how:['How to play','কীভাবে খেলবে'], how1:['Read the lesson and change the example code. Nothing can break.','পাঠ পড়ো আর উদাহরণের কোড বদলে দেখো। কিছুই নষ্ট হবে না।'], how2:['Answer the questions to drive to the next stop. Stuck? Press Hint.','প্রশ্নের উত্তর দিয়ে পরের স্টপে যাও। আটকে গেলে "সংকেত" চাপো।'], how3:['A wrong answer is fine. The game shows the right one and why, and asks it again later.','ভুল হলে সমস্যা নেই। গেম সঠিক উত্তর ও কারণ দেখাবে, পরে আবার জিজ্ঞেস করবে।'], how4:['Earn coins, decorate your rickshaw in the garage, and race the bus.','কয়েন জিতে গ্যারেজে রিকশা সাজাও, আর বাসের সাথে রেস করো।'], gotit:['Got it','বুঝেছি'],
+how:['How to play','কীভাবে খেলবে'], how1:['Pick any topic. Read the lesson and change the example code, or go straight to the game.','যেকোনো টপিক বেছে নাও। পাঠ পড়ে উদাহরণের কোড বদলে দেখো, অথবা সরাসরি খেলো।'], how2:['Answer the questions to drive to the next stop. Stuck? Press Hint.','প্রশ্নের উত্তর দিয়ে পরের স্টপে যাও। আটকে গেলে "সংকেত" চাপো।'], how3:['A wrong answer is fine. The game shows the right one and why. Press Try again, or go on.','ভুল হলে সমস্যা নেই। গেম সঠিক উত্তর ও কারণ দেখাবে। "আবার চেষ্টা করো" চাপো, অথবা এগিয়ে যাও।'], how4:['Earn coins, decorate your rickshaw in the garage, and race the bus.','কয়েন জিতে গ্যারেজে রিকশা সাজাও, আর বাসের সাথে রেস করো।'], gotit:['Got it','বুঝেছি'],
 garage:['Garage','গ্যারেজ'], garaget:['Spend your coins here. Your rickshaw and CNG look like this on every ride.','এখানে কয়েন খরচ করো। প্রতিটি যাত্রায় তোমার রিকশা ও CNG এমনই দেখাবে।'], garaged:['Decorate your rickshaw and CNG with the coins you earn.','জেতা কয়েন দিয়ে রিকশা ও CNG সাজাও।'], paint:['Paint','রং'], decor:['Decorations','সাজসজ্জা'], buy:['Buy','কেনো'], use:['Use','লাগাও'], using:['In use','লাগানো আছে'], off:['Take off','খুলে রাখো'], needc:['more needed','আরও লাগবে'], bought:['Bought','কেনা হয়েছে'], visit:['Visit the garage','গ্যারেজে যাও'],
-race:['Race the bus','বাসের সাথে রেস'], raceq:['Get 8 right answers before the bus reaches the end. The bus waits while you read an explanation.','বাস শেষ মাথায় পৌঁছানোর আগে ৮টি সঠিক উত্তর দাও। ব্যাখ্যা পড়ার সময় বাস থেমে থাকবে।'], racelock:['Finish one chapter here to open the race.','রেস খুলতে এখানকার একটি অধ্যায় শেষ করো।'], racego:['Start the race','রেস শুরু'], you:['You','তুমি'], bus:['Bus','বাস'], won:['You won the race!','তুমি রেস জিতেছ!'], lost:['The bus was faster this time','এবার বাস এগিয়ে গেল'], losttip:['You answered these right. One more try and you will have it.','এতগুলো ঠিক পেরেছ। আরেকবার চেষ্টা করলেই হবে।'], raceagain:['Race again','আবার রেস'], raced:['Today\'s 3 race rewards are done. You can still race for fun.','আজকের ৩টি রেসের পুরস্কার শেষ। মজার জন্য আরও খেলতে পারো।'],
+race:['Race the bus','বাসের সাথে রেস'], raceq:['Get 8 right answers before the bus reaches the end. The bus waits while you read an explanation.','বাস শেষ মাথায় পৌঁছানোর আগে ৮টি সঠিক উত্তর দাও। ব্যাখ্যা পড়ার সময় বাস থেমে থাকবে।'], racego:['Start the race','রেস শুরু'], you:['You','তুমি'], bus:['Bus','বাস'], won:['You won the race!','তুমি রেস জিতেছ!'], lost:['The bus was faster this time','এবার বাস এগিয়ে গেল'], losttip:['You answered these right. One more try and you will have it.','এতগুলো ঠিক পেরেছ। আরেকবার চেষ্টা করলেই হবে।'], raceagain:['Race again','আবার রেস'], raced:['Today\'s 3 race rewards are done. You can still race for fun.','আজকের ৩টি রেসের পুরস্কার শেষ। মজার জন্য আরও খেলতে পারো।'],
 row:['in a row!','টি পরপর সঠিক!'], auto:['You tried 3 times, so here is the solution. Compare it with your code.','তুমি ৩ বার চেষ্টা করেছ, তাই সমাধান দেওয়া হলো। নিজের কোডের সাথে মিলিয়ে দেখো।'], left:['Tries before the solution is shown','সমাধান দেখানোর আগে বাকি চেষ্টা'], mine:['Your code','তোমার কোড'],
 other:['বাংলা','English'], back:['Back','ফিরে যাও'], leave:['Leave','বের হও'],
 pw:['Password','পাসওয়ার্ড'], open:['Unlock','আনলক করো'], eye:['Show','দেখাও'], hide:['Hide','লুকাও'], wrongpw:['Wrong password. Try again.','পাসওয়ার্ড ভুল। আবার চেষ্টা করো।'], askt:['Wrong password. Ask your teacher how to write it.','পাসওয়ার্ড ভুল। কীভাবে লিখতে হয় শিক্ষককে জিজ্ঞেস করো।'],
 hi:['Hi','স্বাগতম'], xp:['XP','XP'], coins:['Coins','কয়েন'], streak:['Streak','টানা দিন'], overall:['Complete','সম্পন্ন'],
-chapters:['chapters','অধ্যায়'], start:['Start learning','শেখা শুরু করো'], cont:['Continue','চালিয়ে যাও'], all:['All chapters','সব অধ্যায়'], again:['Play again','আবার খেলো'],
+chapters:['topics','টপিক'], start:['Start learning','শেখা শুরু করো'], cont:['Continue','চালিয়ে যাও'], all:['Pick a topic','টপিক বেছে নাও'], again:['Play again','আবার খেলো'],
 badges:['Badges','ব্যাজ'], lab:['Free practice','মুক্ত অনুশীলন'], teacher:['Teacher page','শিক্ষকের পাতা'], report:['Copy my report','আমার রিপোর্ট কপি করো'], out:['Change student','অন্য স্টুডেন্ট'],
 mix:['Mixed revision, 10 questions','মিশ্র রিভিশন, ১০ প্রশ্ন'], mixn:['Revision','রিভিশন'], notes:['Quick notes','সংক্ষিপ্ত নোট'], questions:['questions','প্রশ্ন'], best:['best','সেরা'],
-locked:['Finish a level to unlock the next one. You can always go back to old levels.','একটি লেভেল শেষ করলে পরেরটি খুলবে। আগের লেভেলে যেকোনো সময় ফেরা যায়।'],
+pick:['Pick any topic you want. There is no fixed order.','যে টপিক ইচ্ছা বেছে নাও। কোনো নির্দিষ্ট ক্রম নেই।'], again1:['Try again','আবার চেষ্টা করো'],
 learn:['Lesson','পাঠ'], syntax:['Syntax','সিনট্যাক্স'], example:['Example','উদাহরণ'], tryit:['Try it: change the code and see what happens.','চেষ্টা করো: কোড বদলে দেখো কী হয়।'], oops:['Common mistakes','সাধারণ ভুল'], notx:['Wrong','ভুল'], isok:['Right','সঠিক'], why:['Why','কারণ'],
-prev:['Previous','আগেরটি'], next:['Next','পরেরটি'], prac:['Start practice','অনুশীলন শুরু করো'], resume:['Continue practice','অনুশীলন চালিয়ে যাও'], restart:['Start again','নতুন করে শুরু'], skip:['Skip to practice','সরাসরি অনুশীলনে যাও'],
+prev:['Previous','আগেরটি'], next:['Next','পরেরটি'], prac:['Start practice','অনুশীলন শুরু করো'], resume:['Continue practice','অনুশীলন চালিয়ে যাও'], restart:['Start again','নতুন করে শুরু'], skip:['Go straight to the game','সরাসরি খেলো'],
 yours:['Your output','তোমার আউটপুট'], goal:['Expected output','যেমন হওয়ার কথা'], code:['Your code','তোমার কোড'], input:['Input','ইনপুট'], inputHelp:['What the user types. scanf() reads it from here.','ব্যবহারকারী যা লিখবে। scanf() এখান থেকে পড়ে।'],
 run:['Run','চালাও'], step:['Step','ধাপে চালাও'], reset:['Reset code','কোড রিসেট'], check:['Check','যাচাই করো'], hint:['Hint','সংকেত'], show:['Show solution','সমাধান দেখাও'], clear:['Clear','মুছে ফেলো'],
 running:['Running…','চলছে…'], nooutput:['No output','কোনো আউটপুট নেই'], line:['Line','লাইন'], warn:['Note','খেয়াল করো'], console:['Output','আউটপুট'], engine:['Runs in this browser','এই ব্রাউজারেই চলে'],
@@ -29,11 +29,11 @@ stepOf:['Step','ধাপ'], stepEnd:['The program has ended.','প্রোগ�
 aboutC:['About the C runner','C রানার সম্পর্কে'], aboutCt:['Your code really runs, in a small C interpreter made for this game and kept apart from the page. It covers everything in these lessons. It is not a full compiler such as GCC: arrays, pointers, strings and files are not included.','তোমার কোড সত্যিই চলে, এই গেমের জন্য তৈরি একটি ছোট C ইন্টারপ্রেটারে, পেজ থেকে আলাদা জায়গায়। এই পাঠগুলোর সবকিছু এতে আছে। এটি GCC-এর মতো পূর্ণ কম্পাইলার নয়: অ্যারে, পয়েন্টার, স্ট্রিং ও ফাইল এতে নেই।'],
 mcq:['Pick one','সঠিকটি বেছে নাও'], predict:['Predict the output','আউটপুট অনুমান করো'], order:['Arrange the code','কোড সাজাও'], fill:['Fill the blanks','শূন্যস্থান পূরণ করো'], bug:['Tap the line with the mistake','ভুল লাইনটিতে চাপ দাও'], write:['Write the code','কোড লেখো'], complete:['Complete the code','কোড সম্পূর্ণ করো'], debug:['Fix the program','প্রোগ্রাম ঠিক করো'], logic:['Logic challenge','লজিক চ্যালেঞ্জ'],
 challenge:['Final challenge','শেষ চ্যালেঞ্জ'], ofq:['Question','প্রশ্ন'], tap:['Tap the blocks below in order','নিচের ব্লকগুলোতে ক্রমানুসারে চাপ দাও'],
-ok:['Correct','সঠিক'], ok1:['Well done!','দারুণ!'], ok2:['Excellent!','চমৎকার!'], ok3:['That is right!','একদম ঠিক!'], ok4:['Great work!','অসাধারণ!'], bad:['Not quite, here is why','হয়নি, কারণটা দেখো'], nearly:['Not yet','এখনো হয়নি'], back1:['This question comes back before the ride ends.','যাত্রা শেষের আগে এই প্রশ্নটি আবার আসবে।'], answer:['Solution','সমাধান'], seen:['Read the solution, then try it again later in this ride.','সমাধানটি পড়ো, এই যাত্রাতেই পরে আবার চেষ্টা করবে।'],
+ok:['Correct','সঠিক'], ok1:['Well done!','দারুণ!'], ok2:['Excellent!','চমৎকার!'], ok3:['That is right!','একদম ঠিক!'], ok4:['Great work!','অসাধারণ!'], bad:['Not quite, here is why','হয়নি, কারণটা দেখো'], nearly:['Not yet','এখনো হয়নি'], back1:['Try it again now, or press Next and it will come back later.','এখনই আবার চেষ্টা করো, অথবা "পরেরটি" চাপো, পরে প্রশ্নটি আবার আসবে।'], answer:['Solution','সমাধান'], seen:['Read the solution. Try it again now, or press Next and it will come back later.','সমাধানটি পড়ো। এখনই আবার চেষ্টা করো, অথবা "পরেরটি" চাপো, পরে প্রশ্নটি আবার আসবে।'],
 tests:['Tests','পরীক্ষা'], tin:['Input','ইনপুট'], texp:['Expected','হওয়ার কথা'], tgot:['Yours','তোমারটি'], passed:['passed','পাস'],
 extra:['Your program prints something extra. Print only the answer, with no message such as "Enter a number".','তোমার প্রোগ্রাম বাড়তি কিছু প্রিন্ট করছে। শুধু উত্তর প্রিন্ট করো, "Enter a number"-এর মতো বার্তা নয়।'], caps:['Almost. Check capital and small letters.','প্রায় হয়ে গেছে। ছোট-বড় হাতের অক্ষর দেখো।'], linesx:['The words are right. Check where each new line starts.','লেখা ঠিক আছে। কোথায় নতুন লাইন শুরু হবে দেখো।'], differs:['Your output is different from the expected output.','তোমার আউটপুট প্রত্যাশিত আউটপুটের সাথে মিলছে না।'], cerr:['The program has an error. Fix it and check again. This does not count as a wrong answer.','প্রোগ্রামে এরর আছে। ঠিক করে আবার যাচাই করো। এটি ভুল উত্তর হিসেবে ধরা হয়নি।'],
-arrived:["You've arrived",'পৌঁছে গেছ'], first:['Right first time','প্রথমবারেই সঠিক'], earned:['Earned','অর্জন'], already:['You already earned the rewards here. Practice still counts.','এখানকার পুরস্কার আগেই পেয়েছ। তবু অনুশীলন কাজে লাগবে।'], nextstop:['Next stop','পরের স্টপ'], map:['All stops','সব স্টপ'], newbadge:['New badge','নতুন ব্যাজ'], doneAll:['You have finished this whole module.','তুমি পুরো মডিউলটি শেষ করেছ।'],
-tHead:['Students on this device','এই ডিভাইসের স্টুডেন্ট'], tNote:['Progress is saved only in this browser on this device. A student who plays on another phone will not appear here. Ask them to press "Copy my report" on their dashboard and send it to you.','অগ্রগতি শুধু এই ডিভাইসের এই ব্রাউজারে জমা থাকে। অন্য ফোনে খেলা স্টুডেন্ট এখানে দেখা যাবে না। তাদের ড্যাশবোর্ডের "আমার রিপোর্ট কপি করো" চেপে তোমাকে পাঠাতে বলো।'], tNone:['No student has played on this device yet.','এই ডিভাইসে এখনো কেউ খেলেনি।'], openAll:['Open all C levels, so students can start from any level','সব C লেভেল খুলে দাও, যাতে যেকোনো লেভেল থেকে শুরু করা যায়'], detail:['Chapter by chapter','অধ্যায় অনুযায়ী'], resetp:['Reset progress','অগ্রগতি মুছো'], resetAsk:['This deletes all progress of this student on this device. It cannot be undone. Type the name to confirm:','এতে এই ডিভাইসে এই স্টুডেন্টের সব অগ্রগতি মুছে যাবে। আর ফেরানো যাবে না। নিশ্চিত করতে নামটি লেখো:'], del:['Delete progress','মুছে ফেলো'], cancel:['Cancel','বাতিল'], copyr:['Copy report','রিপোর্ট কপি করো'], copied:['Report copied. Paste it in a message.','রিপোর্ট কপি হয়েছে। মেসেজে পেস্ট করো।'], nocopy:['Copying is blocked here. Select the text below and copy it.','এখানে কপি করা যাচ্ছে না। নিচের লেখাটি সিলেক্ট করে কপি করো।'], lastday:['Last played','শেষ খেলেছে'], never:['not yet','এখনো নয়'],
+arrived:["You've arrived",'পৌঁছে গেছ'], first:['Right first time','প্রথমবারেই সঠিক'], earned:['Earned','অর্জন'], already:['You already earned the rewards here. Practice still counts.','এখানকার পুরস্কার আগেই পেয়েছ। তবু অনুশীলন কাজে লাগবে।'], nextstop:['Next stop','পরের স্টপ'], map:['All topics','সব টপিক'], newbadge:['New badge','নতুন ব্যাজ'], doneAll:['You have finished this whole module.','তুমি পুরো মডিউলটি শেষ করেছ।'],
+tHead:['Students on this device','এই ডিভাইসের স্টুডেন্ট'], tNote:['Progress is saved only in this browser on this device. A student who plays on another phone will not appear here. Ask them to press "Copy my report" on their dashboard and send it to you.','অগ্রগতি শুধু এই ডিভাইসের এই ব্রাউজারে জমা থাকে। অন্য ফোনে খেলা স্টুডেন্ট এখানে দেখা যাবে না। তাদের ড্যাশবোর্ডের "আমার রিপোর্ট কপি করো" চেপে তোমাকে পাঠাতে বলো।'], tNone:['No student has played on this device yet.','এই ডিভাইসে এখনো কেউ খেলেনি।'], detail:['Topic by topic','টপিক অনুযায়ী'], resetp:['Reset progress','অগ্রগতি মুছো'], resetAsk:['This deletes all progress of this student on this device. It cannot be undone. Type the name to confirm:','এতে এই ডিভাইসে এই স্টুডেন্টের সব অগ্রগতি মুছে যাবে। আর ফেরানো যাবে না। নিশ্চিত করতে নামটি লেখো:'], del:['Delete progress','মুছে ফেলো'], cancel:['Cancel','বাতিল'], copyr:['Copy report','রিপোর্ট কপি করো'], copied:['Report copied. Paste it in a message.','রিপোর্ট কপি হয়েছে। মেসেজে পেস্ট করো।'], nocopy:['Copying is blocked here. Select the text below and copy it.','এখানে কপি করা যাচ্ছে না। নিচের লেখাটি সিলেক্ট করে কপি করো।'], lastday:['Last played','শেষ খেলেছে'], never:['not yet','এখনো নয়'],
 nosave:['This browser is not saving data, so progress will be lost when you close the page.','এই ব্রাউজার তথ্য জমা রাখছে না, তাই পেজ বন্ধ করলে অগ্রগতি হারিয়ে যাবে।'], labh:['Write any HTML and see the page at once.','যেকোনো HTML লেখো, সাথে সাথে পেজ দেখো।'], labc:['Write any C program that uses what you have learned, then run it.','যা শিখেছ তা দিয়ে যেকোনো C প্রোগ্রাম লিখে চালাও।'],
 broke:['Something went wrong on this screen. Your progress is safe.','এই স্ক্রিনে একটি সমস্যা হয়েছে। তোমার অগ্রগতি ঠিক আছে।'], home:['Go to the dashboard','ড্যাশবোর্ডে যাও']
 };
@@ -49,7 +49,7 @@ const worth = q => q.t === 'write' || q.t === 'code' ? 20 : 10;
 
 /* ================= saved progress: this browser only ================= */
 const KEY = 'ict-rickshaw';
-let DB = {v:1, lang:1, mute:false, openAll:false, students:{}}, canSave = true;
+let DB = {v:1, lang:1, mute:false, students:{}}, canSave = true;
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 1 && d.students) DB = {...DB, ...d}; } catch { canSave = false; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); canSave = true; } catch { canSave = false; } }
 read();
@@ -78,20 +78,20 @@ function unlock(v) {
 }
 
 const doneIn = (s, m) => m.chapters.filter(c => s.stars[c.key]).length;
-const isOpen = (s, c) => { const i = c.mod.chapters.indexOf(c); return !c.mod.locked || DB.openAll || i === 0 || !!s.stars[c.key] || !!s.stars[c.mod.chapters[i-1].key]; };
-const nextCh = (s, m) => m.chapters.find(c => !s.stars[c.key] && isOpen(s, c));
+/* what to suggest next: the first unfinished topic after the one played last */
+const nextCh = (s, m) => { const L = m.chapters, i = L.findIndex(c => c.key === (s.last || {})[m.id]) + 1; return [...L.slice(i), ...L.slice(0, i)].find(c => !s.stars[c.key]); };
 const solvedKind = (s, ks) => Object.keys(s.solved).filter(k => Q[k] && ks.includes(kindOf(Q[k]))).length;
 const has = (s, k) => !!s.stars[k];
 const BADGES = [
-['first', '1', ['First Step','প্রথম পদক্ষেপ'], ['Complete your first chapter','প্রথম অধ্যায় শেষ করো'], s => Object.keys(s.stars).length > 0],
+['first', '1', ['First Step','প্রথম পদক্ষেপ'], ['Complete your first topic','প্রথম টপিক শেষ করো'], s => Object.keys(s.stars).length > 0],
 ['table', '<td>', ['Table Master','টেবিল মাস্টার'], ['Complete colspan, rowspan and combined tables','colspan, rowspan ও মিশ্র টেবিল শেষ করো'], s => ['colspan','rowspan','mix'].every(x => has(s, 'html/' + x))],
 ['html', '</>', ['HTML Hero','HTML হিরো'], ['Complete the whole HTML module','পুরো HTML মডিউল শেষ করো'], s => mod('html') && doneIn(s, mod('html')) === mod('html').chapters.length],
-['cbeg', 'C', ['C Beginner','C বিগিনার'], ['Complete the first C level','C-এর প্রথম লেভেল শেষ করো'], s => has(s, 'c/intro')],
+['cbeg', 'C', ['C Beginner','C বিগিনার'], ['Complete the C introduction','C-এর পরিচয় টপিক শেষ করো'], s => has(s, 'c/intro')],
 ['loop', 'for', ['Loop Master','লুপ মাস্টার'], ['Complete for, while and do-while','for, while ও do-while শেষ করো'], s => ['for','while','dowhile'].every(x => has(s, 'c/' + x))],
-['chero', '{ }', ['C Explorer','C এক্সপ্লোরার'], ['Complete every C level','C-এর সব লেভেল শেষ করো'], s => mod('c') && doneIn(s, mod('c')) === mod('c').chapters.length],
+['chero', '{ }', ['C Explorer','C এক্সপ্লোরার'], ['Complete every C topic','C-এর সব টপিক শেষ করো'], s => mod('c') && doneIn(s, mod('c')) === mod('c').chapters.length],
 ['bug', 'fix', ['Bug Hunter','বাগ হান্টার'], ['Fix 10 programming errors','১০টি ভুল ঠিক করো'], s => solvedKind(s, ['bug','debug']) >= 10],
 ['logic', 'if', ['Logic Master','লজিক মাস্টার'], ['Solve 10 logic challenges','১০টি লজিক চ্যালেঞ্জ সমাধান করো'], s => solvedKind(s, ['logic']) >= 10],
-['gold', '***', ['Golden Ride','সোনালি যাত্রা'], ['Get 3 stars in 5 chapters','৫টি অধ্যায়ে ৩ তারা পাও'], s => Object.values(s.stars).filter(n => n === 3).length >= 5],
+['gold', '***', ['Golden Ride','সোনালি যাত্রা'], ['Get 3 stars in 5 topics','৫টি টপিকে ৩ তারা পাও'], s => Object.values(s.stars).filter(n => n === 3).length >= 5],
 ['days', '3d', ['Regular Rider','নিয়মিত যাত্রী'], ['Learn 3 days in a row','টানা ৩ দিন শেখো'], s => s.streak.best >= 3],
 ['race', '>>', ['Bus Beater','বাস-হারানো চালক'], ['Win 3 races against the bus','বাসের সাথে ৩টি রেস জেতো'], s => s.race && s.race.wins >= 3]];
 function giveBadges(s) { const got = []; for (const b of BADGES) if (!s.badges[b[0]] && b[4](s)) { s.badges[b[0]] = day(); got.push(b); } return got; }
@@ -140,12 +140,12 @@ function garageScreen() {
 
 /* ================= race against the bus ================= */
 let R = null, clock; const GOAL = 8;
-const racePool = (s, m) => m.chapters.filter(c => s.stars[c.key]).flatMap(c => c.q.filter(q => q.o || q.t === 'bug').map(q => q.key));
+const racePool = (s, m) => { const pick = L => L.flatMap(c => c.q.filter(q => q.o || q.t === 'bug').map(q => q.key)), own = pick(m.chapters.filter(c => s.stars[c.key])); return own.length >= GOAL ? own : pick(m.chapters); }; /* topics you have finished, if they give enough questions */
 function raceScreen(m) {
-  const s = me(), pool = racePool(s, m);
+  const s = me();
   if (R && R.mod !== m.id) R = null;
   scene('small', {mod:m.id, stop:u('race'), pos:R ? R.me / GOAL : 0}); topBar('back', m.id);
-  if (!R) { $('view').innerHTML = `<section class="sheet"><h2>${u('race')}</h2><p>${u(pool.length ? 'raceq' : 'racelock')}</p>${pool.length && s.race.day === day() && s.race.n >= 3 ? `<p>${u('raced')}</p>` : ''}<div class="do">${pool.length ? `<button data-race="${m.id}">${u('racego')}</button>` : `<button data-go="${m.id}">${u('all')}</button>`}</div></section>`; return; }
+  if (!R) { $('view').innerHTML = `<section class="sheet"><h2>${u('race')}</h2><p>${u('raceq')}</p>${s.race.day === day() && s.race.n >= 3 ? `<p>${u('raced')}</p>` : ''}<div class="do"><button data-race="${m.id}">${u('racego')}</button></div></section>`; return; }
   const track = `<div class="track"><div class="lane"><b>${u('you')}</b><span id="rme" style="left:calc((100% - 82px)*${R.me / GOAL})">${ride2(m.id === 'c' ? 'cng' : 'rick')}</span></div><div class="lane"><b>${u('bus')}</b><span id="rbus" style="left:calc((100% - 82px)*${R.bus})">${ride2('busv')}</span></div></div>`;
   if (R.over) { $('view').innerHTML = `<section class="sheet end">${track}<h2>${u(R.over)}</h2>${R.over === 'won' ? (R.pay ? `<p class="big">+৳${num(R.pay)}</p>` : `<p>${u('raced')}</p>`) : `<p class="big">${num(R.me)}/${num(GOAL)}</p><p>${u('losttip')}</p>`}<div class="do"><button data-race="${m.id}">${u('raceagain')}</button><button class="alt" data-go="garage">${u('visit')}</button><button class="alt" data-go="${m.id}">${u('map')}</button></div></section>`; return; }
   const q = Q[R.q], done = R.sel !== null, ok = R.sel === (q.o ? 0 : q.a), dis = done ? 'disabled' : '';
@@ -330,7 +330,7 @@ function draw() {
   if (m2 && rest === 'lab') return labScreen(m2);
   if (m2 && rest === 'race') return raceScreen(m2);
   const c = m2 && CH[m2.id + '/' + rest];
-  if (c) return isOpen(s, c) ? learnScreen(c) : routeScreen(m2);
+  if (c) return learnScreen(c);
   dashScreen();
 }
 function lockScreen() {
@@ -360,8 +360,8 @@ ${s.guide ? '' : howHTML()}<div class="mods">${MODULES.map(m => { const d = done
 function routeScreen(m) {
   const s = me(), n = nextCh(s, m);
   scene('big', {mod:m.id, name:T(m.name), pos:doneIn(s, m) / m.chapters.length, stop:T(m.chapters.at(-1).place)}); topBar('back', '');
-  $('view').innerHTML = `<p id="lead">${T(m.about)}</p><div class="do">${contBtn(s, m)}${n ? `<button class="alt" data-mix="${m.id}">${u('mix')}</button>` : ''}<button class="alt" data-go="${m.id}-race">${u('race')}</button><button class="alt" data-go="${m.id}-lab">${u('lab')}</button></div>${m.chapters.some(c => !isOpen(s, c)) ? `<p>${u('locked')}</p>` : ''}
-<ol id="route">${m.chapters.map((c, i) => { const op = isOpen(s, c), st = s.stars[c.key] || 0, b = s.best[c.key]; return `<li class="${st ? 'done' : c === n ? 'next' : ''}"><button data-go="${m.id}-${c.id}" ${op ? '' : 'disabled'}><span class="n">${op ? num(i + 1) : '<svg><use href="#lockic"/></svg>'}</span><span>${T(c.name)}<small>${T(c.place)}, ${num(c.q.length)} ${u('questions')}${b ? `, ${u('best')} ${num(b)}%` : ''}</small></span>${op ? stars(st) : ''}</button></li>`; }).join('')}</ol>
+  $('view').innerHTML = `<p id="lead">${T(m.about)}</p><div class="do">${contBtn(s, m)}${n ? `<button class="alt" data-mix="${m.id}">${u('mix')}</button>` : ''}<button class="alt" data-go="${m.id}-race">${u('race')}</button><button class="alt" data-go="${m.id}-lab">${u('lab')}</button></div><h2 class="h">${u('all')}</h2><p>${u('pick')}</p>
+<ol id="route">${m.chapters.map((c, i) => { const st = s.stars[c.key] || 0, b = s.best[c.key]; return `<li class="${st ? 'done' : c === n ? 'next' : ''}"><button data-go="${m.id}-${c.id}"><span class="n">${num(i + 1)}</span><span>${T(c.name)}<small>${T(c.place)}, ${num(c.q.length)} ${u('questions')}${b ? `, ${u('best')} ${num(b)}%` : ''}</small></span>${stars(st)}</button></li>`; }).join('')}</ol>
 <details><summary>${u('notes')}</summary><dl class="notes">${m.notes.map(x => `<div><dt><code>${esc(x[0])}</code></dt><dd>${esc(T(x[1]))}</dd></div>`).join('')}</dl></details>${m.kind === 'c' ? `<details><summary>${u('aboutC')}</summary><p>${u('aboutCt')}</p></details>` : ''}`;
 }
 
@@ -396,7 +396,7 @@ function learnScreen(c) {
     const same = r && r.ch === c.key;
     body = `<h2>${u('oops')}</h2><ul class="oops">${c.wrong.map(([a, b, y]) => `<li><p class="lab">${u('notx')}</p><pre class="w">${esc(a)}</pre><p class="lab">${u('isok')}</p><pre class="g">${esc(b)}</pre><p>${esc(T(y))}</p></li>`).join('')}</ul><div class="do">${same ? `<button data-go="play">${u('resume')}</button><button class="alt" data-ride="${c.key}">${u('restart')}</button>` : `<button data-ride="${c.key}">${u('prac')}</button>`}</div>`;
   }
-  $('view').innerHTML = `<section class="sheet"><p class="kind"><span>${u('learn')}: ${T(c.name)}</span></p>${body}${pager}</section>${P < n - 1 ? `<div class="do"><button class="ghost" data-ride="${c.key}">${u('skip')}</button></div>` : ''}`;
+  $('view').innerHTML = `<section class="sheet"><p class="kind"><span>${u('learn')}: ${T(c.name)}</span></p>${P < n - 1 ? `<button class="skip" data-ride="${c.key}">${u('skip')}</button>` : ''}${body}${pager}</section>`;
   X.ch = c.key;
   if (P < n - 1 && c.teach[P].eg) { if (m.kind === 'c') { if (!X.res && !X.busy) run(); } else paint('py', u('yours'), X.code); }
 }
@@ -414,7 +414,8 @@ function labScreen(m) {
 const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const cur = () => Q[S.queue[S.i]];
 function begin(ch, m) {
-  const list = ch ? CH[ch].q.map(q => q.key) : shuf(mod(m).chapters.filter(c => isOpen(me(), c)).flatMap(c => c.q.map(q => q.key))).slice(0, 10);
+  const list = ch ? CH[ch].q.map(q => q.key) : shuf(mod(m).chapters.flatMap(c => c.q.map(q => q.key))).slice(0, 10);
+  if (ch) { const s = me(), c = CH[ch]; s.last = {...s.last, [c.mod.id]:ch}; }
   S = {v:1, view:'play', mod:ch ? CH[ch].mod.id : m, ch:ch || '', queue:list, n:list.length, i:0, right:0, miss:0, run:0, xp:0, coins:0, shown:{}}; setup(); keepRide(); go('play');
 }
 function revive(r) { /* a saved ride may point at questions that were edited since */
@@ -446,7 +447,14 @@ function settle(ok) {
     else { S.shown[q.key] = 1; S.queue.push(q.key); }
   }
   S.back = !ok && S.queue.lastIndexOf(q.key) > S.i;
-  keepRide(); render(); $('fb')?.scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'}); $('next')?.focus({preventScroll:true});
+  keepRide(); render(); $('fb')?.scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'}); (($('again') || $('next')))?.focus({preventScroll:true});
+}
+/* try the same question again right away: its later copy is taken out of the queue */
+function again() {
+  const k = cur().key, mine = S.in, hard = /^(write|code)$/.test(cur().t), j = S.queue.lastIndexOf(k), queued = S.back;
+  if (queued && j > S.i) { S.queue.splice(j, 1); delete S.shown[k]; } else S.right--;
+  setup(); S.missed = true; S.back = false; if (hard) S.in = mine; keepRide(); render(true);
+  (document.querySelector('.opts button, .lines button, #f0, .tray button') || $('ta'))?.focus({preventScroll:true});
 }
 function next() {
   S.i++;
@@ -477,7 +485,7 @@ function playScreen() {
   let fb = '';
   if (done) {
     const code = !(ok && q.t !== 'bug') && !(q.o);
-    fb = `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : hard ? 'answer' : 'bad')}</h3>${ok && S.run >= 3 && !S.missed && !S.retry ? `<p class="combo">${num(S.run)}${DB.lang ? '' : ' '}${u('row')}</p>` : ''}${S.auto && !ok ? `<p>${u('auto')}</p>` : ''}${code ? `<pre>${esc(solution(q))}</pre>` : ''}<p>${esc(T(q.e))}</p>${ok ? (S.gain[0] ? `<p class="gain">+${num(S.gain[0])} XP, +৳${num(S.gain[1])}</p>` : '') : S.back ? `<p>${u(hard ? 'seen' : 'back1')}</p>` : ''}${btn('next', 'next')}</div>`;
+    fb = `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : hard ? 'answer' : 'bad')}</h3>${ok && S.run >= 3 && !S.missed && !S.retry ? `<p class="combo">${num(S.run)}${DB.lang ? '' : ' '}${u('row')}</p>` : ''}${S.auto && !ok ? `<p>${u('auto')}</p>` : ''}${code ? `<pre>${esc(solution(q))}</pre>` : ''}<p>${esc(T(q.e))}</p>${ok ? (S.gain[0] ? `<p class="gain">+${num(S.gain[0])} XP, +৳${num(S.gain[1])}</p>` : '') : S.back ? `<p>${u(hard ? 'seen' : 'back1')}</p>` : ''}<div class="do">${ok ? '' : btn('again', 'again1')}${btn('next', 'next', ok ? '' : 'alt')}</div></div>`;
   } else if (S.tip) fb = `<div id="fb" class="${S.tip.hint ? 'tip' : 'no'}" role="status"><h3>${u(S.tip.hint ? 'hint' : 'nearly')}</h3><p>${esc(T(S.tip.msg))}</p>${S.tip.more ? `<p>${u('hint')}: ${esc(T(S.tip.more))}</p>` : ''}${!S.tip.hint && !S.tip.soft ? `<p>${u('left')}: ${num(3 - S.fails)}</p>` : ''}</div>`;
   $('view').innerHTML = `<section class="sheet"><div class="prog"><i style="width:${pct(S.right, S.n)}%"></i></div><p class="kind"><span>${u(kindOf(q))}</span><span>${last ? u('challenge') + ', ' : ''}${u('ofq')} ${num(S.i + 1)}/${num(S.queue.length)}</span></p><h2>${esc(T(q.q))}</h2>${b}${q.t === 'code' ? '' : acts}${fb}${q.t === 'code' ? '' : ''}</section>`;
   if (q.t === 'write') { paint('pg', u('goal'), q.g); paint('py', u('yours'), S.in); }
@@ -551,7 +559,7 @@ let asking = '', bads = 0;
 function teacherScreen() {
   scene('small', {stop:u('teacher'), pos:.3}); topBar('back', '');
   const all = Object.entries(DB.students);
-  $('view').innerHTML = `<section class="sheet"><h2>${u('tHead')}</h2><p>${u('tNote')}</p><label class="chk"><input type="checkbox" id="oa" ${DB.openAll ? 'checked' : ''}>${u('openAll')}</label>${all.length ? '' : `<p>${u('tNone')}</p>`}</section><div id="rep"></div>
+  $('view').innerHTML = `<section class="sheet"><h2>${u('tHead')}</h2><p>${u('tNote')}</p>${all.length ? '' : `<p>${u('tNone')}</p>`}</section><div id="rep"></div>
 ${all.map(([k, s]) => `<section class="sheet"><h2>${esc(s.name)}</h2><p>${num(s.xp)} XP, ৳${num(s.coins)}, ${u('streak').toLowerCase()} ${num(streakNow(s))}, ${u('badges').toLowerCase()} ${num(Object.keys(s.badges).length)}/${num(BADGES.length)}. ${u('lastday')}: ${s.seen ? num(s.seen) : u('never')}</p>
 ${MODULES.map(m => `<div class="cap" style="margin-top:10px"><span>${T(m.name)}</span><span>${num(doneIn(s, m))}/${num(m.chapters.length)}</span></div>${bar(pct(doneIn(s, m), m.chapters.length))}`).join('')}
 <details><summary>${u('detail')}</summary>${MODULES.map(m => `<h3>${T(m.name)}</h3><ul class="cells">${m.chapters.map(c => `<li><span>${T(c.name)}${s.best[c.key] ? `, ${num(s.best[c.key])}%` : ''}</span>${stars(s.stars[c.key] || 0)}</li>`).join('')}</ul>`).join('')}</details>
@@ -592,6 +600,7 @@ document.addEventListener('click', e => {
   if (id === 'reset') { const t = $('ta'), v = route() === 'play' && S ? cur().s : X.base; X.res = X.steps = null; if (S && route() === 'play') { S.results = null; S.tip = null; S.in = v; X.code = v; keepRide(); return render(); } t.value = v; t.dispatchEvent(new Event('input', {bubbles:true})); return showRes(); }
   if (!S || S.view !== 'play' || route() !== 'play') return;
   if (id === 'next' && S.st !== 'ask') return next();
+  if (id === 'again' && S.st === 'bad') return again();
   if (S.st !== 'ask') return;
   if (d.o !== undefined) { S.sel = +d.o; settle(S.sel === 0); }
   else if (d.l !== undefined) { S.sel = +d.l; settle(S.sel === cur().a); }
@@ -612,7 +621,6 @@ document.addEventListener('input', e => {
   else if (t.id === 'pw') $('lerr').hidden = true;
   else if (t.dataset.f) { S.in[+t.dataset.f] = t.value; clearTimeout(later); later = setTimeout(keepRide, 600); }
 });
-document.addEventListener('change', e => { if (e.target.id === 'oa') { DB.openAll = e.target.checked; save(); } });
 let freeTab = false; /* Esc, then Tab, leaves the editor */
 document.addEventListener('keydown', e => {
   const t = e.target;

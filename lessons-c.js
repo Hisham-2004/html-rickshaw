@@ -1,7 +1,7 @@
-/* C Programming Adventure: all 9 levels, from zero up to the for, while and do-while loops. Edit lessons and questions here; the game logic is in app.js.
+/* C Programming Adventure: all 9 topics, from zero up to the for, while and do-while loops. Edit lessons and questions here; the game logic is in app.js.
    Every text is ['English', 'বাংলা'].
    P`...` puts the lines you write inside a normal main() program, so the code stays exactly as you type it.
-   Level: id, place, name, keys (editor buttons), teach (lessons), wrong ([bad, good, why]), q (questions).
+   Topic: id, place, name, keys (editor buttons), teach (lessons), wrong ([bad, good, why]), q (questions).
    Never change an id after students have started: saved progress uses it.
    Question types (t):
      mcq      o: options, the FIRST one is correct    c: code to show
@@ -24,7 +24,7 @@ const TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const useScanf = [/\bscanf\b/, ['Read the value with scanf().', 'scanf() দিয়ে মান ইনপুট নাও।']];
 
 registerModule({
-id:'c', name:['C Programming Adventure', 'C প্রোগ্রামিং অ্যাডভেঞ্চার'], kind:'c', locked:true,
+id:'c', name:['C Programming Adventure', 'C প্রোগ্রামিং অ্যাডভেঞ্চার'], kind:'c',
 about:['Drive a CNG through a city of code. Start from zero and write real C programs, up to the for, while and do-while loops.', 'কোডের শহরে CNG চালাও। একদম শূন্য থেকে শুরু করে for, while ও do-while লুপ পর্যন্ত আসল C প্রোগ্রাম লেখো।'],
 notes:[
 ['#include <stdio.h>', ['Needed for printf() and scanf()', 'printf() ও scanf()-এর জন্য লাগে']],
@@ -83,7 +83,7 @@ teach:[
 {h:['Several printf() lines', 'একাধিক printf()'], p:['The lines run from top to bottom. The next printf() continues right after the last one, on the same line. If you want a space between them, write the space inside the quotes.', 'লাইনগুলো উপর থেকে নিচে চলে। পরের printf() আগেরটির ঠিক পরে, একই লাইনে শুরু হয়। মাঝে ফাঁকা চাইলে কোটের ভেতরেই ফাঁকা রাখো।'], syn:'printf("Dhaka ");\nprintf("Sylhet");', eg:P`printf("Dhaka");
 printf("Sylhet ");
 printf("Khulna");`},
-{h:['Numbers inside quotes are text', 'কোটের ভেতরের সংখ্যাও লেখা'], p:['C does not calculate anything inside quotes. printf("5 + 3"); prints 5 + 3, not 8. In the next level you will learn to print the value of a number.', 'কোটের ভেতরে C কোনো হিসাব করে না। printf("5 + 3"); লিখলে 5 + 3-ই প্রিন্ট হয়, 8 নয়। সংখ্যার মান প্রিন্ট করা পরের লেভেলে শিখবে।'], syn:'printf("5 + 3");   prints 5 + 3', eg:P`printf("5 + 3");
+{h:['Numbers inside quotes are text', 'কোটের ভেতরের সংখ্যাও লেখা'], p:['C does not calculate anything inside quotes. printf("5 + 3"); prints 5 + 3, not 8. The scanf() topic shows how to print the value of a number.', 'কোটের ভেতরে C কোনো হিসাব করে না। printf("5 + 3"); লিখলে 5 + 3-ই প্রিন্ট হয়, 8 নয়। সংখ্যার মান প্রিন্ট করা শিখবে scanf() টপিকে।'], syn:'printf("5 + 3");   prints 5 + 3', eg:P`printf("5 + 3");
 printf(" is a sum");`}
 ],
 wrong:[
