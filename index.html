@@ -1,343 +1,66 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>HTML Rickshaw</title>
-<meta name="claude:search" content="A practice game for writing basic HTML tags, for HSC ICT students in Bangladesh. The player rides a rickshaw across ten Dhaka stops, from a first page to lists, links, images, tables, colspan and rowspan. A name-and-password screen opens the game. Each stop has a short editable lesson, then code to complete, fix and write with a live preview. Bright rickshaw-art look, in English and Bangla. Also: HTML coding game, tag practice.">
+<meta name="claude:search" content="A bilingual ICT learning game for HSC students in Bangladesh, in English and Bangla. HTML Rickshaw teaches web pages in 18 Dhaka stops, and C Programming Adventure teaches C from zero to the for, while and do-while loops. Students read short lessons, answer quizzes, fix bugs and write code that really runs, earning stars, coins and badges. Bright rickshaw-art look. Also: coding game, ICT practice.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;800&family=Hind+Siliguri:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
-<style>
-:root{color-scheme:light;--teal:#00545c;--deep:#003c43;--pink:#d9146a;--sun:#ffd21f;--ink:#23102e;--card:#fffdf4;--soft:#d8f1ee;--ok:#0b7a4b;--no:#b3123f}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--teal);color:#fff;font:17px/1.55 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,button,.big{font-family:"Baloo Da 2","Hind Siliguri",system-ui,sans-serif;line-height:1.15;margin:0}
-button{font-size:17px;font-weight:600;min-height:44px;border:0;border-radius:12px;padding:8px 16px;background:var(--sun);color:var(--ink);cursor:pointer;touch-action:manipulation}
-button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
-code,pre,textarea,.mono,.code input{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:16px}
-.wrap{max-width:860px;margin:auto;padding:20px 16px 48px}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
-
-<style>
-#scene{position:relative;height:clamp(250px,44vh,360px);overflow:hidden;background:#ff9d3c;border-bottom:6px solid var(--sun);transition:height .4s}
-#scene.play{height:165px}
-#scene>svg{position:absolute;inset:0;width:100%;height:100%}
-#top{position:absolute;z-index:3;left:0;right:0;top:0;padding:10px 16px;display:flex;justify-content:space-between;gap:8px}
-#top button{background:var(--ink);color:#fff}
-#top div{display:flex;gap:8px;align-items:center}
-#fare{background:var(--sun);color:var(--ink);border-radius:12px;padding:8px 12px;font-weight:800;font-size:18px;line-height:28px}
-#name{position:absolute;z-index:2;left:0;right:0;top:64px;text-align:center;font-size:clamp(38px,9vw,60px);font-weight:800;color:var(--ink);line-height:1}
-.play #name{display:none}
-#ride{position:absolute;z-index:2;bottom:12px;left:0;width:150px;transition:left 1.1s cubic-bezier(.4,0,.3,1)}
-.play #ride{width:112px;bottom:8px}
-#ride svg{display:block;width:100%;overflow:visible}
-.wh{transform-box:fill-box;transform-origin:center}
-.go .wh{animation:spin .5s linear infinite}.go #ride svg{animation:bump .25s infinite alternate}
-@keyframes spin{to{transform:rotate(360deg)}}@keyframes bump{to{transform:translateY(-2px)}}
-#stop{position:absolute;z-index:1;right:14px;bottom:26px;text-align:center}
-#stop b{display:block;background:var(--card);color:var(--ink);border:3px solid var(--ink);border-radius:8px;padding:2px 10px;font-size:15px}
-#stop i{display:block;width:5px;height:34px;background:var(--ink);margin:auto}
-</style>
-<header id="scene">
-<svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffc02e"/><stop offset="1" stop-color="#ff6f6b"/></linearGradient></defs>
-<path fill="url(#sky)" d="M0 0h800v300H0z"/>
-<circle cx="560" cy="120" r="62" fill="#fff0a8"/>
-<g fill="#f7587a"><path d="M0 250V170h50v-30h45v50h40v-70h60v60h45v-35h60v55h70v-80h55v70h60v-40h50v60h60v-90h50v75h60v-45h45v50h50v40z"/></g>
-<g fill="#a81a6b"><path d="M0 255v-55h70v-24h60v44h50v35zM610 255v-60h50v-40h70v55h70v45z"/>
-<path d="M270 255v-52h200v52z"/><path d="M318 203c-22-26 8-46 52-62 44 16 74 36 52 62z"/><path d="M282 203c-10-14 3-24 16-32 13 8 26 18 16 32zM426 203c-10-14 3-24 16-32 13 8 26 18 16 32z"/><path d="M252 255V150l8-14 8 14v105zM472 255V150l8-14 8 14v105zM368 128h4v16h-4z"/></g>
-<g fill="#ffd21f"><path d="M352 255v-26a18 18 0 0 1 36 0v26zM296 255v-16a11 11 0 0 1 22 0v16zM422 255v-16a11 11 0 0 1 22 0v16zM20 212h12v12H20zM44 212h12v12H44zM84 188h12v12H84zM676 168h12v12h-12zM700 168h12v12h-12zM676 192h12v12h-12zM752 222h12v12h-12zM626 208h12v12h-12z"/></g>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffc02e"/><stop offset="1" stop-color="#ff6f6b"/></linearGradient>
+<linearGradient id="night" x2="0" y2="1"><stop stop-color="#0c2140"/><stop offset="1" stop-color="#1d6a86"/></linearGradient>
+<symbol id="day" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+<path fill="url(#sky)" d="M0 0h800v300H0z"/><circle cx="560" cy="120" r="62" fill="#fff0a8"/>
+<path fill="#f7587a" d="M0 250V170h50v-30h45v50h40v-70h60v60h45v-35h60v55h70v-80h55v70h60v-40h50v60h60v-90h50v75h60v-45h45v50h50v40z"/>
+<g fill="#a81a6b"><path d="M0 255v-55h70v-24h60v44h50v35zM610 255v-60h50v-40h70v55h70v45z"/><path d="M270 255v-52h200v52z"/><path d="M318 203c-22-26 8-46 52-62 44 16 74 36 52 62z"/><path d="M282 203c-10-14 3-24 16-32 13 8 26 18 16 32zM426 203c-10-14 3-24 16-32 13 8 26 18 16 32z"/><path d="M252 255V150l8-14 8 14v105zM472 255V150l8-14 8 14v105zM368 128h4v16h-4z"/></g>
+<path fill="#ffd21f" d="M352 255v-26a18 18 0 0 1 36 0v26zM296 255v-16a11 11 0 0 1 22 0v16zM422 255v-16a11 11 0 0 1 22 0v16zM20 212h12v12H20zM44 212h12v12H44zM84 188h12v12H84zM676 168h12v12h-12zM700 168h12v12h-12zM676 192h12v12h-12zM752 222h12v12h-12zM626 208h12v12h-12z"/>
 <g fill="#0a6b5f"><path d="M176 258c-6-20 0-40 4-52 6 12 12 32 6 52z"/><circle cx="182" cy="196" r="26"/><circle cx="202" cy="212" r="19"/><circle cx="162" cy="213" r="18"/><circle cx="560" cy="212" r="25"/><circle cx="580" cy="226" r="18"/><circle cx="541" cy="228" r="17"/><path d="M556 225h9v32h-9z"/></g>
 <path d="M0 0Q200 34 400 6T800 8" fill="none" stroke="#23102e" stroke-width="2"/>
 <path fill="#23102e" d="M0 252h800v48H0z"/><path stroke="#ffd21f" stroke-width="4" stroke-dasharray="34 26" d="M0 283h800"/><path fill="#00a59b" d="M0 248h800v7H0z"/>
-</svg>
-<div id="top"><button id="back"></button><div><span id="fare" class="big"></span><button id="lang"></button></div></div>
-<h1 id="name">HTML Rickshaw</h1>
-<div id="stop"><b id="stopn"></b><i></i></div>
-<div id="ride"><svg viewBox="0 0 170 124" aria-hidden="true">
-<path d="M14 62C8 26 30 6 66 10l-4 52z" fill="#d9146a"/><path d="M14 62C8 26 30 6 66 10l-1 7C36 16 22 34 24 62z" fill="#ff5fa0"/>
-<path d="M27 60 38 14M42 60 52 11" stroke="#ffd21f" stroke-width="3"/>
+</symbol>
+<symbol id="dark" viewBox="0 0 800 300" preserveAspectRatio="xMidYMax slice">
+<path fill="url(#night)" d="M0 0h800v300H0z"/><circle cx="570" cy="92" r="40" fill="#fff0a8"/><circle cx="588" cy="80" r="36" fill="#103052"/>
+<path fill="#fff" d="M60 40h3v3h-3zM150 78h3v3h-3zM240 30h3v3h-3zM330 66h3v3h-3zM430 28h3v3h-3zM505 60h3v3h-3zM690 44h3v3h-3zM760 90h3v3h-3zM100 110h3v3h-3zM650 120h3v3h-3z"/>
+<path fill="#17597a" d="M0 250V150h60v-34h50v60h50v-80h54v70h60v-40h70v52h50V92h56v80h60v-50h60v64h60v-84h60v70h60v-30h110v128z"/>
+<g fill="#0a1a33"><path d="M20 255V128h92v127zM150 255v-80h70v80zM262 255V104h100v151zM404 255v-88h84v88zM532 255V142h76v113zM650 255v-92h110v92z"/><path d="M64 128V96h4v32zM310 104V66h4v38z"/></g>
+<circle cx="66" cy="94" r="5" fill="#ff7a1a"/><circle cx="312" cy="64" r="5" fill="#ff7a1a"/>
+<path fill="#ffd21f" d="M34 146h12v8H34zM54 146h24v8H54zM34 164h30v8H34zM72 164h12v8H72zM46 182h38v8H46zM46 200h18v8H46zM34 218h12v8H34zM164 192h16v8h-16zM186 192h20v8h-20zM164 212h34v8h-34zM546 160h20v8h-20zM572 160h22v8h-22zM546 180h36v8h-36zM558 200h30v8h-30zM418 186h20v8h-20zM444 186h30v8h-30zM428 206h40v8h-40z"/>
+<g font-family="JetBrains Mono,monospace" font-weight="700" text-anchor="middle"><rect x="274" y="122" width="76" height="40" rx="6" fill="#ff7a1a"/><text x="312" y="151" font-size="28" fill="#0a1a33">{ }</text><rect x="662" y="178" width="86" height="34" rx="6" fill="#8ef0d0"/><text x="705" y="202" font-size="20" fill="#0a1a33">for( )</text></g>
+<path fill="#0a1a33" d="M0 252h800v48H0z"/><path fill="none" stroke="#8ef0d0" stroke-width="3" d="M0 284h120l12-10h90l12 10h160l12-10h110l12 10h140l12-10h132"/><g fill="#8ef0d0"><circle cx="177" cy="274" r="6"/><circle cx="461" cy="274" r="6"/><circle cx="668" cy="284" r="6"/></g><path fill="#ff7a1a" d="M0 248h800v7H0z"/>
+</symbol>
+<symbol id="rick" viewBox="0 0 170 124">
+<path d="M14 62C8 26 30 6 66 10l-4 52z" fill="#d9146a"/><path d="M14 62C8 26 30 6 66 10l-1 7C36 16 22 34 24 62z" fill="#ff5fa0"/><path d="M27 60 38 14M42 60 52 11" stroke="#ffd21f" stroke-width="3"/>
 <path d="M12 60h58l8 26H18z" fill="#00a59b"/><path d="M12 60h58l2 8H14z" fill="#ffd21f"/><circle cx="30" cy="77" r="5" fill="#ff5fa0"/><circle cx="44" cy="77" r="5" fill="#ffd21f"/><circle cx="58" cy="77" r="5" fill="#ff5fa0"/>
 <path d="M44 96h54l28-38M98 96 88 62M88 66l40-4M122 48l16 46M114 47h14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="none" stroke="#fff" stroke-width="4"><g class="wh"><circle cx="44" cy="98" r="21"/><path stroke-width="2" d="M44 77v42M23 98h42M29 83l30 30M59 83 29 113"/></g><g class="wh"><circle cx="138" cy="98" r="21"/><path stroke-width="2" d="M138 77v42M117 98h42M123 83l30 30M153 83l-30 30"/></g></g>
-<path d="M80 60q14-6 20 2l4 20-6 14" fill="none" stroke="#3b6fd6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M82 60 90 28q12-4 14 6l-4 28z" fill="#fff"/><path d="m100 34 16 12" stroke="#8a4b2a" stroke-width="7" stroke-linecap="round"/>
-<circle cx="101" cy="18" r="10" fill="#8a4b2a"/><path d="M89 17q2-13 14-12 10 2 9 8-12-2-23 4z" fill="#d9146a"/>
-</svg></div>
+<g fill="none" stroke="#fff" stroke-width="4"><circle cx="44" cy="98" r="21"/><path stroke-width="2" d="M44 77v42M23 98h42M29 83l30 30M59 83 29 113"/><circle cx="138" cy="98" r="21"/><path stroke-width="2" d="M138 77v42M117 98h42M123 83l30 30M153 83l-30 30"/></g>
+<path d="M80 60q14-6 20 2l4 20-6 14" fill="none" stroke="#3b6fd6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M82 60 90 28q12-4 14 6l-4 28z" fill="#fff"/><path d="m100 34 16 12" stroke="#8a4b2a" stroke-width="7" stroke-linecap="round"/><circle cx="101" cy="18" r="10" fill="#8a4b2a"/><path d="M89 17q2-13 14-12 10 2 9 8-12-2-23 4z" fill="#d9146a"/>
+</symbol>
+<symbol id="cng" viewBox="0 0 170 124">
+<path d="M10 92V44Q12 16 42 14h58q22 0 34 26l12 28q12 4 12 24z" fill="#1fa055"/><path d="M10 44Q12 16 42 14h58q10 0 18 6H46Q24 22 20 44z" fill="#5fd48c"/>
+<path d="M28 34h38v32H28zM74 34h26q14 2 22 32H74z" fill="#0a1a33"/><path d="m104 36 6 1q9 7 15 29h-7z" fill="#bfe9f5"/>
+<circle cx="92" cy="48" r="8" fill="#8a4b2a"/><path d="M82 46q2-11 12-9 7 2 7 6-10-1-19 3z" fill="#ff7a1a"/><path d="M82 66q2-12 12-11 8 2 9 11z" fill="#fff"/>
+<path d="M10 74h140l6 8H10z" fill="#ffd21f"/><path d="M22 86h20v5H22z" fill="#ff5fa0"/><circle cx="152" cy="76" r="5" fill="#fff0a8"/>
+<g><circle cx="40" cy="98" r="19" fill="#0a1a33"/><circle cx="40" cy="98" r="9" fill="#dfe7ee"/><path d="M40 89v18M31 98h18" stroke="#0a1a33" stroke-width="2"/><circle cx="136" cy="98" r="19" fill="#0a1a33"/><circle cx="136" cy="98" r="9" fill="#dfe7ee"/><path d="M136 89v18M127 98h18" stroke="#0a1a33" stroke-width="2"/></g>
+</symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></symbol>
+<symbol id="lockic" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" d="M7 11V8a5 5 0 0 1 10 0v3"/><rect x="4" y="11" width="16" height="11" rx="2.5" fill="currentColor"/></symbol>
+</defs></svg>
+<header id="scene"><svg class="bg" aria-hidden="true"><use id="bg" href="#day"/></svg>
+<div id="top"><button id="back"></button><div><span id="fare" class="big"></span><button id="lang"></button></div></div>
+<h1 id="name">HTML Rickshaw</h1>
+<div id="stop" hidden><b id="stopn"></b><i></i></div>
+<div id="ride" aria-hidden="true"><svg><use id="car" href="#rick"/></svg></div>
 </header>
-
-<style>
-#lead{font-size:18px;margin:0 0 16px;max-width:60ch}
-#acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}#acts .alt{background:var(--soft)}
-#route{list-style:none;margin:0;padding:0;position:relative}
-#route::before{content:"";position:absolute;left:23px;top:30px;bottom:30px;border-left:6px dotted var(--sun)}
-#route button{width:100%;display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;text-align:left;background:none;color:#fff;padding:10px 6px 10px 0;border-radius:16px}
-#route button:hover{background:var(--deep)}
-#route .n{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);font-size:21px;font-weight:800;position:relative;border:4px solid var(--teal)}
-#route .done .n{background:var(--sun)}#route .next .n{background:var(--pink);color:#fff}
-#route small{display:block;font:15px/1.4 "Hind Siliguri",system-ui,sans-serif;color:#c8ebe7}
-.stars{white-space:nowrap}.stars svg{width:20px;height:20px;fill:#002d33}.stars .on{fill:var(--sun)}
-details{background:var(--deep);border-radius:16px;padding:6px 16px;margin-top:24px}summary{cursor:pointer;padding:10px 0;font-weight:600}
-#notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 28px;margin:0 0 12px}
-#notes div{display:grid;grid-template-columns:9.5em 1fr;gap:10px;padding:7px 0;border-top:1px solid #1d6a71}#notes dt{color:var(--sun)}#notes dd{margin:0}#notes code{font-size:14px}
-</style>
-<style>
-#lock form{background:var(--card);color:var(--ink);border-radius:20px;padding:22px 18px;max-width:440px;margin:auto}
-#lock label{display:block;font:800 24px/1.2 "Baloo Da 2","Hind Siliguri",sans-serif;margin-bottom:12px}
-#pw{width:100%;height:52px;font:18px "Hind Siliguri",system-ui,sans-serif;border:3px solid var(--ink);border-radius:12px;padding:0 14px;background:#fff;color:var(--ink)}
-#pw.dots{-webkit-text-security:disc}
-#lock .row{display:flex;gap:10px;margin-top:14px}#open{flex:1}#eye{background:var(--soft)}#lerr{color:var(--no);font-weight:600;margin:12px 0 0}
-</style>
-<main id="lock" class="wrap"><form id="lf"><label for="pw" id="lt"></label><input id="pw" class="dots" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><p id="lerr" role="alert" hidden></p><div class="row"><button id="open" type="submit"></button><button id="eye" type="button"></button></div></form></main>
-<main id="home" class="wrap" hidden><p id="lead"></p><div id="acts"><button id="start"></button><button id="mix" class="alt"></button></div>
-<ol id="route"></ol><details><summary id="nt"></summary><p id="nn"></p><dl id="notes"></dl></details></main>
-
-<style>
-#q{background:var(--card);color:var(--ink);border-radius:20px;padding:20px 18px;margin-top:-4px}
-#q h2{font-size:23px;margin-bottom:4px}#q .kind{color:var(--pink);font-weight:600;margin:0 0 4px}
-#q .opts{display:grid;gap:10px;margin-top:16px}
-#q .opts button{background:var(--soft);text-align:left;font:600 17px/1.4 "Hind Siliguri",system-ui,sans-serif;padding:12px 14px;overflow-wrap:anywhere}
-#q button.mono,#q .opts button.mono{font:500 16px/1.4 "JetBrains Mono",monospace}
-#q .right{background:#0b7a4b!important;color:#fff}#q .wrong{background:#b3123f!important;color:#fff}
-#q button:disabled{cursor:default}
-.code{background:var(--ink);color:#fff;border-radius:14px;padding:14px;margin:14px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}
-.code input{background:#fff;color:var(--ink);border:0;border-radius:6px;height:36px;padding:0 6px;margin:3px 0;text-align:center}
-.build{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:92px}
-.build button,.tray button{min-height:44px;padding:6px 12px;text-align:left}
-.build button{background:#4a2b5c;color:#fff}.build span{color:#d6c4e0;font-family:"Hind Siliguri",sans-serif}
-.tray{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tray button{background:var(--soft)}.tray .used{visibility:hidden}
-.lines{display:grid;gap:4px}.lines button{background:none;color:#fff;text-align:left;white-space:pre-wrap;padding:8px}.lines button:hover:enabled{background:#4a2b5c}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
-.br{border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:#fff}.br b{display:block;background:var(--ink);color:#fff;font-size:14px;padding:4px 12px}
-iframe{display:block;width:100%;border:0;background:#fff;pointer-events:auto}
-#ta{width:100%;min-height:170px;margin-top:8px;background:var(--ink);color:#fff;border:0;border-radius:14px;padding:14px;line-height:1.7;resize:vertical;tab-size:2}
-.keys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.keys button{background:var(--soft);min-width:44px;padding:6px 10px}
-.do{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.do .alt{background:var(--soft)}
-#fb{margin-top:18px;border-radius:14px;padding:14px 16px;color:#fff;background:var(--ok)}#fb.bad{background:var(--no)}#fb h3{font-size:21px}#fb p{margin:4px 0 0}#fb code{overflow-wrap:anywhere}#fb pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}#fb button{margin-top:12px}
-.tags{margin:12px 0}.tags div{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:8px 0;border-top:1px solid #d9d2c0}.tags dt{color:var(--pink)}.tags code{font-size:15px}.tags dd{margin:0}#q>.br{margin-top:12px}
-.end{text-align:center}.end .stars svg{width:64px;height:64px;fill:#d9d2c0}.end .stars .on{fill:var(--sun);stroke:var(--ink);stroke-width:1}.end .big{font-size:40px;font-weight:800;margin:6px 0}.end .do{justify-content:center}
-</style>
-<main id="game" class="wrap" hidden><section id="q"></section></main>
-
-<script>{
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const U={
-lead:["Learn a few tags, then write them yourself. Ten stops, from your first page to colspan and rowspan.","কয়েকটি ট্যাগ শেখো, তারপর নিজে লেখো। প্রথম পেজ থেকে colspan ও rowspan পর্যন্ত দশটি স্টপ।"],
-pw:["Password","পাসওয়ার্ড"],open:["Unlock","আনলক করো"],eye:["Show","দেখাও"],hide:["Hide","লুকাও"],wrong:["Wrong password. Try again.","পাসওয়ার্ড ভুল। আবার চেষ্টা করো।"],hi:["Hi","স্বাগতম"],
-start:["Start riding","যাত্রা শুরু"],cont:["Continue","চালিয়ে যাও"],mix:["Mixed revision, 10 questions","মিশ্র রিভিশন, ১০ প্রশ্ন"],mixn:["Revision","রিভিশন"],
-back:["Leave","বের হও"],other:["বাংলা","English"],nt:["Tag notes","ট্যাগ নোট"],
-nn:["The font tag and the bgcolor, align and border attributes are in the HSC syllabus. Modern websites use CSS for these.","font ট্যাগ এবং bgcolor, align, border অ্যাট্রিবিউট HSC সিলেবাসে আছে। আধুনিক ওয়েবসাইটে এগুলোর কাজ CSS দিয়ে করা হয়।"],
-mcq:["Pick one","সঠিকটি বেছে নাও"],order:["Build the code","কোড সাজাও"],fill:["Fill the blanks","শূন্যস্থান পূরণ করো"],bug:["Tap the line with the mistake","ভুল লাইনটিতে চাপ দাও"],write:["Write the code","কোড লেখো"],
-check:["Check","যাচাই করো"],clear:["Clear","মুছে ফেলো"],next:["Next","পরেরটি"],tap:["Tap the blocks below in order","নিচের ব্লকগুলোতে ক্রমানুসারে চাপ দাও"],
-goal:["Make this","এটি তৈরি করো"],yours:["Your page","তোমার পেজ"],show:["Show the answer","উত্তর দেখাও"],nearly:["Not yet","এখনো হয়নি"],
-ok:["Correct","সঠিক"],bad:["Not quite","ঠিক হয়নি"],again:["This one comes back before the ride ends.","যাত্রা শেষের আগে এই প্রশ্নটি আবার আসবে।"],ans:["Answer","উত্তর"],
-end:["You've arrived","পৌঁছে গেছ"],fare:["Fare earned","ভাড়া আয়"],first:["Right first time","প্রথমবারেই সঠিক"],retry:["Ride again","আবার খেলো"],nextstop:["Next stop","পরের স্টপ"],map:["All stops","সব স্টপ"],learn:["Learn the tags","ট্যাগগুলো শেখো"],try:["Change the code and watch the page change.","কোড বদলাও, পেজে কী হয় দেখো।"],prac:["Start practice","অনুশীলন শুরু"],code:["Your HTML code","তোমার HTML কোড"]};
-const L=[
-{id:'page',p:["Uttara","উত্তরা"],n:["Your first page","প্রথম ওয়েব পেজ"],
-k:[["<html>","Wraps the whole page","পুরো পেজকে ঘিরে রাখে"],["<head>","Information about the page","পেজ সম্পর্কে তথ্য"],["<title>","Name on the browser tab, inside head","ব্রাউজার ট্যাবের নাম, head-এর ভেতরে"],["<body>","Everything you see on the page","পেজে যা কিছু দেখা যায়"]],
-c:"<html>\n<head>\n<title>My page</title>\n</head>\n<body>\nHello Bangladesh\n</body>\n</html>",h:60,q:[
-{t:'fill',q:["Close the tag.","ট্যাগটি বন্ধ করো।"],c:"<title>My College<___>",a:["/title"],e:["A closing tag is the same name with a slash in front.","শেষ ট্যাগে একই নামের আগে স্ল্যাশ (/) বসে।"]},
-{t:'order',q:["Build a page: the tab says My College, the page says Welcome.","পেজ বানাও: ট্যাবে My College, পেজে Welcome।"],b:["<html>","<head>","<title>My College</title>","</head>","<body>","Welcome","</body>","</html>"],e:["head comes first, then body, and both sit inside html.","আগে head, পরে body, দুটিই html-এর ভেতরে।"]},
-{t:'fill',q:["Complete the skeleton.","কাঠামোটি সম্পূর্ণ করো।"],c:"<html>\n<___>\n<title>ICT</title>\n</head>\n<___>\nChapter 4\n</body>\n<___>",a:["head","body","/html"],e:["The first tag opened is the last one closed.","যে ট্যাগ প্রথমে খোলে, সেটি সবার শেষে বন্ধ হয়।"]},
-{t:'bug',q:["One line has a mistake.","একটি লাইনে ভুল আছে।"],l:["<html>","<head><title>Notes<title></head>","<body>","Hello","</body>","</html>"],a:1,f:"<head><title>Notes</title></head>",e:["The closing title tag has no slash.","title-এর শেষ ট্যাগে স্ল্যাশ নেই।"]},
-{t:'write',q:["Write a full page. The tab says School and the page says Hello.","সম্পূর্ণ পেজ লেখো। ট্যাবে School, পেজে Hello।"],g:"<html>\n<head>\n<title>School</title>\n</head>\n<body>\nHello\n</body>\n</html>",h:60,s:"<html>\n\n</html>",e:["Every HTML page starts from this skeleton.","সব HTML পেজ এই কাঠামো দিয়ে শুরু হয়।"]}]},
-{id:'text',p:["Mirpur","মিরপুর"],n:["Headings, paragraphs and lines","হেডিং, প্যারাগ্রাফ ও লাইন"],
-k:[["<h1> … <h6>","Headings, large to small","হেডিং, বড় থেকে ছোট"],["<p>","A paragraph","একটি প্যারাগ্রাফ"],["<br>","New line, no closing tag","নতুন লাইন, শেষ ট্যাগ নেই"],["<hr>","Horizontal line, no closing tag","আনুভূমিক রেখা, শেষ ট্যাগ নেই"]],
-c:"<h1>Dhaka</h1>\n<p>Capital of Bangladesh</p>\n<hr>\nLine one<br>Line two",h:150,q:[
-{t:'mcq',q:["Which tag makes the largest heading?","কোন ট্যাগ সবচেয়ে বড় হেডিং তৈরি করে?"],o:["<h1>","<h6>","<h7>","<head>"],e:["Headings run from h1 (largest) to h6 (smallest).","হেডিং h1 (সবচেয়ে বড়) থেকে h6 (সবচেয়ে ছোট) পর্যন্ত।"]},
-{t:'fill',q:["Put the two words on separate lines.","শব্দ দুটি আলাদা লাইনে দেখাও।"],c:"Dhaka<___>Chattogram",a:["br"],e:["br is an empty tag, so it has no closing tag.","br একটি এম্পটি ট্যাগ, তাই এর শেষ ট্যাগ নেই।"]},
-{t:'write',q:["Write Notice as the largest heading.","Notice লেখাটি সবচেয়ে বড় হেডিংয়ে লেখো।"],g:"<h1>Notice</h1>",h:66,s:"",e:["Opening tag, text, closing tag.","শুরুর ট্যাগ, লেখা, শেষ ট্যাগ।"]},
-{t:'bug',q:["One line has a mistake.","একটি লাইনে ভুল আছে।"],l:["<h2>Flood news</h2>","<p>Water is rising<p>","<hr>","<p>Stay safe</p>"],a:1,f:"<p>Water is rising</p>",e:["The paragraph must close with a slash.","প্যারাগ্রাফ স্ল্যাশসহ বন্ধ করতে হবে।"]},
-{t:'write',q:["Write an h2 heading My school, a horizontal line, then a paragraph I study here.","h2 হেডিং My school, তারপর আনুভূমিক রেখা, তারপর প্যারাগ্রাফ I study here লেখো।"],g:"<h2>My school</h2>\n<hr>\n<p>I study here</p>",h:104,s:"",e:["Tags one after another show from top to bottom.","ট্যাগ পরপর লিখলে উপর থেকে নিচে দেখায়।"]}]},
-{id:'style',p:["Farmgate","ফার্মগেট"],n:["Bold, italic, sub and sup","বোল্ড, ইটালিক, sub ও sup"],
-k:[["<b> <i> <u>","Bold, italic, underline","বোল্ড, ইটালিক, আন্ডারলাইন"],["<sub>","Lower text, as in H₂O","নিচে নামানো লেখা, যেমন H₂O"],["<sup>","Raised text, as in x²","উপরে তোলা লেখা, যেমন x²"],["<font>","color, face, size (1 to 7)","color, face, size (১ থেকে ৭)"]],
-c:'<b>Bold</b> <i>Italic</i> <u>Line</u><br>\nH<sub>2</sub>O and x<sup>2</sup><br>\n<font color="red" size="5">Red</font>',h:96,q:[
-{t:'fill',q:["Write H₂O.","H₂O লেখো।"],c:"H<___>2<___>O",a:["sub","/sub"],e:["sub lowers the text. sup raises it.","sub লেখা নিচে নামায়, sup উপরে তোলে।"]},
-{t:'order',q:["Make HSC bold and italic.","HSC লেখাটি বোল্ড ও ইটালিক করো।"],b:["<b>","<i>","HSC","</i>","</b>"],alt:["<i><b>HSC</b></i>"],e:["The tag opened last closes first.","যে ট্যাগ শেষে খোলে, সেটি আগে বন্ধ হয়।"]},
-{t:'write',q:["Write Bangladesh in bold.","Bangladesh লেখাটি বোল্ড করো।"],g:"<b>Bangladesh</b>",h:44,s:"Bangladesh",e:["Put tags on both sides of the word.","শব্দের দুই পাশে ট্যাগ বসাও।"]},
-{t:'fill',q:["Show the text in red Arial.","লেখাটি লাল রঙে Arial ফন্টে দেখাও।"],c:'<font ___="red" ___="Arial">Bangladesh</font>',a:["color","face"],e:["Attributes go inside the opening tag as name=\"value\".","অ্যাট্রিবিউট শুরুর ট্যাগে name=\"value\" আকারে বসে।"]},
-{t:'write',q:["Write (a+b)² = a² + 2ab + b² using tags.","ট্যাগ দিয়ে (a+b)² = a² + 2ab + b² লেখো।"],g:"(a+b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup>",h:46,s:"(a+b)",e:["Each power gets its own sup pair.","প্রতিটি ঘাতের জন্য আলাদা sup জোড়া লাগে।"]}]},
-{id:'list',p:["Shahbagh","শাহবাগ"],n:["Lists","তালিকা (লিস্ট)"],
-k:[["<ol>","Ordered list: 1, 2, 3","ক্রমিক তালিকা: ১, ২, ৩"],["<ul>","Unordered list: bullets","অক্রমিক তালিকা: বুলেট"],["<li>","One item, inside ol or ul","একটি আইটেম, ol বা ul-এর ভেতরে"],["type start","Marker style and first number","চিহ্নের ধরন ও শুরুর সংখ্যা"]],
-c:'<ol type="A">\n<li>Bangla</li>\n<li>English</li>\n</ol>\n<ul>\n<li>Pen</li>\n<li>Book</li>\n</ul>',h:130,q:[
-{t:'mcq',q:["Which tag makes a list with bullets?","কোন ট্যাগ বুলেট তালিকা তৈরি করে?"],o:["<ul>","<ol>","<li>","<bl>"],e:["ul is unordered (bullets). ol is ordered (numbers).","ul মানে unordered (বুলেট)। ol মানে ordered (নম্বর)।"]},
-{t:'order',q:["Build a numbered list: Rice, then Fish.","নম্বর তালিকা বানাও: আগে Rice, পরে Fish।"],b:["<ol>","<li>Rice</li>","<li>Fish</li>","</ol>"],x:["<ul>"],e:["The items sit between ol and its closing tag.","আইটেমগুলো ol-এর শুরু ও শেষ ট্যাগের মাঝে থাকে।"]},
-{t:'write',q:["Write this numbered list.","এই নম্বর তালিকাটি লেখো।"],g:"<ol>\n<li>Input</li>\n<li>Process</li>\n<li>Output</li>\n</ol>",h:92,s:"<ol>\n\n</ol>",e:["Each item needs its own li pair.","প্রতিটি আইটেমের আলাদা li জোড়া লাগে।"]},
-{t:'fill',q:["Number the list i, ii, iii, starting from iii.","তালিকাটি i, ii, iii ধরনে, iii থেকে শুরু করো।"],c:'<ol ___="i" ___="3">\n<li>Table</li>\n<li>Image</li>\n</ol>',a:["type","start"],e:["type can be 1, A, a, I or i. start is always an ordinary number.","type হতে পারে 1, A, a, I বা i। start-এ সবসময় সাধারণ সংখ্যা বসে।"]},
-{t:'bug',q:["One line has a mistake.","একটি লাইনে ভুল আছে।"],l:["<ul>","<li>Tea</li>","<ul>Milk</ul>","<li>Sugar</li>","</ul>"],a:2,f:"<li>Milk</li>",e:["Every item uses li. ul is only the outer wrapper.","প্রতিটি আইটেমে li লাগে। ul শুধু বাইরের আবরণ।"]},
-{t:'write',q:["Write this list. The markers are A and B.","তালিকাটি লেখো। চিহ্ন হবে A ও B।"],g:'<ol type="A">\n<li>Physics</li>\n<li>Biology</li>\n</ol>',h:68,s:"",e:["type=\"A\" gives capital letters.","type=\"A\" দিলে বড় হাতের অক্ষর আসে।"]},
-{t:'write',q:["Write a list inside a list: a numbered list with Science, and bullets Physics and Chemistry inside that item. Then item Arts.","তালিকার ভেতরে তালিকা লেখো: নম্বর তালিকায় Science, ওই আইটেমের ভেতরে বুলেটে Physics ও Chemistry। তারপর Arts।"],g:"<ol>\n<li>Science\n<ul>\n<li>Physics</li>\n<li>Chemistry</li>\n</ul>\n</li>\n<li>Arts</li>\n</ol>",h:130,s:"<ol>\n<li>Science\n\n</li>\n\n</ol>",e:["The inner ul goes before the closing li of Science.","ভেতরের ul বসে Science-এর li বন্ধ হওয়ার আগে।"]}]},
-{id:'link',p:["Nilkhet","নীলক্ষেত"],n:["Links","হাইপারলিংক"],
-k:[["<a>","Makes text a link","লেখাকে লিংক বানায়"],["href","Where the link goes","লিংকের গন্তব্য"],["target","_blank opens a new tab","_blank দিলে নতুন ট্যাবে খোলে"]],
-c:'<a href="result.html">Result</a><br>\n<a href="http://www.example.com" target="_blank">Visit</a>',h:70,q:[
-{t:'fill',q:["Complete the link.","লিংকটি সম্পূর্ণ করো।"],c:'<a ___="http://www.example.com">Visit<___>',a:["href","/a"],e:["href holds the address. The link text goes between the tags.","href-এ ঠিকানা থাকে। লিংকের লেখা বসে দুই ট্যাগের মাঝে।"]},
-{t:'order',q:["Link the word Result to result.html.","Result শব্দটিকে result.html-এর সাথে লিংক করো।"],b:['<a href="result.html">',"Result","</a>"],x:['<a src="result.html">',"<link>"],e:["A page in the same folder needs only its file name.","একই ফোল্ডারের পেজের জন্য শুধু ফাইলের নাম দিলেই হয়।"]},
-{t:'write',q:["Link the text Home to index.html.","Home লেখাটিকে index.html-এর সাথে লিংক করো।"],g:'<a href="index.html">Home</a>',h:44,s:"Home",e:["a, href, address, text, closing a.","a, href, ঠিকানা, লেখা, তারপর a বন্ধ।"]},
-{t:'write',q:["Link Our College to http://www.example.edu.bd and open it in a new tab.","Our College লেখাটিকে http://www.example.edu.bd-এর সাথে লিংক করো, যেন নতুন ট্যাবে খোলে।"],g:'<a href="http://www.example.edu.bd" target="_blank">Our College</a>',h:44,s:"<a >Our College</a>",e:["Two attributes are separated by a space.","দুটি অ্যাট্রিবিউটের মাঝে ফাঁকা জায়গা থাকে।"]}]},
-{id:'img',p:["Lalbagh","লালবাগ"],n:["Images","ছবি যোগ করা"],
-k:[["<img>","Shows a picture, no closing tag","ছবি দেখায়, শেষ ট্যাগ নেই"],["src","The picture's file name","ছবির ফাইলের নাম"],["width height","Size in pixels","পিক্সেলে আকার"],["alt","Text if the picture cannot load","ছবি লোড না হলে যে লেখা দেখায়"]],
-c:'<img src="river.jpg" width="160" height="90" alt="A boat on a river">',h:112,q:[
-{t:'fill',q:["Show the picture river.jpg.","river.jpg ছবিটি দেখাও।"],c:'<___ ___="river.jpg">',a:["img","src"],e:["src means source.","src মানে source বা উৎস।"]},
-{t:'bug',q:["The picture does not appear. Which line is wrong?","ছবি দেখা যাচ্ছে না। কোন লাইনটি ভুল?"],l:["<body>","<h1>Our river</h1>",'<img href="river.jpg" width="200">',"</body>"],a:2,f:'<img src="river.jpg" width="200">',e:["Images use src. Links use href.","ছবিতে src, আর লিংকে href ব্যবহৃত হয়।"]},
-{t:'write',q:["Show river.jpg, 160 wide and 90 high.","river.jpg ছবিটি ১৬০ প্রস্থ ও ৯০ উচ্চতায় দেখাও।"],g:'<img src="river.jpg" width="160" height="90">',h:112,s:"<img >",e:["All three attributes go in the one tag.","তিনটি অ্যাট্রিবিউটই একই ট্যাগে বসে।"]},
-{t:'order',q:["Make a picture that opens big.html when clicked.","এমন ছবি দাও যেটিতে ক্লিক করলে big.html খোলে।"],b:['<a href="big.html">','<img src="river.jpg">',"</a>"],x:["</img>"],e:["Put the img tag where the link text would go.","লিংকের লেখার জায়গায় img ট্যাগ বসাও।"]}]},
-{id:'table',p:["Motijheel","মতিঝিল"],n:["Tables: rows and cells","টেবিল: সারি ও সেল"],
-k:[["<table>","The whole table; border=\"1\" draws lines","পুরো টেবিল; border=\"1\" দিলে দাগ আসে"],["<tr>","One row","একটি সারি"],["<th>","Heading cell, bold and centred","হেডিং সেল, বোল্ড ও মাঝখানে"],["<td>","Data cell","ডেটা সেল"]],
-c:'<table border="1">\n<tr><th>Roll</th><th>Name</th></tr>\n<tr><td>1</td><td>Mitu</td></tr>\n</table>',h:92,q:[
-{t:'fill',q:["One row, one cell. Fill in the tags.","এক সারি, এক সেল। ট্যাগগুলো বসাও।"],c:'<table border="1">\n<___><___>ICT</td></tr>\n</table>',a:["tr","td"],e:["Table, then row, then cell.","আগে টেবিল, তারপর সারি, তারপর সেল।"]},
-{t:'order',q:["Build a table with one row: Roll, then Name.","এক সারির টেবিল বানাও: আগে Roll, পরে Name।"],b:['<table border="1">',"<tr>","<td>Roll</td>","<td>Name</td>","</tr>","</table>"],e:["Two cells in the same row sit side by side.","একই সারির দুটি সেল পাশাপাশি বসে।"]},
-{t:'write',q:["Write this one-row table with border 1.","border 1 দিয়ে এই এক সারির টেবিলটি লেখো।"],g:'<table border="1">\n<tr><td>A</td><td>B</td></tr>\n</table>',h:58,s:'<table border="1">\n\n</table>',e:["One tr holding two td.","একটি tr-এর ভেতরে দুটি td।"]},
-{t:'bug',q:["One line has a mistake.","একটি লাইনে ভুল আছে।"],l:['<table border="1">',"<tr><th>Name</th><th>GPA</th></tr>","<td><tr>Rafi</tr><tr>5.00</tr></td>","</table>"],a:2,f:"<tr><td>Rafi</td><td>5.00</td></tr>",e:["td goes inside tr, never the other way round.","tr-এর ভেতরে td বসে, উল্টোটা নয়।"]},
-{t:'write',q:["Write this 2 by 2 table with border 1 and td cells.","border 1 ও td দিয়ে ২×২ টেবিলটি লেখো।"],g:'<table border="1">\n<tr><td>1</td><td>2</td></tr>\n<tr><td>3</td><td>4</td></tr>\n</table>',h:92,s:'<table border="1">\n\n</table>',e:["Finish one row before starting the next.","একটি সারি শেষ করে পরেরটি শুরু করো।"]},
-{t:'write',q:["Write this table with border 1. The top row uses heading cells.","border 1 দিয়ে টেবিলটি লেখো। উপরের সারিতে হেডিং সেল হবে।"],g:'<table border="1">\n<tr><th>Roll</th><th>Name</th></tr>\n<tr><td>1</td><td>Mitu</td></tr>\n<tr><td>2</td><td>Rafi</td></tr>\n</table>',h:126,s:"",e:["Three tr, one for each row.","তিনটি সারির জন্য তিনটি tr।"]}]},
-{id:'colspan',p:["Gulistan","গুলিস্তান"],n:["Tables: colspan","টেবিল: colspan"],
-k:[["colspan=\"2\"","One cell as wide as 2 columns","একটি সেল ২ কলাম জুড়ে"],["Rule|নিয়ম","Leave out the cells it covers in that row","ওই সারিতে ঢাকা পড়া সেলগুলো লিখবে না"],["Check|মিলাও","Cells plus spans must total the same in every row","প্রতি সারিতে সেল ও span-এর যোগফল সমান হবে"]],
-c:'<table border="1">\n<tr><th colspan="2">Marks</th></tr>\n<tr><td>ICT</td><td>85</td></tr>\n</table>',h:92,q:[
-{t:'fill',q:["Make Marks stretch over the two columns below it.","Marks সেলটি নিচের দুই কলাম জুড়ে দাও।"],c:'<table border="1">\n<tr><th ___="2">Marks</th></tr>\n<tr><td>ICT</td><td>85</td></tr>\n</table>',a:["colspan"],e:["colspan joins columns, so the cell grows sideways.","colspan কলাম একত্র করে, তাই সেল পাশে বাড়ে।"]},
-{t:'fill',q:["Title must cover all three columns. Which number?","Title তিনটি কলামই জুড়ে থাকবে। কোন সংখ্যা?"],c:'<table border="1">\n<tr><th colspan="___">Title</th></tr>\n<tr><td>A</td><td>B</td><td>C</td></tr>\n</table>',a:["3"],e:["Count the cells in the full row: three.","পূর্ণ সারির সেল গুনে দেখো: তিনটি।"]},
-{t:'write',q:["Write this table with border 1. Use td cells.","border 1 দিয়ে টেবিলটি লেখো। td ব্যবহার করো।"],g:'<table border="1">\n<tr><td colspan="2">A</td></tr>\n<tr><td>B</td><td>C</td></tr>\n</table>',h:92,s:'<table border="1">\n<tr></tr>\n<tr></tr>\n</table>',e:["The first row has only one td because it covers both columns.","প্রথম সারিতে একটিই td, কারণ সেটি দুই কলাম জুড়ে আছে।"]},
-{t:'bug',q:["The table has two columns, but one row is too wide.","টেবিলে দুটি কলাম, কিন্তু একটি সারি বেশি চওড়া।"],l:['<table border="1">','<tr><td colspan="2">Result</td><td></td></tr>',"<tr><td>ICT</td><td>A+</td></tr>","</table>"],a:1,f:'<tr><td colspan="2">Result</td></tr>',e:["The span already fills both columns, so the extra td must go.","span দুই কলামই ভরে ফেলেছে, তাই অতিরিক্ত td বাদ যাবে।"]},
-{t:'write',q:["Write this table with border 1. Use td cells.","border 1 দিয়ে টেবিলটি লেখো। td ব্যবহার করো।"],g:'<table border="1">\n<tr><td>A</td><td>B</td><td>C</td></tr>\n<tr><td>D</td><td colspan="2">E</td></tr>\n</table>',h:92,s:'<table border="1">\n\n</table>',e:["Second row: 1 cell plus a span of 2 makes 3 columns.","দ্বিতীয় সারি: ১টি সেল আর ২-এর span মিলে ৩ কলাম।"]}]},
-{id:'rowspan',p:["Wari","ওয়ারী"],n:["Tables: rowspan","টেবিল: rowspan"],
-k:[["rowspan=\"2\"","One cell as tall as 2 rows","একটি সেল ২ সারি জুড়ে"],["Rule|নিয়ম","Write it in the top row it covers","যে সারি থেকে শুরু, সেখানেই লিখবে"],["Check|মিলাও","The rows below skip that cell","নিচের সারিতে ওই সেল আর লিখবে না"]],
-c:'<table border="1">\n<tr><td rowspan="2">Science</td><td>Physics</td></tr>\n<tr><td>Chemistry</td></tr>\n</table>',h:92,q:[
-{t:'fill',q:["Make Science cover both rows.","Science সেলটি দুই সারি জুড়ে দাও।"],c:'<table border="1">\n<tr><td ___="2">Science</td><td>Physics</td></tr>\n<tr><td>Chemistry</td></tr>\n</table>',a:["rowspan"],e:["rowspan joins rows, so the cell grows downwards.","rowspan সারি একত্র করে, তাই সেল নিচের দিকে বাড়ে।"]},
-{t:'mcq',c:'<tr><td rowspan="3">A</td><td>B</td></tr>\n<tr><td>C</td></tr>\n<tr><td>D</td></tr>',q:["How many rows does A cover?","A কয়টি সারি জুড়ে আছে?"],o:["3","1","2","4"],e:["That is why the next two rows need only one td each.","তাই পরের দুই সারিতে একটি করে td লাগে।"]},
-{t:'write',q:["Write this table with border 1. Use td cells.","border 1 দিয়ে টেবিলটি লেখো। td ব্যবহার করো।"],g:'<table border="1">\n<tr><td rowspan="2">A</td><td>B</td></tr>\n<tr><td>C</td></tr>\n</table>',h:92,s:'<table border="1">\n<tr></tr>\n<tr></tr>\n</table>',e:["The second row has only C, because A already fills the first column.","দ্বিতীয় সারিতে শুধু C, কারণ A আগেই প্রথম কলাম ভরে রেখেছে।"]},
-{t:'order',q:["Build a table where Day covers two rows, with Sun above Mon.","এমন টেবিল বানাও যেখানে Day দুই সারি জুড়ে, পাশে উপরে Sun ও নিচে Mon।"],b:['<table border="1">','<tr><td rowspan="2">Day</td><td>Sun</td></tr>',"<tr><td>Mon</td></tr>","</table>"],x:['<tr><td colspan="2">Day</td><td>Sun</td></tr>'],e:["Down means rowspan. Sideways means colspan.","নিচের দিকে হলে rowspan, পাশে হলে colspan।"]},
-{t:'write',q:["Write this table with border 1. The tall cell is on the right.","border 1 দিয়ে টেবিলটি লেখো। লম্বা সেলটি ডান পাশে।"],g:'<table border="1">\n<tr><td>A</td><td rowspan="3">D</td></tr>\n<tr><td>B</td></tr>\n<tr><td>C</td></tr>\n</table>',h:126,s:'<table border="1">\n\n</table>',e:["D starts in the first row, so it is written there, after A.","D প্রথম সারি থেকে শুরু, তাই A-এর পরে সেখানেই লেখা হয়।"]}]},
-{id:'board',p:["Sadarghat","সদরঘাট"],n:["Board-style challenge","বোর্ড ধাঁচের চ্যালেঞ্জ"],
-k:[["1","Count the columns and rows first","আগে কলাম ও সারি গুনে নাও"],["2","Write an empty tr pair for each row","প্রতিটি সারির জন্য খালি tr জোড়া লেখো"],["3","Fill in cells left to right, then add spans","বাম থেকে ডানে সেল বসাও, তারপর span দাও"]],
-c:'<table border="1">\n<tr><td rowspan="2">A</td><td colspan="2">B</td></tr>\n<tr><td>C</td><td>D</td></tr>\n</table>',h:92,q:[
-{t:'write',q:["Write this table with border 1. The top row is th, the rest td.","border 1 দিয়ে টেবিলটি লেখো। উপরের সারিতে th, বাকিগুলো td।"],g:'<table border="1">\n<tr><th colspan="2">Result</th></tr>\n<tr><td>Physics</td><td>A+</td></tr>\n<tr><td>ICT</td><td>A</td></tr>\n</table>',h:126,s:"",e:["Two columns, so Result needs a span of 2.","দুটি কলাম, তাই Result-এর span ২।"]},
-{t:'write',q:["Use rowspan and colspan together. Border 1, all td.","rowspan ও colspan একসাথে ব্যবহার করো। border 1, সব td।"],g:'<table border="1">\n<tr><td rowspan="2">Roll</td><td colspan="2">Marks</td></tr>\n<tr><td>MCQ</td><td>CQ</td></tr>\n<tr><td>1</td><td>22</td><td>45</td></tr>\n</table>',h:126,s:"",e:["Row two has two cells because Roll fills its first column.","দ্বিতীয় সারিতে দুটি সেল, কারণ Roll প্রথম কলাম ভরে রেখেছে।"]},
-{t:'write',q:["Write a table with border 1 and two td cells. The first links ICT to ict.html. The second shows river.jpg, 80 wide and 45 high.","border 1 ও দুটি td দিয়ে টেবিল লেখো। প্রথমটিতে ICT, ict.html-এ লিংক করা। দ্বিতীয়টিতে river.jpg, প্রস্থ ৮০ ও উচ্চতা ৪৫।"],g:'<table border="1">\n<tr>\n<td><a href="ict.html">ICT</a></td>\n<td><img src="river.jpg" width="80" height="45"></td>\n</tr>\n</table>',h:84,s:"",e:["Links, images and lists can all go inside a cell.","সেলের ভেতরে লিংক, ছবি, তালিকা সবই বসানো যায়।"]},
-{t:'write',q:["Write this with border 1 and td cells. The second cell holds a bulleted list.","border 1 ও td দিয়ে লেখো। দ্বিতীয় সেলে বুলেট তালিকা আছে।"],g:'<table border="1">\n<tr>\n<td>Subjects</td>\n<td>\n<ul>\n<li>Bangla</li>\n<li>ICT</li>\n</ul>\n</td>\n</tr>\n</table>',h:96,s:"",e:["The whole ul sits between td and its closing tag.","পুরো ul বসে td-এর শুরু ও শেষ ট্যাগের মাঝে।"]},
-{t:'write',q:["Write a full page. Tab: Admission. Page: h1 heading Notice, then a numbered list with Form and Photo.","সম্পূর্ণ পেজ লেখো। ট্যাবে Admission। পেজে h1 হেডিং Notice, তারপর নম্বর তালিকায় Form ও Photo।"],g:"<html>\n<head>\n<title>Admission</title>\n</head>\n<body>\n<h1>Notice</h1>\n<ol>\n<li>Form</li>\n<li>Photo</li>\n</ol>\n</body>\n</html>",h:130,s:"",e:["Skeleton first, then the content inside body.","আগে কাঠামো, তারপর body-এর ভেতরে কনটেন্ট।"]}]}];
-const NOTES=[["<title>","Name on the browser tab","ব্রাউজার ট্যাবের নাম"],["<h1> … <h6>","Headings, large to small","হেডিং, বড় থেকে ছোট"],["<p>","Paragraph","প্যারাগ্রাফ"],["<br>  <hr>","New line; horizontal line","নতুন লাইন; আনুভূমিক রেখা"],["<b> <i> <u>","Bold, italic, underline","বোল্ড, ইটালিক, আন্ডারলাইন"],["<sub> <sup>","Subscript, superscript","সাবস্ক্রিপ্ট, সুপারস্ক্রিপ্ট"],["<font>","color, face, size (1 to 7)","color, face, size (১ থেকে ৭)"],["<ol> <ul> <li>","Numbered list, bullets, item","নম্বর তালিকা, বুলেট, আইটেম"],["<a>","Link: href, target","লিংক: href, target"],["<img>","Image: src, alt, width, height","ছবি: src, alt, width, height"],["<table>","Table: border","টেবিল: border"],["<tr> <th> <td>","Row, heading cell, data cell","সারি, হেডিং সেল, ডেটা সেল"],["colspan rowspan","Join columns; join rows","কলাম একত্র; সারি একত্র"],["type start","List marker; first number","তালিকার চিহ্ন; শুরুর সংখ্যা"],["bgcolor","Background colour","পটভূমির রং"]];
-
-let P={lang:0,done:{},taka:0},S={v:2,view:'home'};
-try{P={...P,...JSON.parse(localStorage.getItem('html-rickshaw')||'{}')}}catch{}
-let who='';try{who=sessionStorage.getItem('html-rickshaw-name')||''}catch{}
-/* password = student's name + the current hour on a 12-hour clock, e.g. rafi5 between 5:00 and 5:59 */
-function unlock(v){const m=v.normalize('NFC').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).trim().match(/^(\p{L}[\p{L}\p{M}\s.'\u200c\u200d-]+?)\s*(\d{1,2})$/u);
- return m&&+m[2]===(new Date().getHours()%12||12)?m[1].trim():''}
-const save=()=>{try{localStorage.setItem('html-rickshaw',JSON.stringify(P))}catch{}};
-const T=x=>Array.isArray(x)?x[P.lang]:x,u=k=>T(U[k]),num=n=>P.lang?String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]):String(n);
-const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const got=i=>P.done[L[i].id]||0;
-const star='<svg viewBox="0 0 24 24" class="@"><path d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.2L12 18l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>';
-const stars=n=>`<span class="stars" role="img" aria-label="${n}/3">${[1,2,3].map(i=>star.replace('@',i<=n?'on':'')).join('')}</span>`;
-const isCode=s=>/[<>=]/.test(s);
-const Q=()=>{const[a,b]=S.queue[S.i];return L[a].q[b]};
-
-/* preview */
-const pic='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 90" preserveAspectRatio="none" width="160" height="90"><path fill="#ffc02e" d="M0 0h160v90H0z"/><circle cx="115" cy="28" r="13" fill="#fff0a8"/><path fill="#0a6b5f" d="M0 45q40-18 80 0t80-4v14H0z"/><path fill="#1696b8" d="M0 52h160v38H0z"/><path fill="#23102e" d="M45 66q25 12 50 0l-8 11H54z"/><path fill="#d9146a" d="M69 34v32h20z"/></svg>');
-const parse=h=>new DOMParser().parseFromString(h,'text/html');
-const doc=h=>'<style>body{font:17px/1.4 Georgia,serif;margin:12px;color:#111}td,th{padding:3px 8px}p,h1,h2,ol,ul{margin-block:6px}</style>'+h.replace(/(<img\b[^>]*?\bsrc\s*=\s*)("[^"]*"|'[^']*'|[^\s>]+)/gi,(m,a)=>a+'"'+pic+'"');
-const box=(id,label,h)=>`<div class="br"><b id="${id}t">${esc(label)}</b><iframe id="${id}" sandbox="" title="${esc(label)}" height="${h+18}"></iframe></div>`;
-function paint(id,label,h){const f=$(id);if(!f)return;f.srcdoc=doc(h);const t=parse(h).title;$(id+'t').textContent=label+(t?': '+t:'')}
-
-/* checking written code */
-const VOID=/^(br|hr|img|meta|input|link)$/,same={strong:'b',em:'i'};
-function lint(src){const st=[];for(const m of src.replace(/<!--[\s\S]*?-->/g,'').matchAll(/<(\/?)([a-z][a-z0-9]*)\b[^<>]*(>?)/gi)){const n=m[2].toLowerCase();
- if(!m[3])return[`The tag <${n} is missing its >.`,`<${n} ট্যাগে > নেই।`];
- if(VOID.test(n))continue;if(!m[1]){st.push(n);continue}
- const o=st.pop();if(o!==n)return o?[`</${n}> came where </${o}> was needed.`,`যেখানে </${o}> দরকার ছিল, সেখানে </${n}> এসেছে।`]:[`</${n}> has no opening tag.`,`</${n}>-এর শুরুর ট্যাগ নেই।`]}
- return st.length?[`<${st.at(-1)}> is not closed.`,`<${st.at(-1)}> বন্ধ করা হয়নি।`]:null}
-const kids=n=>[...n.childNodes].filter(c=>c.nodeType==1||c.nodeType==3&&c.data.trim()).flatMap(c=>c.nodeName=='TBODY'?kids(c):[c]);
-const flat=s=>s.replace(/\s+/g,'').toLowerCase(),tag=n=>{const t=n.nodeName.toLowerCase();return same[t]||t};
-const nm=n=>n.nodeType==3?`"${n.data.trim()}"`:`<${tag(n)}>`;
-function diff(g,w){const G=kids(g),W=kids(w);for(let i=0;i<Math.max(G.length,W.length);i++){const a=G[i],b=W[i];
- if(!a)return[`${nm(b)} is extra.`,`${nm(b)} অতিরিক্ত।`];
- if(!b)return[`${nm(a)} is missing.`,`${nm(a)} নেই।`];
- if(tag(a)!=tag(b)||a.nodeType==3&&flat(a.data)!=flat(b.data))return[`Expected ${nm(a)} but found ${nm(b)}.`,`${nm(a)} দরকার ছিল, পাওয়া গেছে ${nm(b)}।`];
- if(a.nodeType==1){for(const x of a.attributes)if((x.name=='type'?(b.getAttribute('type')||'').trim()!=x.value:flat(b.getAttribute(x.name)||'')!=flat(x.value)))return[`${nm(a)} needs ${x.name}="${x.value}".`,`${nm(a)} ট্যাগে ${x.name}="${x.value}" লাগবে।`];
-  for(const x of['rowspan','colspan'])if(b.hasAttribute(x)&&!a.hasAttribute(x)&&b.getAttribute(x)!='1')return[`${nm(a)} should not have ${x} here.`,`এখানে ${nm(a)} ট্যাগে ${x} লাগবে না।`];
-  const d=diff(a,b);if(d)return d}}return null}
-function judge(src,goal){const e=lint(src);if(e)return e;const a=parse(goal),b=parse(src);
- if(a.title&&flat(a.title)!=flat(b.title))return[`The title should be ${a.title}.`,`title হবে ${a.title}।`];
- return diff(a.body,b.body)}
-
-function go(view){S.view=view;render();scrollTo(0,0)}
-function begin(lv){const all=lv<0?shuf(L.flatMap((l,a)=>l.q.map((_,b)=>[a,b]))).slice(0,10):L[lv].q.map((_,b)=>[lv,b]);
- S={v:2,view:'play',lv,queue:all,n:all.length,i:0,right:0,miss:0,streak:0,earn:0};if(lv<0){setup();go('play')}else{S.in=L[lv].c;go('learn')}}
-function setup(){const q=Q();S.st='ask';S.retry=S.i>=S.n;S.missed=false;S.pick=[];S.hint=null;S.sel=null;S.in=q.t=='write'?q.s:q.a?.map?.(()=>'')||'';
- S.perm=q.t=='mcq'?shuf(q.o.map((_,i)=>i)):q.t=='order'?shuf([...q.b,...(q.x||[])].map((_,i)=>i)):[]}
-function settle(ok){const q=Q();S.st=ok?'ok':'bad';
- if(ok){S.right++;if(S.retry||S.missed)S.earn+=5;else{S.streak++;S.earn+=10+2*Math.min(S.streak-1,5)}}
- else{S.streak=0;if(!S.retry&&!S.missed)S.miss++;if(q.t=='write')S.right++;else S.queue.push(S.queue[S.i])}
- render();const f=$('fb');f?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});$('next')?.focus({preventScroll:true})}
-function next(){S.i++;if(S.i<S.queue.length){setup();go('play');return}
- S.got=S.miss==0?3:S.miss<=2?2:1;P.taka+=S.earn;if(S.lv>=0)P.done[L[S.lv].id]=Math.max(got(S.lv),S.got);save();go('end')}
-
-function body(q){const done=S.st!='ask',dis=done?'disabled':'',btn=(id,k,c='')=>`<button id="${id}" class="${c}">${u(k)}</button>`;
- if(q.t=='mcq')return`<div class="opts">${S.perm.map(i=>{const s=T(q.o[i]);return`<button data-o="${i}" ${dis} class="${isCode(s)?'mono':''} ${done&&i==0?'right':done&&i==S.sel?'wrong':''}">${esc(s)}</button>`}).join('')}</div>`;
- if(q.t=='fill'){let k=0;return`<div class="code">${esc(q.c).replace(/___/g,()=>{const i=k++;return`<input id="f${i}" data-f="${i}" ${dis} value="${esc(S.in[i])}" style="width:${q.a[i].length+4}ch" aria-label="${i+1}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" class="${done?(fine(q,i)?'right':'wrong'):''}">`})}</div>${done?'':`<div class="do">${btn('check','check')}</div>`}`}
- if(q.t=='order'){const all=[...q.b,...(q.x||[])],c=q.w?'':'mono';return`<div class="code build">${S.pick.length?S.pick.map((i,p)=>`<button class="${c}" data-r="${p}" ${dis}>${esc(T(all[i]))}</button>`).join(''):`<span>${u('tap')}</span>`}</div>${done?'':`<div class="tray">${S.perm.map(i=>`<button class="${c} ${S.pick.includes(i)?'used':''}" data-b="${i}">${esc(T(all[i]))}</button>`).join('')}</div><div class="do">${btn('check','check')}${btn('clear','clear','alt')}</div>`}`}
- if(q.t=='bug')return`<div class="code lines">${q.l.map((l,i)=>`<button class="mono ${done&&i==q.a?'right':done&&i==S.sel?'wrong':''}" data-l="${i}" ${dis}>${esc(l)}</button>`).join('')}</div>`;
- return`<div class="duo">${box('pg',u('goal'),q.h)}${box('py',u('yours'),q.h)}</div>${done?'':KEYS()}${AREA(done)}${done?'':`<div class="do">${btn('check','check')}${S.missed?btn('show','show','alt'):''}</div>`}`}
-const fine=(q,i)=>S.in[i].trim().toLowerCase()==q.a[i];
-const KEYS=()=>`<div class="keys">${['<','>','/','"','=','</'].map(k=>`<button class="mono" data-k="${esc(k)}">${esc(k)}</button>`).join('')}</div>`;
-const AREA=ro=>`<textarea id="ta" ${ro?'readonly':''} aria-label="${u('code')}" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${esc(S.in)}</textarea>`;
-const sol=q=>q.t=='mcq'?T(q.o[0]):q.t=='fill'?q.a.reduce((c,a)=>c.replace('___',a),q.c):q.t=='order'?q.b.map(T).join('\n'):q.t=='bug'?q.f:q.g;
-const kind=()=>`${num(Math.min(S.i+1,S.queue.length))}/${num(S.queue.length)}`;
-
-function render(){
- document.documentElement.lang=P.lang?'bn':'en';const v=who?S.view:'home',home=v=='home',sc=$('scene');
- $('lock').hidden=!!who;$('lt').textContent=u('pw');$('open').textContent=u('open');$('eye').textContent=u($('pw').className?'eye':'hide');$('lerr').textContent=u('wrong');
- sc.classList.toggle('play',!home);$('home').hidden=!home||!who;$('game').hidden=home;$('back').style.visibility=home?'hidden':'';
- $('back').textContent=u('back');$('lang').textContent=u('other');$('fare').textContent='৳ '+num(P.taka+(v=='play'?S.earn:0));
- const nx=L.findIndex((_,i)=>!got(i)),pos=home?(L.filter((_,i)=>got(i)).length/L.length):v=='end'?1:S.right/S.n;
- const w=`calc(12px + (100% - ${home?178:200}px)*${pos.toFixed(3)})`,r=$('ride');if(r.style.left!=w){r.style.left=w;sc.classList.add('go');clearTimeout(r.t);r.t=setTimeout(()=>sc.classList.remove('go'),1150)}
- $('stopn').textContent=home?T(L.at(-1).p):S.lv<0?u('mixn'):T(L[S.lv].p);
- if(home){$('lead').textContent=(who?`${u('hi')}, ${who}! `:'')+u('lead');$('start').textContent=nx>0?`${u('cont')}: ${T(L[nx].p)}`:u('start');$('mix').textContent=u('mix');$('nt').textContent=u('nt');$('nn').textContent=u('nn');
-  $('route').innerHTML=L.map((l,i)=>`<li><button data-lv="${i}" class="${got(i)?'done':i==nx?'next':''}"><span class="n">${num(i+1)}</span><span>${T(l.n)}<small>${T(l.p)}, ${num(l.q.length)} ${P.lang?'প্রশ্ন':'questions'}</small></span>${stars(got(i))}</button></li>`).join('');
-  $('notes').innerHTML=NOTES.map(n=>`<div><dt><code>${esc(n[0])}</code></dt><dd>${n[1+P.lang]}</dd></div>`).join('');return}
- if(v=='end'){$('q').innerHTML=`<div class="end">${stars(S.got)}<h2>${u('end')}: ${S.lv<0?u('mixn'):T(L[S.lv].p)}</h2><p class="big">৳ ${num(S.earn)}</p><p>${u('first')}: ${num(S.n-S.miss)}/${num(S.n)}</p><div class="do">${S.lv>=0&&S.lv<L.length-1?`<button data-lv="${S.lv+1}">${u('nextstop')}: ${T(L[S.lv+1].p)}</button>`:''}<button class="alt" data-lv="${S.lv}">${u('retry')}</button><button class="alt" data-home>${u('map')}</button></div></div>`;return}
- if(v=='learn'){const l=L[S.lv];$('q').innerHTML=`<p class="kind">${u('learn')}</p><h2>${T(l.n)}</h2><dl class="tags">${l.k.map(k=>`<div><dt><code>${esc(k[0].split('|')[P.lang]||k[0])}</code></dt><dd>${esc(k[1+P.lang])}</dd></div>`).join('')}</dl><p>${u('try')}</p>${box('py',u('yours'),l.h)}${KEYS()}${AREA()}<div class="do"><button id="prac">${u('prac')}</button></div>`;$('ta').style.minHeight=l.c.split('\n').length*27+92+'px';paint('py',u('yours'),S.in);return}
- const q=Q(),ok=S.st=='ok';
- let fb='';if(S.st!='ask')fb=`<div id="fb" class="${ok?'':'bad'}" role="status"><h3>${u(ok?'ok':'bad')}</h3>${ok&&q.t!='bug'||q.t=='mcq'?'':`<pre><code>${esc(sol(q))}</code></pre>`}<p>${esc(T(q.e))}</p>${ok||q.t=='write'?'':`<p>${u('again')}</p>`}<button id="next">${u('next')}</button></div>`;
- else if(S.hint)fb=`<div id="fb" class="bad" role="status"><h3>${u('nearly')}</h3><p>${esc(T(S.hint))}</p></div>`;
- $('q').innerHTML=`<p class="kind">${u(q.t)}, ${kind()}</p><h2>${esc(T(q.q))}</h2>${q.c&&q.t=='mcq'?`<pre class="code"><code>${esc(q.c)}</code></pre>`:''}${body(q)}${fb}`;
- if(q.t=='write'){paint('pg',u('goal'),q.g);paint('py',u('yours'),S.in)}}
-
-function check(){const q=Q();
- if(q.t=='fill'){const e=S.in.findIndex(x=>!x.trim());if(e>=0){$('f'+e).focus();return}settle(q.a.every((_,i)=>fine(q,i)))}
- else if(q.t=='order'){if(!S.pick.length)return;const all=[...q.b,...(q.x||[])];
-  if(q.any)settle(S.pick.length==4&&S.pick[3]==3);
-  else{const s=S.pick.map(i=>all[i]).join('');settle([q.b.join(''),...(q.alt||[])].includes(s))}}
- else{const h=judge(S.in,q.g);if(!h){S.hint=null;settle(true)}else{if(!S.missed){S.missed=true;S.miss++;S.streak=0}S.hint=h;render();$('fb').scrollIntoView({block:'nearest'})}}}
-
-$('lf').addEventListener('submit',e=>{e.preventDefault();const n=unlock($('pw').value);$('lerr').hidden=!!n;if(!n){$('pw').select();return}
- who=n;$('pw').value='';try{sessionStorage.setItem('html-rickshaw-name',n)}catch{}render();scrollTo(0,0)});
-$('eye').addEventListener('click',()=>{$('pw').classList.toggle('dots');$('eye').textContent=u($('pw').className?'eye':'hide');$('pw').focus()});
-$('pw').addEventListener('input',()=>{$('lerr').hidden=true});
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,play=S.view=='play'&&S.st=='ask';
- if(d.lv!==undefined)begin(+d.lv);
- else if(b.id=='start')begin(Math.max(0,L.findIndex((_,i)=>!got(i))));
- else if(b.id=='mix')begin(-1);
- else if(b.id=='back'||d.home!==undefined)go('home');
- else if(b.id=='lang'){P.lang=1-P.lang;save();render()}
- else if(b.id=='next')next();
- else if(b.id=='prac'){setup();go('play')}
- else if(d.k){const t=$('ta');t.setRangeText(d.k,t.selectionStart,t.selectionEnd,'end');t.focus();typed(t)}
- else if(!play)return;
- else if(d.o!==undefined){S.sel=+d.o;settle(S.sel==0)}
- else if(d.l!==undefined){S.sel=+d.l;settle(S.sel==Q().a)}
- else if(d.b!==undefined){S.pick.push(+d.b);render()}
- else if(d.r!==undefined){S.pick.splice(+d.r,1);render()}
- else if(b.id=='clear'){S.pick=[];render()}
- else if(b.id=='check')check();
- else if(b.id=='show'){S.hint=null;settle(false)}});
-document.addEventListener('pointerdown',e=>{if(e.target.closest('[data-k]'))e.preventDefault()});
-document.addEventListener('mousedown',e=>{if(e.target.closest('[data-k]'))e.preventDefault()});
-function typed(t){S.in=t.value;paint('py',u('yours'),S.in)}
-document.addEventListener('input',e=>{const t=e.target;if(t.id=='ta')typed(t);else if(t.dataset.f)S.in[+t.dataset.f]=t.value});
-document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.dataset?.f){e.preventDefault();const n=$('f'+(+e.target.dataset.f+1));n&&!n.value?n.focus():check()}});
-
-const H=window.claude?.hot;let up=false;
-const start=d=>{if(up)return;up=true;if(d?.v===2&&d.view)try{S=d;render();return}catch{S={v:2,view:'home'}}render()};
-H?.snapshot?.(()=>S);
-if(H?.ready)H.ready(start);else start(H?.data);
-}</script>
+<main id="view" class="wrap"><p id="wait">Loading… লোড হচ্ছে…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">JavaScript is needed to play. / খেলতে জাভাস্ক্রিপ্ট চালু থাকতে হবে।</p></noscript>
+<script>
+/* A module (HTML, C, later Database) registers itself here. To add one: write lessons-db.js, then add its script line below. */
+const MODULES = []; function registerModule(m) { MODULES.push(m); }
+</script>
+<script src="c-runtime.js"></script>
+<script src="lessons-html.js"></script>
+<script src="lessons-c.js"></script>
+<script src="app.js"></script>
+<script>if (document.getElementById("wait")) document.getElementById("wait").textContent = "A game file did not load. Keep index.html, style.css, app.js, c-runtime.js, lessons-html.js and lessons-c.js together in one place. / একটি ফাইল লোড হয়নি। সবগুলো ফাইল একসাথে রাখো।";</script>
 </body></html>
