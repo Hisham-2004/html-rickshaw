@@ -7,8 +7,13 @@ const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ================= words on the screen ================= */
 const U = {
+sndOn:['Turn sound on','শব্দ চালু করো'], sndOff:['Turn sound off','শব্দ বন্ধ করো'],
+how:['How to play','কীভাবে খেলবে'], how1:['Read the lesson and change the example code. Nothing can break.','পাঠ পড়ো আর উদাহরণের কোড বদলে দেখো। কিছুই নষ্ট হবে না।'], how2:['Answer the questions to drive to the next stop. Stuck? Press Hint.','প্রশ্নের উত্তর দিয়ে পরের স্টপে যাও। আটকে গেলে "সংকেত" চাপো।'], how3:['A wrong answer is fine. The game shows the right one and why, and asks it again later.','ভুল হলে সমস্যা নেই। গেম সঠিক উত্তর ও কারণ দেখাবে, পরে আবার জিজ্ঞেস করবে।'], how4:['Earn coins, decorate your rickshaw in the garage, and race the bus.','কয়েন জিতে গ্যারেজে রিকশা সাজাও, আর বাসের সাথে রেস করো।'], gotit:['Got it','বুঝেছি'],
+garage:['Garage','গ্যারেজ'], garaget:['Spend your coins here. Your rickshaw and CNG look like this on every ride.','এখানে কয়েন খরচ করো। প্রতিটি যাত্রায় তোমার রিকশা ও CNG এমনই দেখাবে।'], garaged:['Decorate your rickshaw and CNG with the coins you earn.','জেতা কয়েন দিয়ে রিকশা ও CNG সাজাও।'], paint:['Paint','রং'], decor:['Decorations','সাজসজ্জা'], buy:['Buy','কেনো'], use:['Use','লাগাও'], using:['In use','লাগানো আছে'], off:['Take off','খুলে রাখো'], needc:['more needed','আরও লাগবে'], bought:['Bought','কেনা হয়েছে'], visit:['Visit the garage','গ্যারেজে যাও'],
+race:['Race the bus','বাসের সাথে রেস'], raceq:['Get 8 right answers before the bus reaches the end. The bus waits while you read an explanation.','বাস শেষ মাথায় পৌঁছানোর আগে ৮টি সঠিক উত্তর দাও। ব্যাখ্যা পড়ার সময় বাস থেমে থাকবে।'], racelock:['Finish one chapter here to open the race.','রেস খুলতে এখানকার একটি অধ্যায় শেষ করো।'], racego:['Start the race','রেস শুরু'], you:['You','তুমি'], bus:['Bus','বাস'], won:['You won the race!','তুমি রেস জিতেছ!'], lost:['The bus was faster this time','এবার বাস এগিয়ে গেল'], losttip:['You answered these right. One more try and you will have it.','এতগুলো ঠিক পেরেছ। আরেকবার চেষ্টা করলেই হবে।'], raceagain:['Race again','আবার রেস'], raced:['Today\'s 3 race rewards are done. You can still race for fun.','আজকের ৩টি রেসের পুরস্কার শেষ। মজার জন্য আরও খেলতে পারো।'],
+row:['in a row!','টি পরপর সঠিক!'], auto:['You tried 3 times, so here is the solution. Compare it with your code.','তুমি ৩ বার চেষ্টা করেছ, তাই সমাধান দেওয়া হলো। নিজের কোডের সাথে মিলিয়ে দেখো।'], left:['Tries before the solution is shown','সমাধান দেখানোর আগে বাকি চেষ্টা'], mine:['Your code','তোমার কোড'],
 other:['বাংলা','English'], back:['Back','ফিরে যাও'], leave:['Leave','বের হও'],
-pw:['Password','পাসওয়ার্ড'], open:['Unlock','আনলক করো'], eye:['Show','দেখাও'], hide:['Hide','লুকাও'], wrongpw:['Wrong password. Try again.','পাসওয়ার্ড ভুল। আবার চেষ্টা করো।'],
+pw:['Password','পাসওয়ার্ড'], open:['Unlock','আনলক করো'], eye:['Show','দেখাও'], hide:['Hide','লুকাও'], wrongpw:['Wrong password. Try again.','পাসওয়ার্ড ভুল। আবার চেষ্টা করো।'], askt:['Wrong password. Ask your teacher how to write it.','পাসওয়ার্ড ভুল। কীভাবে লিখতে হয় শিক্ষককে জিজ্ঞেস করো।'],
 hi:['Hi','স্বাগতম'], xp:['XP','XP'], coins:['Coins','কয়েন'], streak:['Streak','টানা দিন'], overall:['Complete','সম্পন্ন'],
 chapters:['chapters','অধ্যায়'], start:['Start learning','শেখা শুরু করো'], cont:['Continue','চালিয়ে যাও'], all:['All chapters','সব অধ্যায়'], again:['Play again','আবার খেলো'],
 badges:['Badges','ব্যাজ'], lab:['Free practice','মুক্ত অনুশীলন'], teacher:['Teacher page','শিক্ষকের পাতা'], report:['Copy my report','আমার রিপোর্ট কপি করো'], out:['Change student','অন্য স্টুডেন্ট'],
@@ -24,7 +29,7 @@ stepOf:['Step','ধাপ'], stepEnd:['The program has ended.','প্রোগ�
 aboutC:['About the C runner','C রানার সম্পর্কে'], aboutCt:['Your code really runs, in a small C interpreter made for this game and kept apart from the page. It covers everything in these lessons. It is not a full compiler such as GCC: arrays, pointers, strings and files are not included.','তোমার কোড সত্যিই চলে, এই গেমের জন্য তৈরি একটি ছোট C ইন্টারপ্রেটারে, পেজ থেকে আলাদা জায়গায়। এই পাঠগুলোর সবকিছু এতে আছে। এটি GCC-এর মতো পূর্ণ কম্পাইলার নয়: অ্যারে, পয়েন্টার, স্ট্রিং ও ফাইল এতে নেই।'],
 mcq:['Pick one','সঠিকটি বেছে নাও'], predict:['Predict the output','আউটপুট অনুমান করো'], order:['Arrange the code','কোড সাজাও'], fill:['Fill the blanks','শূন্যস্থান পূরণ করো'], bug:['Tap the line with the mistake','ভুল লাইনটিতে চাপ দাও'], write:['Write the code','কোড লেখো'], complete:['Complete the code','কোড সম্পূর্ণ করো'], debug:['Fix the program','প্রোগ্রাম ঠিক করো'], logic:['Logic challenge','লজিক চ্যালেঞ্জ'],
 challenge:['Final challenge','শেষ চ্যালেঞ্জ'], ofq:['Question','প্রশ্ন'], tap:['Tap the blocks below in order','নিচের ব্লকগুলোতে ক্রমানুসারে চাপ দাও'],
-ok:['Correct','সঠিক'], bad:['Not quite','ঠিক হয়নি'], nearly:['Not yet','এখনো হয়নি'], back1:['This question comes back before the ride ends.','যাত্রা শেষের আগে এই প্রশ্নটি আবার আসবে।'], answer:['Solution','সমাধান'], seen:['Read the solution, then try it again later in this ride.','সমাধানটি পড়ো, এই যাত্রাতেই পরে আবার চেষ্টা করবে।'],
+ok:['Correct','সঠিক'], ok1:['Well done!','দারুণ!'], ok2:['Excellent!','চমৎকার!'], ok3:['That is right!','একদম ঠিক!'], ok4:['Great work!','অসাধারণ!'], bad:['Not quite, here is why','হয়নি, কারণটা দেখো'], nearly:['Not yet','এখনো হয়নি'], back1:['This question comes back before the ride ends.','যাত্রা শেষের আগে এই প্রশ্নটি আবার আসবে।'], answer:['Solution','সমাধান'], seen:['Read the solution, then try it again later in this ride.','সমাধানটি পড়ো, এই যাত্রাতেই পরে আবার চেষ্টা করবে।'],
 tests:['Tests','পরীক্ষা'], tin:['Input','ইনপুট'], texp:['Expected','হওয়ার কথা'], tgot:['Yours','তোমারটি'], passed:['passed','পাস'],
 extra:['Your program prints something extra. Print only the answer, with no message such as "Enter a number".','তোমার প্রোগ্রাম বাড়তি কিছু প্রিন্ট করছে। শুধু উত্তর প্রিন্ট করো, "Enter a number"-এর মতো বার্তা নয়।'], caps:['Almost. Check capital and small letters.','প্রায় হয়ে গেছে। ছোট-বড় হাতের অক্ষর দেখো।'], linesx:['The words are right. Check where each new line starts.','লেখা ঠিক আছে। কোথায় নতুন লাইন শুরু হবে দেখো।'], differs:['Your output is different from the expected output.','তোমার আউটপুট প্রত্যাশিত আউটপুটের সাথে মিলছে না।'], cerr:['The program has an error. Fix it and check again. This does not count as a wrong answer.','প্রোগ্রামে এরর আছে। ঠিক করে আবার যাচাই করো। এটি ভুল উত্তর হিসেবে ধরা হয়নি।'],
 arrived:["You've arrived",'পৌঁছে গেছ'], first:['Right first time','প্রথমবারেই সঠিক'], earned:['Earned','অর্জন'], already:['You already earned the rewards here. Practice still counts.','এখানকার পুরস্কার আগেই পেয়েছ। তবু অনুশীলন কাজে লাগবে।'], nextstop:['Next stop','পরের স্টপ'], map:['All stops','সব স্টপ'], newbadge:['New badge','নতুন ব্যাজ'], doneAll:['You have finished this whole module.','তুমি পুরো মডিউলটি শেষ করেছ।'],
@@ -44,14 +49,14 @@ const worth = q => q.t === 'write' || q.t === 'code' ? 20 : 10;
 
 /* ================= saved progress: this browser only ================= */
 const KEY = 'ict-rickshaw';
-let DB = {v:1, lang:0, openAll:false, students:{}}, canSave = true;
+let DB = {v:1, lang:1, mute:false, openAll:false, students:{}}, canSave = true;
 function read() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 1 && d.students) DB = {...DB, ...d}; } catch { canSave = false; } }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(DB)); canSave = true; } catch { canSave = false; } }
 read();
 try { const old = JSON.parse(localStorage.getItem('html-rickshaw') || 'null'); if (old && !localStorage.getItem(KEY)) DB.lang = old.lang ? 1 : 0; } catch {}
-const fresh = name => ({name, xp:0, coins:0, stars:{}, best:{}, solved:{}, badges:{}, streak:{last:'', n:0, best:0}, ride:null, lab:{}, seen:''});
+const fresh = name => ({name, xp:0, coins:0, stars:{}, best:{}, solved:{}, badges:{}, streak:{last:'', n:0, best:0}, ride:null, lab:{}, seen:'', own:[], wear:{}, race:{day:'', n:0, wins:0}});
 let who = ''; try { who = sessionStorage.getItem('html-rickshaw-name') || ''; } catch {}
-const me = () => { const k = who.toLowerCase(); return DB.students[k] || (DB.students[k] = adopt(fresh(who))); };
+const me = () => { const k = who.toLowerCase(), s = DB.students[k] || (DB.students[k] = adopt(fresh(who))); if (!s.own) { s.own = []; s.wear = {}; s.race = {day:'', n:0, wins:0}; } return s; };
 /* the first student to come back keeps the stars and coins from the earlier version of the game */
 function adopt(s) {
   if (DB.moved) return s; DB.moved = true;
@@ -87,12 +92,83 @@ const BADGES = [
 ['bug', 'fix', ['Bug Hunter','বাগ হান্টার'], ['Fix 10 programming errors','১০টি ভুল ঠিক করো'], s => solvedKind(s, ['bug','debug']) >= 10],
 ['logic', 'if', ['Logic Master','লজিক মাস্টার'], ['Solve 10 logic challenges','১০টি লজিক চ্যালেঞ্জ সমাধান করো'], s => solvedKind(s, ['logic']) >= 10],
 ['gold', '***', ['Golden Ride','সোনালি যাত্রা'], ['Get 3 stars in 5 chapters','৫টি অধ্যায়ে ৩ তারা পাও'], s => Object.values(s.stars).filter(n => n === 3).length >= 5],
-['days', '3d', ['Regular Rider','নিয়মিত যাত্রী'], ['Learn 3 days in a row','টানা ৩ দিন শেখো'], s => s.streak.best >= 3]];
+['days', '3d', ['Regular Rider','নিয়মিত যাত্রী'], ['Learn 3 days in a row','টানা ৩ দিন শেখো'], s => s.streak.best >= 3],
+['race', '>>', ['Bus Beater','বাস-হারানো চালক'], ['Win 3 races against the bus','বাসের সাথে ৩টি রেস জেতো'], s => s.race && s.race.wins >= 3]];
 function giveBadges(s) { const got = []; for (const b of BADGES) if (!s.badges[b[0]] && b[4](s)) { s.badges[b[0]] = day(); got.push(b); } return got; }
 const medal = b => `<svg viewBox="0 0 60 60" aria-hidden="true">${[0,30,60,90,120,150].map(a => `<ellipse cx="30" cy="30" rx="29" ry="11" fill="${a % 60 ? '#d9146a' : '#ff7a1a'}" transform="rotate(${a} 30 30)"/>`).join('')}<circle cx="30" cy="30" r="20" fill="#ffd21f" stroke="#23102e" stroke-width="2.5"/><text x="30" y="35" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="${b[1].length > 3 ? 11 : 14}" fill="#23102e">${esc(b[1])}</text></svg>`;
 const badgeRow = (b, on) => `<li class="${on ? 'on' : 'off'}">${medal(b)}<span><b>${T(b[2])}</b><small>${T(b[3])}</small></span></li>`;
+const praise = () => 'ok' + (1 + ((S ? S.i : R ? R.me : 0) % 4));
 const stars = n => `<span class="stars" role="img" aria-label="${n}/3">${[1,2,3].map(i => `<svg class="${i <= n ? 'on' : ''}"><use href="#star"/></svg>`).join('')}</span>`;
-function toast(t) { const p = document.createElement('p'); p.textContent = t; $('toast').append(p); setTimeout(() => p.remove(), 4500); }
+function toast(t) { const p = document.createElement('p'); p.textContent = t; $('toast').append(p); while ($('toast').children.length > 2) $('toast').firstChild.remove(); setTimeout(() => p.remove(), 4500); }
+
+/* ================= sound, confetti, garage ================= */
+let AC;
+function sound(kind) {
+  if (DB.mute) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const play = (f, at, len, type, vol) => { const o = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + at; o.type = type || 'triangle'; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol || .12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + len); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + len + .02); };
+    if (kind === 'ok') { play(660, 0, .16); play(990, .1, .28); }
+    else if (kind === 'bell') { [0, .13, .26].forEach(t => { play(1870, t, .3, 'sine', .1); play(2800, t, .2, 'sine', .04); }); }  /* the rickshaw's bell */
+    else if (kind === 'no') { play(260, 0, .2, 'sine', .1); play(208, .14, .28, 'sine', .1); }
+    else if (kind === 'coin') { play(1200, 0, .08, 'square', .04); play(1600, .07, .25, 'square', .04); }
+    else if (kind === 'win') [523, 659, 784, 1047, 784, 1047].forEach((f, i) => play(f, i * .12, .32));
+  } catch {}
+}
+function confetti() {
+  if (calm()) return; const b = document.createElement('div'); b.className = 'conf'; b.setAttribute('aria-hidden', 'true');
+  b.innerHTML = Array.from({length:36}, (_, i) => `<i style="left:${Math.random() * 100}%;background:${['#ffd21f','#d9146a','#00a59b','#ff7a1a','#3b6fd6'][i % 5]};animation-delay:${(Math.random() * .7).toFixed(2)}s;animation-duration:${(1.8 + Math.random() * 1.4).toFixed(2)}s"></i>`).join('');
+  document.body.append(b); setTimeout(() => b.remove(), 4200);
+}
+/* paint: rickshaw hood, its light side, CNG body, its light side */
+const PAINT = [['classic', 0, ['Classic','আদি রং'], '#d9146a','#ff5fa0','#1fa055','#5fd48c'], ['sky', 100, ['Sky blue','আকাশি'], '#1b6fd0','#6fb2ff','#1b6fd0','#6fb2ff'], ['orange', 100, ['Orange','কমলা'], '#e2570b','#ff9a4d','#e2570b','#ff9a4d'], ['violet', 200, ['Violet','বেগুনি'], '#6b2fb3','#a873ea','#6b2fb3','#a873ea'], ['red', 200, ['Red','লাল'], '#c4161c','#ff6a62','#c4161c','#ff6a62'], ['gold', 1000, ['Gold','সোনালি'], '#c98a00','#ffe27a','#c98a00','#ffe27a']];
+const DECOR = [['flag', 150, ['Bangladesh flag','বাংলাদেশের পতাকা']], ['flowers', 250, ['Flower garland','ফুলের মালা']], ['lights', 400, ['Coloured lights','রঙিন বাতি']], ['art', 600, ['Rickshaw painting','রিকশা পেইন্ট']]];
+function dress() {
+  const w = who ? me().wear : {}, p = PAINT.find(x => x[0] === w.paint) || PAINT[0], b = document.body.style;
+  ['--hood','--hood2','--cng','--cng2'].forEach((v, i) => b.setProperty(v, p[3 + i])); DECOR.forEach(d => b.setProperty('--' + d[0], w[d[0]] ? 1 : 0));
+}
+const ride2 = id => `<svg viewBox="0 0 170 124" aria-hidden="true"><use href="#${id}"/></svg>`;
+function garageScreen() {
+  const s = me(); scene('big', {name:u('garage'), pos:.45}); topBar('back', '');
+  const card = (id, cost, name, type, sw) => {
+    const own = !cost || s.own.includes(id), on = type === 'paint' ? (s.wear.paint || 'classic') === id : !!s.wear[id], short = cost - s.coins;
+    return `<li class="${on ? 'on' : ''}">${sw}<b>${T(name)}</b>${own ? `<button class="alt" data-wear="${id}" data-type="${type}" ${on && type === 'paint' ? 'disabled' : ''} aria-label="${T(name)}: ${u(on ? (type === 'paint' ? 'using' : 'off') : 'use')}">${u(on ? (type === 'paint' ? 'using' : 'off') : 'use')}</button>` : short > 0 ? `<span>৳${num(cost)}<small>৳${num(short)} ${u('needc')}</small></span>` : `<button data-buy="${id}" data-type="${type}" aria-label="${u('buy')} ${T(name)}, ৳${num(cost)}">${u('buy')} ৳${num(cost)}</button>`}</li>`;
+  };
+  const mini = (v, d) => `<svg class="sw" viewBox="0 0 170 124" aria-hidden="true" style="${v}">${`<use href="#${d}"/>`}</svg>`;
+  $('view').innerHTML = `<section class="sheet"><p>${u('garaget')}</p><div class="show">${ride2('rick')}${ride2('cng')}</div><h3>${u('paint')}</h3><ul class="shop">${PAINT.map(p => card(p[0], p[1], p[2], 'paint', mini(`--hood:${p[3]};--hood2:${p[4]};--flag:0;--flowers:0;--lights:0;--art:0`, 'rick'))).join('')}</ul><h3>${u('decor')}</h3><ul class="shop">${DECOR.map(d => card(d[0], d[1], d[2], 'decor', mini(`${DECOR.map(x => `--${x[0]}:${x[0] === d[0] ? 1 : 0}`).join(';')}`, 'rick'))).join('')}</ul></section>`;
+}
+
+/* ================= race against the bus ================= */
+let R = null, clock; const GOAL = 8;
+const racePool = (s, m) => m.chapters.filter(c => s.stars[c.key]).flatMap(c => c.q.filter(q => q.o || q.t === 'bug').map(q => q.key));
+function raceScreen(m) {
+  const s = me(), pool = racePool(s, m);
+  if (R && R.mod !== m.id) R = null;
+  scene('small', {mod:m.id, stop:u('race'), pos:R ? R.me / GOAL : 0}); topBar('back', m.id);
+  if (!R) { $('view').innerHTML = `<section class="sheet"><h2>${u('race')}</h2><p>${u(pool.length ? 'raceq' : 'racelock')}</p>${pool.length && s.race.day === day() && s.race.n >= 3 ? `<p>${u('raced')}</p>` : ''}<div class="do">${pool.length ? `<button data-race="${m.id}">${u('racego')}</button>` : `<button data-go="${m.id}">${u('all')}</button>`}</div></section>`; return; }
+  const track = `<div class="track"><div class="lane"><b>${u('you')}</b><span id="rme" style="left:calc((100% - 82px)*${R.me / GOAL})">${ride2(m.id === 'c' ? 'cng' : 'rick')}</span></div><div class="lane"><b>${u('bus')}</b><span id="rbus" style="left:calc((100% - 82px)*${R.bus})">${ride2('busv')}</span></div></div>`;
+  if (R.over) { $('view').innerHTML = `<section class="sheet end">${track}<h2>${u(R.over)}</h2>${R.over === 'won' ? (R.pay ? `<p class="big">+৳${num(R.pay)}</p>` : `<p>${u('raced')}</p>`) : `<p class="big">${num(R.me)}/${num(GOAL)}</p><p>${u('losttip')}</p>`}<div class="do"><button data-race="${m.id}">${u('raceagain')}</button><button class="alt" data-go="garage">${u('visit')}</button><button class="alt" data-go="${m.id}">${u('map')}</button></div></section>`; return; }
+  const q = Q[R.q], done = R.sel !== null, ok = R.sel === (q.o ? 0 : q.a), dis = done ? 'disabled' : '';
+  const b = q.o ? `${q.c ? `<pre class="code">${esc(q.c)}</pre>` : ''}<div class="opts">${R.perm.map(i => { const t = T(q.o[i]); return `<button data-ra="${i}" ${dis} class="${isMono(q, t) ? 'mono' : ''} ${done && i === 0 ? 'right' : done && i === R.sel ? 'wrong' : ''}">${esc(t)}</button>`; }).join('')}</div>` : `<div class="code lines">${q.l.map((l, i) => `<button class="mono ${done && i === q.a ? 'right' : done && i === R.sel ? 'wrong' : ''}" data-ra="${i}" ${dis}>${esc(l)}</button>`).join('')}</div>`;
+  $('view').innerHTML = `<section class="sheet">${track}<p class="kind"><span>${u(kindOf(q))}</span><span>${num(R.me)}/${num(GOAL)}</span></p><h2>${esc(T(q.q))}</h2>${b}${done ? `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : 'bad')}</h3>${!ok && q.t === 'bug' ? `<pre>${esc(q.f)}</pre>` : ''}<p>${esc(T(q.e))}</p><button id="rnext">${u('next')}</button></div>` : ''}</section>`;
+}
+function raceQ() { if (!R.deck.length) R.deck = shuf(racePool(me(), mod(R.mod))); let k = R.deck.pop(); if (k === R.q && R.deck.length) k = R.deck.pop(); R.q = k; R.sel = null; R.perm = Q[k].o ? shuf(Q[k].o.map((_, i) => i)) : []; }
+function startRace(m) {
+  R = {mod:m, me:0, bus:0, over:'', pay:0, deck:[], q:'', sel:null}; raceQ(); sound('bell'); render(true);
+  clearInterval(clock); let last = Date.now();
+  clock = setInterval(() => { /* the bus moves only while a question is waiting and the page is in view */
+    const now = Date.now(), dt = now - last; last = now;
+    if (!R || route() !== m + '-race') { clearInterval(clock); R = null; return; }
+    if (R.over || R.sel !== null || document.hidden) return;
+    R.bus = Math.min(1, R.bus + Math.min(dt, 1000) / (m === 'c' ? 200000 : 160000)); const b = $('rbus'); if (b) b.style.left = `calc((100% - 82px)*${R.bus})`;
+    if (R.bus >= 1) endRace('lost');
+  }, 250);
+}
+function endRace(how) {
+  clearInterval(clock); R.over = how; const s = me();
+  if (how === 'won') { if (s.race.day !== day()) { s.race.day = day(); s.race.n = 0; } s.race.wins++; if (s.race.n < 3) { s.race.n++; R.pay = 40; s.coins += 40; } played(s); const k = S; S = null; celebrate(); S = k; sound('win'); confetti(); } else sound('no');
+  save(); render(true);
+}
 
 /* ================= running C, inside a worker that is thrown away after every run ================= */
 let runnerURL;
@@ -235,12 +311,12 @@ function scene(kind, o = {}) {
   const w = kind === 'small' ? 108 : 138, room = o.stop ? w + 100 : w + 24, r = $('ride'), left = `calc(12px + (100% - ${room}px)*${Math.min(1, o.pos || 0).toFixed(3)})`;
   if (r.style.left !== left) { r.style.left = left; $('scene').classList.add('go'); clearTimeout(r.t); r.t = setTimeout(() => $('scene').classList.remove('go'), 1100); }
 }
-function topBar(label, target) { const b = $('back'); b.style.visibility = label ? '' : 'hidden'; b.textContent = label ? u(label) : ''; b.dataset.go = target || ''; $('lang').textContent = u('other'); $('lang').lang = DB.lang ? 'en' : 'bn'; $('fare').hidden = !who; if (who) $('fare').textContent = '৳ ' + num(me().coins); }
+function topBar(label, target) { topBar.last = () => topBar(label, target); const b = $('back'); b.style.visibility = label ? '' : 'hidden'; b.textContent = label ? u(label) : ''; b.dataset.go = target || ''; $('lang').textContent = DB.lang ? 'EN' : 'বাং'; $('lang').setAttribute('aria-label', u('other')); $('snd').setAttribute('aria-label', u(DB.mute ? 'sndOn' : 'sndOff')); $('snd').classList.toggle('mute', DB.mute); $('fare').hidden = !who; if (who) $('fare').textContent = '৳ ' + num(me().coins); }
 
 function render(top) {
   seq++;
   document.documentElement.lang = DB.lang ? 'bn' : 'en';
-  try { draw(); } catch (e) { console.error(e); $('view').innerHTML = `<section class="sheet"><h2>${u('broke')}</h2><div class="do"><button data-go="">${u('home')}</button></div></section>`; S = null; if (who) { me().ride = null; save(); } }
+  try { dress(); draw(); } catch (e) { console.error(e); $('view').innerHTML = `<section class="sheet"><h2>${u('broke')}</h2><div class="do"><button data-go="">${u('home')}</button></div></section>`; S = null; if (who) { me().ride = null; save(); } }
   if (top) scrollTo(0, 0);
 }
 function draw() {
@@ -248,9 +324,11 @@ function draw() {
   const h = route(), s = me();
   if (h === 'play') { if (!S && s.ride) S = revive(s.ride); if (S) return S.view === 'end' ? endScreen() : playScreen(); }
   if (h === 'teacher') return teacherScreen();
+  if (h === 'garage') return garageScreen();
   const m = mod(h); if (m) return routeScreen(m);
   const i = h.indexOf('-'), m2 = i > 0 && mod(h.slice(0, i)), rest = h.slice(i + 1);
   if (m2 && rest === 'lab') return labScreen(m2);
+  if (m2 && rest === 'race') return raceScreen(m2);
   const c = m2 && CH[m2.id + '/' + rest];
   if (c) return isOpen(s, c) ? learnScreen(c) : routeScreen(m2);
   dashScreen();
@@ -268,19 +346,21 @@ function contBtn(s, m) {
   const n = nextCh(s, m), d = doneIn(s, m);
   return n ? `<button data-go="${m.id}-${n.id}">${d ? `${u('cont')}: ${T(n.name)}` : u('start')}</button>` : `<button data-mix="${m.id}">${u('mix')}</button>`;
 }
+const howHTML = () => `<section class="sheet how"><h2>${u('how')}</h2><ol><li>${u('how1')}</li><li>${u('how2')}</li><li>${u('how3')}</li><li>${u('how4')}</li></ol><button id="gotit">${u('gotit')}</button></section>`;
 function dashScreen() {
   const s = me(), all = MODULES.reduce((n, m) => n + m.chapters.length, 0), dn = MODULES.reduce((n, m) => n + doneIn(s, m), 0);
   scene('big', {name:`${u('hi')}, ${s.name}`, pos:dn / all}); topBar();
   $('view').innerHTML = `${canSave ? '' : `<p>${u('nosave')}</p>`}
 <dl class="nums"><div><dt>${u('xp')}</dt><dd>${num(s.xp)}</dd></div><div><dt>${u('coins')}</dt><dd>৳${num(s.coins)}</dd></div><div><dt>${u('streak')}</dt><dd>${num(streakNow(s))}</dd></div><div><dt>${u('overall')}</dt><dd>${num(pct(dn, all))}%</dd></div></dl>
-<div class="mods">${MODULES.map(m => { const d = doneIn(s, m), c = m.id === 'c'; return `<article class="mod" data-m="${m.id}"><div class="art" aria-hidden="true"><svg class="bg"><use href="${c ? '#dark' : '#day'}"/></svg><svg class="v"><use href="${c ? '#cng' : '#rick'}"/></svg></div><div class="in"><h2>${T(m.name)}</h2><p>${T(m.about)}</p><div class="cap"><span>${num(d)}/${num(m.chapters.length)} ${u('chapters')}</span><span>${num(pct(d, m.chapters.length))}%</span></div>${bar(pct(d, m.chapters.length))}<div class="do">${contBtn(s, m)}<button class="alt" data-go="${m.id}">${u('all')}</button></div></div></article>`; }).join('')}</div>
+${s.guide ? '' : howHTML()}<div class="mods">${MODULES.map(m => { const d = doneIn(s, m), c = m.id === 'c'; return `<article class="mod" data-m="${m.id}"><div class="art" aria-hidden="true"><svg class="bg"><use href="${c ? '#dark' : '#day'}"/></svg><svg class="v"><use href="${c ? '#cng' : '#rick'}"/></svg></div><div class="in"><h2>${T(m.name)}</h2><p>${T(m.about)}</p><div class="cap"><span>${num(d)}/${num(m.chapters.length)} ${u('chapters')}</span><span>${num(pct(d, m.chapters.length))}%</span></div>${bar(pct(d, m.chapters.length))}<div class="do">${contBtn(s, m)}<button class="alt" data-go="${m.id}">${u('all')}</button></div></div></article>`; }).join('')}</div>
+<section class="gar"><div class="show">${ride2('rick')}${ride2('cng')}</div><div><h2>${u('garage')}</h2><p>${u('garaged')}</p><button data-go="garage">${u('visit')}</button></div></section>
 <h2 class="h">${u('badges')} ${num(Object.keys(s.badges).length)}/${num(BADGES.length)}</h2><ul class="badges">${BADGES.map(b => badgeRow(b, s.badges[b[0]])).join('')}</ul>
-<div class="foot"><button class="ghost" data-report="${esc(who.toLowerCase())}">${u('report')}</button><button class="ghost" data-go="teacher">${u('teacher')}</button><button class="ghost" id="out">${u('out')}</button></div><div id="rep"></div>`;
+<div class="foot"><button class="ghost" id="how">${u('how')}</button><button class="ghost" data-report="${esc(who.toLowerCase())}">${u('report')}</button><button class="ghost" data-go="teacher">${u('teacher')}</button><button class="ghost" id="out">${u('out')}</button></div><div id="rep"></div>`;
 }
 function routeScreen(m) {
   const s = me(), n = nextCh(s, m);
   scene('big', {mod:m.id, name:T(m.name), pos:doneIn(s, m) / m.chapters.length, stop:T(m.chapters.at(-1).place)}); topBar('back', '');
-  $('view').innerHTML = `<p id="lead">${T(m.about)}</p><div class="do">${contBtn(s, m)}${n ? `<button class="alt" data-mix="${m.id}">${u('mix')}</button>` : ''}<button class="alt" data-go="${m.id}-lab">${u('lab')}</button></div>${m.chapters.some(c => !isOpen(s, c)) ? `<p>${u('locked')}</p>` : ''}
+  $('view').innerHTML = `<p id="lead">${T(m.about)}</p><div class="do">${contBtn(s, m)}${n ? `<button class="alt" data-mix="${m.id}">${u('mix')}</button>` : ''}<button class="alt" data-go="${m.id}-race">${u('race')}</button><button class="alt" data-go="${m.id}-lab">${u('lab')}</button></div>${m.chapters.some(c => !isOpen(s, c)) ? `<p>${u('locked')}</p>` : ''}
 <ol id="route">${m.chapters.map((c, i) => { const op = isOpen(s, c), st = s.stars[c.key] || 0, b = s.best[c.key]; return `<li class="${st ? 'done' : c === n ? 'next' : ''}"><button data-go="${m.id}-${c.id}" ${op ? '' : 'disabled'}><span class="n">${op ? num(i + 1) : '<svg><use href="#lockic"/></svg>'}</span><span>${T(c.name)}<small>${T(c.place)}, ${num(c.q.length)} ${u('questions')}${b ? `, ${u('best')} ${num(b)}%` : ''}</small></span>${op ? stars(st) : ''}</button></li>`; }).join('')}</ol>
 <details><summary>${u('notes')}</summary><dl class="notes">${m.notes.map(x => `<div><dt><code>${esc(x[0])}</code></dt><dd>${esc(T(x[1]))}</dd></div>`).join('')}</dl></details>${m.kind === 'c' ? `<details><summary>${u('aboutC')}</summary><p>${u('aboutCt')}</p></details>` : ''}`;
 }
@@ -345,7 +425,7 @@ function keepRide() { if (!who || !S) return; me().ride = S.view === 'play' ? S 
 const blocks = q => [...q.b, ...(q.x || [])];
 function setup() {
   const q = cur(); X = {};
-  Object.assign(S, {st:'ask', retry:S.i >= S.n, missed:false, tries:0, tip:null, help:false, sel:null, pick:[], gone:[], results:null, gain:null,
+  Object.assign(S, {st:'ask', retry:S.i >= S.n, missed:false, tries:0, fails:0, auto:false, tip:null, help:false, sel:null, pick:[], gone:[], results:null, gain:null,
     in:q.t === 'write' || q.t === 'code' ? q.s : q.a && q.a.map ? q.a.map(() => '') : '',
     perm:q.o ? shuf(q.o.map((_, i) => i)) : q.t === 'order' ? shuf(blocks(q).map((_, i) => i)) : []});
 }
@@ -358,7 +438,7 @@ function award(q) {
 function celebrate() { const g = giveBadges(me()); for (const b of g) toast(`${u('newbadge')}: ${T(b[2])}`); if (S) S.badges = [...(S.badges || []), ...g.map(b => b[0])]; }
 function miss() { if (!S.missed && !S.retry) S.miss++; S.missed = true; S.run = 0; }
 function settle(ok) {
-  const q = cur(); S.st = ok ? 'ok' : 'bad'; S.tip = null;
+  const q = cur(); S.st = ok ? 'ok' : 'bad'; S.tip = null; sound(ok ? (S.run >= 2 && !S.missed && !S.retry ? 'bell' : 'ok') : 'no');
   if (ok) { S.right++; if (!S.missed && !S.retry && !S.help) S.run++; award(q); celebrate(); }
   else {
     miss(); const hard = q.t === 'write' || q.t === 'code';
@@ -376,7 +456,7 @@ function next() {
     const old = s.stars[S.ch] || 0, c = old ? 0 : 50, x = old ? 0 : 30, up = Math.max(0, S.got - old) * 10;
     s.stars[S.ch] = Math.max(old, S.got); s.best[S.ch] = Math.max(s.best[S.ch] || 0, S.score); s.coins += c + up; s.xp += x; S.coins += c + up; S.xp += x;
   }
-  played(s); celebrate(); keepRide(); render(true);
+  played(s); celebrate(); keepRide(); sound('win'); render(true); confetti();
 }
 const fine = (q, i) => { const v = S.in[i].trim(), a = [].concat(q.a[i]); return q.ch.mod.kind === 'c' ? a.some(x => x.replace(/\s/g, '') === v.replace(/\s/g, '')) : a.includes(v.toLowerCase()); };
 const solution = q => q.o ? T(q.o[0]) : q.t === 'fill' ? q.a.reduce((c, a) => c.replace('___', () => [].concat(a)[0]), q.c) : q.t === 'order' ? q.b.map(T).join('\n') : q.t === 'bug' ? q.f : q.g;
@@ -397,8 +477,8 @@ function playScreen() {
   let fb = '';
   if (done) {
     const code = !(ok && q.t !== 'bug') && !(q.o);
-    fb = `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? 'ok' : hard ? 'answer' : 'bad')}</h3>${code ? `<pre>${esc(solution(q))}</pre>` : ''}<p>${esc(T(q.e))}</p>${ok ? (S.gain[0] ? `<p class="gain">+${num(S.gain[0])} XP, +৳${num(S.gain[1])}</p>` : '') : S.back ? `<p>${u(hard ? 'seen' : 'back1')}</p>` : ''}${btn('next', 'next')}</div>`;
-  } else if (S.tip) fb = `<div id="fb" class="${S.tip.hint ? 'tip' : 'no'}" role="status"><h3>${u(S.tip.hint ? 'hint' : 'nearly')}</h3><p>${esc(T(S.tip.msg))}</p></div>`;
+    fb = `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : hard ? 'answer' : 'bad')}</h3>${ok && S.run >= 3 && !S.missed && !S.retry ? `<p class="combo">${num(S.run)}${DB.lang ? '' : ' '}${u('row')}</p>` : ''}${S.auto && !ok ? `<p>${u('auto')}</p>` : ''}${code ? `<pre>${esc(solution(q))}</pre>` : ''}<p>${esc(T(q.e))}</p>${ok ? (S.gain[0] ? `<p class="gain">+${num(S.gain[0])} XP, +৳${num(S.gain[1])}</p>` : '') : S.back ? `<p>${u(hard ? 'seen' : 'back1')}</p>` : ''}${btn('next', 'next')}</div>`;
+  } else if (S.tip) fb = `<div id="fb" class="${S.tip.hint ? 'tip' : 'no'}" role="status"><h3>${u(S.tip.hint ? 'hint' : 'nearly')}</h3><p>${esc(T(S.tip.msg))}</p>${S.tip.more ? `<p>${u('hint')}: ${esc(T(S.tip.more))}</p>` : ''}${!S.tip.hint && !S.tip.soft ? `<p>${u('left')}: ${num(3 - S.fails)}</p>` : ''}</div>`;
   $('view').innerHTML = `<section class="sheet"><div class="prog"><i style="width:${pct(S.right, S.n)}%"></i></div><p class="kind"><span>${u(kindOf(q))}</span><span>${last ? u('challenge') + ', ' : ''}${u('ofq')} ${num(S.i + 1)}/${num(S.queue.length)}</span></p><h2>${esc(T(q.q))}</h2>${b}${q.t === 'code' ? '' : acts}${fb}${q.t === 'code' ? '' : ''}</section>`;
   if (q.t === 'write') { paint('pg', u('goal'), q.g); paint('py', u('yours'), S.in); }
   function codeTask(q, done) {
@@ -421,7 +501,7 @@ async function checkCode(q) {
   if (X !== x || my !== seq) return; x.busy = false; S.tries++;
   if (R.fail) { x.res = R; S.tip = null; return render(); }
   const bad = R.runs.find(r => r.error);
-  if (bad && bad.error.stage === 'compile') { x.res = {runs:[bad]}; S.tip = {msg:U.cerr}; keepRide(); render(); return $('res').scrollIntoView({block:'nearest'}); }
+  if (bad && bad.error.stage === 'compile') { x.res = {runs:[bad]}; S.tip = {msg:U.cerr, soft:1}; if (S.tries >= 6) { S.auto = true; miss(); return settle(false); } keepRide(); render(); return $('res').scrollIntoView({block:'nearest'}); }
   const list = q.tests.map(([i, o], n) => { const r = R.runs[n]; return r ? {in:i, want:o, got:visible(r.out).slice(0, 400), ok:!r.error && (q.lines ? trimLines(r.out) === trimLines(o) : words(r.out) === words(o)), err:r.error} : {in:i, want:o, got:'', ok:false}; });
   const f = list.find(t => !t.ok);
   const clean = S.in.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, ''), nd = (q.need || []).find(([p]) => !p.test(clean));
@@ -430,14 +510,15 @@ async function checkCode(q) {
   if (f && f.err) x.res = {runs:[R.runs[list.indexOf(f)]]};
   const g = f ? words(f.got) : '', w = f ? words(f.want) : '';
   S.tip = {msg:!f ? nd[1] : f.err ? f.err.msg : g.toLowerCase() === w.toLowerCase() ? (g === w ? U.linesx : U.caps) : g !== w && g.includes(w) && w.length ? U.extra : U.differs};
-  miss(); keepRide(); render(); $('fb').scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'});
+  S.fails++; miss(); if (S.fails >= 3) { S.auto = true; return settle(false); } if (S.fails === 2) S.tip.more = q.h; sound('no');
+  keepRide(); render(); $('fb').scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'});
 }
 function check() {
   const q = cur();
   if (q.t === 'code') { if (!X.busy) checkCode(q); return; }
   if (q.t === 'fill') { const e = S.in.findIndex(x => !x.trim()); if (e >= 0) return $('f' + e).focus(); return settle(q.a.every((_, i) => fine(q, i))); }
   if (q.t === 'order') { if (!S.pick.length) return; const A = blocks(q), t = S.pick.map(i => A[i]).join(''); return settle([q.b.join(''), ...(q.alt || [])].includes(t)); }
-  if (q.t === 'write') { const d = judge(S.in, q.g); if (!d) return settle(true); S.tries++; miss(); S.tip = {msg:d}; keepRide(); render(); $('fb').scrollIntoView({block:'nearest'}); }
+  if (q.t === 'write') { const d = judge(S.in, q.g); if (!d) return settle(true); S.tries++; S.fails++; miss(); if (S.fails >= 3) { S.auto = true; return settle(false); } S.tip = {msg:d}; sound('no'); keepRide(); render(); $('fb').scrollIntoView({block:'nearest'}); }
 }
 function hint() {
   const q = cur(); S.help = true; let msg;
@@ -452,7 +533,7 @@ function hint() {
 function endScreen() {
   const m = mod(S.mod), c = S.ch && CH[S.ch], i = c ? m.chapters.indexOf(c) : -1, n = c && m.chapters[i + 1], s = me(), nb = BADGES.filter(b => (S.badges || []).includes(b[0]));
   scene('small', {mod:m.id, stop:c ? T(c.place) : u('mixn'), pos:1}); topBar('back', S.mod);
-  $('view').innerHTML = `<section class="sheet end">${stars(S.got)}<h2>${u('arrived')}: ${c ? T(c.name) : u('mixn')}</h2><p class="big">+${num(S.xp)} XP &nbsp; +৳${num(S.coins)}</p>${S.xp || S.coins ? '' : `<p>${u('already')}</p>`}<p>${u('first')}: ${num(S.n - S.miss)}/${num(S.n)}</p>${nb.length ? `<ul class="badges">${nb.map(b => badgeRow(b, 1)).join('')}</ul>` : ''}${doneIn(s, m) === m.chapters.length ? `<p>${u('doneAll')}</p>` : ''}<div class="do">${n ? `<button data-go="${m.id}-${n.id}">${u('nextstop')}: ${T(n.place)}</button>` : ''}<button class="alt" ${c ? `data-ride="${c.key}"` : `data-mix="${m.id}"`}>${u('again')}</button><button class="alt" data-go="${m.id}">${u('map')}</button></div></section>`;
+  $('view').innerHTML = `<section class="sheet end">${stars(S.got)}<h2>${u('arrived')}: ${c ? T(c.name) : u('mixn')}</h2><p class="big">+${num(S.xp)} XP &nbsp; +৳${num(S.coins)}</p>${S.xp || S.coins ? '' : `<p>${u('already')}</p>`}<p>${u('first')}: ${num(S.n - S.miss)}/${num(S.n)}</p>${nb.length ? `<ul class="badges">${nb.map(b => badgeRow(b, 1)).join('')}</ul>` : ''}${doneIn(s, m) === m.chapters.length ? `<p>${u('doneAll')}</p>` : ''}<div class="do">${n ? `<button data-go="${m.id}-${n.id}">${u('nextstop')}: ${T(n.place)}</button>` : ''}<button class="alt" ${c ? `data-ride="${c.key}"` : `data-mix="${m.id}"`}>${u('again')}</button><button class="alt" data-go="garage">${u('visit')}</button><button class="alt" data-go="${m.id}">${u('map')}</button></div></section>`;
 }
 
 /* ================= teacher page and report ================= */
@@ -466,7 +547,7 @@ async function copyReport(k) {
   try { await navigator.clipboard.writeText(t); toast(u('copied')); }
   catch { const r = $('rep') || $('view'); r.innerHTML = `<p>${u('nocopy')}</p><textarea class="box" rows="10" readonly>${esc(t)}</textarea>`; const a = r.querySelector('textarea'); a.focus(); a.select(); }
 }
-let asking = '';
+let asking = '', bads = 0;
 function teacherScreen() {
   scene('small', {stop:u('teacher'), pos:.3}); topBar('back', '');
   const all = Object.entries(DB.students);
@@ -480,18 +561,26 @@ ${asking === k ? `<p>${u('resetAsk')} <b>${esc(s.name)}</b></p><input class="box
 /* ================= buttons and keys ================= */
 document.addEventListener('submit', e => {
   if (e.target.id !== 'lf') return; e.preventDefault();
-  const n = unlock($('pw').value); if (!n) { $('lerr').hidden = false; $('pw').select(); return; }
+  const n = unlock($('pw').value); if (!n) { bads++; $('lerr').textContent = u(bads > 2 ? 'askt' : 'wrongpw'); $('lerr').hidden = false; $('pw').select(); return; } bads = 0;
   who = n; try { sessionStorage.setItem('html-rickshaw-name', n); } catch {} me(); giveBadges(me()); save(); S = null; go('');
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, id = b.id;
   if (id === 'lang') { DB.lang = 1 - DB.lang; save(); return render(); }
+  if (id === 'snd') { DB.mute = !DB.mute; save(); topBar.last(); return sound('bell'); }
   if (id === 'eye') { const on = $('pw').classList.toggle('dots'); b.textContent = u(on ? 'eye' : 'hide'); return $('pw').focus(); }
   if (!who) return;
   if (d.ride !== undefined) return begin(d.ride);
   if (d.mix !== undefined) return begin('', d.mix);
   if (d.go !== undefined) return go(d.go);
   if (id === 'out') { who = ''; S = null; try { sessionStorage.removeItem('html-rickshaw-name'); } catch {} return go(''); }
+  if (id === 'gotit') { me().guide = 1; save(); return render(true); }
+  if (id === 'how') { me().guide = 0; save(); return render(true); }
+  if (d.buy !== undefined) { const s = me(), it = [...PAINT, ...DECOR].find(x => x[0] === d.buy); if (!it || s.own.includes(d.buy) || s.coins < it[1]) return; s.coins -= it[1]; s.own.push(d.buy); if (d.type === 'paint') s.wear.paint = d.buy; else s.wear[d.buy] = 1; save(); sound('coin'); toast(`${u('bought')}: ${T(it[2])}`); return render(); }
+  if (d.wear !== undefined) { const s = me(); if (d.type === 'paint') s.wear.paint = d.wear; else s.wear[d.wear] = s.wear[d.wear] ? 0 : 1; save(); sound('coin'); return render(); }
+  if (d.race !== undefined) return startRace(d.race);
+  if (d.ra !== undefined) { if (!R || R.over || R.sel !== null) return; const q = Q[R.q]; R.sel = +d.ra; const ok = R.sel === (q.o ? 0 : q.a); if (ok) R.me++; sound(ok ? 'ok' : 'no'); if (R.me >= GOAL) return endRace('won'); render(); $('fb')?.scrollIntoView({block:'nearest'}); return $('rnext')?.focus({preventScroll:true}); }
+  if (id === 'rnext' && R) { raceQ(); return render(true); }
   if (d.p !== undefined) { P = +d.p; const c = X.ch; X = {ch:c}; return render(true); }
   if (d.report !== undefined) return copyReport(d.report);
   if (d.ask !== undefined) { asking = d.ask; render(); return $('rname')?.focus(); }
