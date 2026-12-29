@@ -10,7 +10,7 @@ button:disabled{cursor:default}
 @media(hover:hover){button:hover:enabled{filter:brightness(1.06)}}
 button:active:enabled{transform:scale(.97)}
 :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--ink)}
-code,pre,.mono,.code input,.ed textarea{font-family:"JetBrains Mono",ui-monospace,Consolas,"Hind Siliguri",monospace;font-size:16px;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+code,pre,.mono,.code,.code input,.ed textarea{font-family:"JetBrains Mono",ui-monospace,Consolas,"Hind Siliguri",monospace;font-size:16px;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
 code{overflow-wrap:anywhere}
 .wrap{max-width:900px;margin:auto;padding:20px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -168,3 +168,14 @@ body[data-mod=html] #name{-webkit-text-stroke:8px #ffe9a3;paint-order:stroke fil
 .conf{position:fixed;inset:0;pointer-events:none;z-index:8;overflow:hidden}.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall 2.4s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 .skip{margin:2px 0 14px}
 #fb .do{margin-top:12px}#fb .do button{margin:0}
+
+/* the teacher, looking over the top of the answer */
+.sir{position:relative;display:flex;align-items:flex-end;gap:6px;margin-top:20px;scroll-margin-top:12px}
+.sir .him{flex:none;width:146px;height:134px;display:block;animation:popup .55s cubic-bezier(.2,1.5,.4,1) both;transform-origin:50% 100%}
+.sir .hands{position:absolute;z-index:2;left:0;bottom:-13px;width:146px;height:21px;animation:hands .2s .42s both}
+.sir+#fb{margin-top:0;position:relative;z-index:1;padding-top:22px}
+.sir p{position:relative;flex:1;max-width:340px;margin:0 0 26px;background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 12px;line-height:1.4;animation:say .25s .45s both}
+.sir p b{display:block;font-family:"Baloo Da 2","Hind Siliguri",sans-serif;color:var(--pink);line-height:1.2}
+.sir p::before{content:"";position:absolute;left:-10px;bottom:16px;width:14px;height:14px;background:#fff;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(45deg)}
+.lid{opacity:0;animation:wink 3.6s 1.2s infinite}
+@keyframes popup{from{transform:translateY(70%) scaleY(.4);opacity:0}}@keyframes hands{from{transform:translateY(12px);opacity:0}}@keyframes say{from{transform:scale(.7);opacity:0}}@keyframes wink{0%,94%,100%{opacity:0}95%,99%{opacity:1}}

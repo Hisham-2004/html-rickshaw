@@ -97,6 +97,10 @@ const BADGES = [
 function giveBadges(s) { const got = []; for (const b of BADGES) if (!s.badges[b[0]] && b[4](s)) { s.badges[b[0]] = day(); got.push(b); } return got; }
 const medal = b => `<svg viewBox="0 0 60 60" aria-hidden="true">${[0,30,60,90,120,150].map(a => `<ellipse cx="30" cy="30" rx="29" ry="11" fill="${a % 60 ? '#d9146a' : '#ff7a1a'}" transform="rotate(${a} 30 30)"/>`).join('')}<circle cx="30" cy="30" r="20" fill="#ffd21f" stroke="#23102e" stroke-width="2.5"/><text x="30" y="35" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="700" font-size="${b[1].length > 3 ? 11 : 14}" fill="#23102e">${esc(b[1])}</text></svg>`;
 const badgeRow = (b, on) => `<li class="${on ? 'on' : 'off'}">${medal(b)}<span><b>${T(b[2])}</b><small>${T(b[3])}</small></span></li>`;
+/* the teacher pops up over the right answer. Change his name and his lines here. */
+const TEACHER = ['Hisham Bhaiya', 'হিশাম ভাইয়া'];
+const SAYS = [["No problem! Let's look at it together.",'সমস্যা নেই! চলো একসাথে দেখি।'], ['Everyone gets this wrong at first. Read the answer below.','প্রথমে সবারই ভুল হয়। নিচের উত্তরটা পড়ো।'], ['So close! See where it went wrong.','একটুর জন্য! কোথায় ভুল হলো দেখো।'], ['Mistakes are how we learn. Try it once more.','ভুল থেকেই শেখা হয়। আরেকবার চেষ্টা করো।'], ['Look carefully. You will get it next time.','মন দিয়ে দেখো। পরের বার ঠিক পারবে।']];
+const teacher = n => `<div class="sir"><svg class="him" viewBox="0 0 240 220" aria-hidden="true"><use href="#sir"/></svg><svg class="hands" viewBox="0 0 240 34" aria-hidden="true"><use href="#sirh"/></svg><p><b>${T(TEACHER)}</b>${T(SAYS[n % SAYS.length])}</p></div>`;
 const praise = () => 'ok' + (1 + ((S ? S.i : R ? R.me : 0) % 4));
 const stars = n => `<span class="stars" role="img" aria-label="${n}/3">${[1,2,3].map(i => `<svg class="${i <= n ? 'on' : ''}"><use href="#star"/></svg>`).join('')}</span>`;
 function toast(t) { const p = document.createElement('p'); p.textContent = t; $('toast').append(p); while ($('toast').children.length > 2) $('toast').firstChild.remove(); setTimeout(() => p.remove(), 4500); }
@@ -150,7 +154,7 @@ function raceScreen(m) {
   if (R.over) { $('view').innerHTML = `<section class="sheet end">${track}<h2>${u(R.over)}</h2>${R.over === 'won' ? (R.pay ? `<p class="big">+৳${num(R.pay)}</p>` : `<p>${u('raced')}</p>`) : `<p class="big">${num(R.me)}/${num(GOAL)}</p><p>${u('losttip')}</p>`}<div class="do"><button data-race="${m.id}">${u('raceagain')}</button><button class="alt" data-go="garage">${u('visit')}</button><button class="alt" data-go="${m.id}">${u('map')}</button></div></section>`; return; }
   const q = Q[R.q], done = R.sel !== null, ok = R.sel === (q.o ? 0 : q.a), dis = done ? 'disabled' : '';
   const b = q.o ? `${q.c ? `<pre class="code">${esc(q.c)}</pre>` : ''}<div class="opts">${R.perm.map(i => { const t = T(q.o[i]); return `<button data-ra="${i}" ${dis} class="${isMono(q, t) ? 'mono' : ''} ${done && i === 0 ? 'right' : done && i === R.sel ? 'wrong' : ''}">${esc(t)}</button>`; }).join('')}</div>` : `<div class="code lines">${q.l.map((l, i) => `<button class="mono ${done && i === q.a ? 'right' : done && i === R.sel ? 'wrong' : ''}" data-ra="${i}" ${dis}>${esc(l)}</button>`).join('')}</div>`;
-  $('view').innerHTML = `<section class="sheet">${track}<p class="kind"><span>${u(kindOf(q))}</span><span>${num(R.me)}/${num(GOAL)}</span></p><h2>${esc(T(q.q))}</h2>${b}${done ? `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : 'bad')}</h3>${!ok && q.t === 'bug' ? `<pre>${esc(q.f)}</pre>` : ''}<p>${esc(T(q.e))}</p><button id="rnext">${u('next')}</button></div>` : ''}</section>`;
+  $('view').innerHTML = `<section class="sheet">${track}<p class="kind"><span>${u(kindOf(q))}</span><span>${num(R.me)}/${num(GOAL)}</span></p><h2>${esc(T(q.q))}</h2>${b}${done ? `${ok ? '' : teacher(R.n = (R.n || 0) + 1)}<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : 'bad')}</h3>${!ok && q.t === 'bug' ? `<pre>${esc(q.f)}</pre>` : ''}<p>${esc(T(q.e))}</p><button id="rnext">${u('next')}</button></div>` : ''}</section>`;
 }
 function raceQ() { if (!R.deck.length) R.deck = shuf(racePool(me(), mod(R.mod))); let k = R.deck.pop(); if (k === R.q && R.deck.length) k = R.deck.pop(); R.q = k; R.sel = null; R.perm = Q[k].o ? shuf(Q[k].o.map((_, i) => i)) : []; }
 function startRace(m) {
@@ -447,7 +451,7 @@ function settle(ok) {
     else { S.shown[q.key] = 1; S.queue.push(q.key); }
   }
   S.back = !ok && S.queue.lastIndexOf(q.key) > S.i;
-  keepRide(); render(); $('fb')?.scrollIntoView({block:'nearest', behavior:calm() ? 'auto' : 'smooth'}); (($('again') || $('next')))?.focus({preventScroll:true});
+  keepRide(); render(); (document.querySelector('.sir') || $('fb'))?.scrollIntoView({block:ok ? 'nearest' : 'start', behavior:calm() ? 'auto' : 'smooth'}); (($('again') || $('next')))?.focus({preventScroll:true});
 }
 /* try the same question again right away: its later copy is taken out of the queue */
 function again() {
@@ -485,7 +489,7 @@ function playScreen() {
   let fb = '';
   if (done) {
     const code = !(ok && q.t !== 'bug') && !(q.o);
-    fb = `<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : hard ? 'answer' : 'bad')}</h3>${ok && S.run >= 3 && !S.missed && !S.retry ? `<p class="combo">${num(S.run)}${DB.lang ? '' : ' '}${u('row')}</p>` : ''}${S.auto && !ok ? `<p>${u('auto')}</p>` : ''}${code ? `<pre>${esc(solution(q))}</pre>` : ''}<p>${esc(T(q.e))}</p>${ok ? (S.gain[0] ? `<p class="gain">+${num(S.gain[0])} XP, +৳${num(S.gain[1])}</p>` : '') : S.back ? `<p>${u(hard ? 'seen' : 'back1')}</p>` : ''}<div class="do">${ok ? '' : btn('again', 'again1')}${btn('next', 'next', ok ? '' : 'alt')}</div></div>`;
+    fb = `${ok ? '' : teacher(S.i + S.queue.length)}<div id="fb" class="${ok ? '' : 'no'}" role="status"><h3>${u(ok ? praise() : hard ? 'answer' : 'bad')}</h3>${ok && S.run >= 3 && !S.missed && !S.retry ? `<p class="combo">${num(S.run)}${DB.lang ? '' : ' '}${u('row')}</p>` : ''}${S.auto && !ok ? `<p>${u('auto')}</p>` : ''}${code ? `<pre>${esc(solution(q))}</pre>` : ''}<p>${esc(T(q.e))}</p>${ok ? (S.gain[0] ? `<p class="gain">+${num(S.gain[0])} XP, +৳${num(S.gain[1])}</p>` : '') : S.back ? `<p>${u(hard ? 'seen' : 'back1')}</p>` : ''}<div class="do">${ok ? '' : btn('again', 'again1')}${btn('next', 'next', ok ? '' : 'alt')}</div></div>`;
   } else if (S.tip) fb = `<div id="fb" class="${S.tip.hint ? 'tip' : 'no'}" role="status"><h3>${u(S.tip.hint ? 'hint' : 'nearly')}</h3><p>${esc(T(S.tip.msg))}</p>${S.tip.more ? `<p>${u('hint')}: ${esc(T(S.tip.more))}</p>` : ''}${!S.tip.hint && !S.tip.soft ? `<p>${u('left')}: ${num(3 - S.fails)}</p>` : ''}</div>`;
   $('view').innerHTML = `<section class="sheet"><div class="prog"><i style="width:${pct(S.right, S.n)}%"></i></div><p class="kind"><span>${u(kindOf(q))}</span><span>${last ? u('challenge') + ', ' : ''}${u('ofq')} ${num(S.i + 1)}/${num(S.queue.length)}</span></p><h2>${esc(T(q.q))}</h2>${b}${q.t === 'code' ? '' : acts}${fb}${q.t === 'code' ? '' : ''}</section>`;
   if (q.t === 'write') { paint('pg', u('goal'), q.g); paint('py', u('yours'), S.in); }
@@ -587,7 +591,7 @@ document.addEventListener('click', e => {
   if (d.buy !== undefined) { const s = me(), it = [...PAINT, ...DECOR].find(x => x[0] === d.buy); if (!it || s.own.includes(d.buy) || s.coins < it[1]) return; s.coins -= it[1]; s.own.push(d.buy); if (d.type === 'paint') s.wear.paint = d.buy; else s.wear[d.buy] = 1; save(); sound('coin'); toast(`${u('bought')}: ${T(it[2])}`); return render(); }
   if (d.wear !== undefined) { const s = me(); if (d.type === 'paint') s.wear.paint = d.wear; else s.wear[d.wear] = s.wear[d.wear] ? 0 : 1; save(); sound('coin'); return render(); }
   if (d.race !== undefined) return startRace(d.race);
-  if (d.ra !== undefined) { if (!R || R.over || R.sel !== null) return; const q = Q[R.q]; R.sel = +d.ra; const ok = R.sel === (q.o ? 0 : q.a); if (ok) R.me++; sound(ok ? 'ok' : 'no'); if (R.me >= GOAL) return endRace('won'); render(); $('fb')?.scrollIntoView({block:'nearest'}); return $('rnext')?.focus({preventScroll:true}); }
+  if (d.ra !== undefined) { if (!R || R.over || R.sel !== null) return; const q = Q[R.q]; R.sel = +d.ra; const ok = R.sel === (q.o ? 0 : q.a); if (ok) R.me++; sound(ok ? 'ok' : 'no'); if (R.me >= GOAL) return endRace('won'); render(); (document.querySelector('.sir') || $('fb'))?.scrollIntoView({block:ok ? 'nearest' : 'start'}); return $('rnext')?.focus({preventScroll:true}); }
   if (id === 'rnext' && R) { raceQ(); return render(true); }
   if (d.p !== undefined) { P = +d.p; const c = X.ch; X = {ch:c}; return render(true); }
   if (d.report !== undefined) return copyReport(d.report);
